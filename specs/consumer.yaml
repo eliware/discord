@@ -9,8 +9,9 @@ directives:
       - Keep commands, events, and locales in the consuming app.
       - Load command definitions from commands/<name>.json.
       - Validate chat input command names against Discord naming rules.
-      - Use lowercase letters and numbers in chat input names.
-      - Allow Devanagari and Thai letters with combining marks only after a letter.
+      - Use lowercase ASCII letters and numbers in chat input names.
+      - Allow Devanagari and Thai letters in chat input names.
+      - Allow their combining marks only after a letter from the same script.
       - Use only hyphens, underscores, or U+02BC as chat input punctuation.
       - Load command adapters from commands/<name>.mjs.
       - Load event adapters from events/<event>.mjs.

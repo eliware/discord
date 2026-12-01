@@ -12,8 +12,6 @@ describe("validateCommandName", () => {
     expect(validateCommandName("help")).toBeNull();
     expect(validateCommandName("x".repeat(32))).toBeNull();
     expect(validateCommandName("help_me-2ʼ")).toBeNull();
-    expect(validateCommandName("café")).toBeNull();
-    expect(validateCommandName("éclair")).toBeNull();
     expect(validateCommandName("नमस्ते")).toBeNull();
     expect(validateCommandName("สวัสดี")).toBeNull();
   });

@@ -1,5 +1,5 @@
-const lowercaseLetterPattern = /^\p{Ll}$/u;
-const numberPattern = /^\p{N}$/u;
+const lowercaseLetterPattern = /^[a-z]$/u;
+const numberPattern = /^[0-9]$/u;
 const punctuationPattern = /^[-_\u02BC]$/u;
 const devanagariLetterPattern = /^(?=\p{L}$)\p{sc=Deva}$/u;
 const thaiLetterPattern = /^(?=\p{L}$)\p{sc=Thai}$/u;
