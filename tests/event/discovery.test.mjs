@@ -15,19 +15,16 @@ describe("discoverEventHandlers", () => {
   it("loads valid handlers from event files", async () => {
     const handler = jest.fn();
     loadEventHandler.mockResolvedValueOnce(handler);
-    const onHandler = jest.fn();
     const discovered = await discoverEventHandlers({
       eventsDir: "/events",
       fsLib: { readdirSync: () => ["ready.mjs"] },
       log,
-      onHandler,
     });
-    expect(discovered).toBe(true);
-    expect(onHandler).toHaveBeenCalledWith("ready", handler);
+    expect(discovered).toEqual([{ eventName: "ready", handler }]);
     expect(loadEventHandler).toHaveBeenCalledTimes(1);
   });
 
-  it("returns false when the event folder cannot be read", async () => {
+  it("returns undefined when the event folder cannot be read", async () => {
     const discovered = await discoverEventHandlers({
       eventsDir: "/events",
       fsLib: {
@@ -37,27 +34,24 @@ describe("discoverEventHandlers", () => {
       },
       log,
     });
-    expect(discovered).toBe(false);
+    expect(discovered).toBeUndefined();
     expect(log.warn).toHaveBeenCalledWith("Events directory missing or unreadable: /events");
   });
 
   it("uses default dependencies when called without options", async () => {
     await withSilentDefaultLog(async () => {
-      await expect(discoverEventHandlers()).resolves.toBe(false);
+      await expect(discoverEventHandlers()).resolves.toBeUndefined();
     });
   });
 
   it("skips files without a default handler", async () => {
-    const onHandler = jest.fn();
     loadEventHandler.mockResolvedValueOnce(undefined);
     const discovered = await discoverEventHandlers({
       eventsDir: "/events",
       fsLib: { readdirSync: () => ["ready.mjs"] },
       log,
-      onHandler,
     });
-    expect(discovered).toBe(true);
-    expect(onHandler).not.toHaveBeenCalled();
+    expect(discovered).toEqual([]);
   });
 
   it("uses the default import function", async () => {
@@ -70,7 +64,6 @@ describe("discoverEventHandlers", () => {
       eventsDir: "/events",
       fsLib: { readdirSync: () => ["ready.mjs"] },
       log,
-      onHandler: jest.fn(),
     });
     expect(loadEventHandler.mock.calls.at(-1)[0].importFn).toEqual(expect.any(Function));
   });

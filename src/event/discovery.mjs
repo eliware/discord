@@ -9,21 +9,21 @@ const discoverEventHandlers = async ({
   log = logger,
   fsLib,
   importFn = (filePath) => import(filePath),
-  onHandler,
 } = {}) => {
   let files;
   try {
     files = filterEventFiles(readEventDirectory({ eventsDir, fsLib }));
   } catch {
     log.warn(`Events directory missing or unreadable: ${eventsDir}`);
-    return false;
+    return undefined;
   }
+  const handlers = [];
   for (const file of files) {
     const eventName = file.replace(/\.mjs$/, "");
     const handler = await loadEventHandler({ eventName, eventsDir, importFn, log });
-    if (handler) await onHandler(eventName, handler);
+    if (handler) handlers.push({ eventName, handler });
   }
-  return true;
+  return handlers;
 };
 
 export default discoverEventHandlers;

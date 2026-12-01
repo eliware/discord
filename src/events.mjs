@@ -25,26 +25,27 @@ const setupEvents = async ({
   const listeners = [];
   const cleanup = () => cleanupEventListeners(client, listeners);
   try {
-    const discovered = await discoverEventHandlers({
+    const discoveredHandlers = await discoverEventHandlers({
       eventsDir,
       log,
       fsLib,
       importFn,
-      onHandler: (eventName, handler) =>
-        attachEventHandler({
-          client,
-          context,
-          log,
-          msg,
-          eventName,
-          commandHandlers,
-          handler,
-          onHandlerError,
-          listeners,
-          loadedEvents,
-        }),
     });
-    if (!discovered) return { loadedEvents: [], cleanup };
+    if (!discoveredHandlers) return { loadedEvents: [], cleanup };
+    for (const { eventName, handler } of discoveredHandlers) {
+      await attachEventHandler({
+        client,
+        context,
+        log,
+        msg,
+        eventName,
+        commandHandlers,
+        handler,
+        onHandlerError,
+        listeners,
+        loadedEvents,
+      });
+    }
   } catch (error) {
     try {
       cleanup();
