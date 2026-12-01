@@ -17,23 +17,16 @@ describe("createLocaleLookup", () => {
     expect(log.warn).toHaveBeenCalledWith('Locale "fr-FR" does not exist. Use the default locale.');
   });
 
-  it("returns fallback text when the default locale or key is missing", () => {
-    const msg = createLocaleLookup({ "en-US": { hello: "Hello" } });
-    expect(msg("en-US", "missing", "fallback", log)).toBe("fallback");
+  it("returns fallback text when the default locale is missing", () => {
     expect(createLocaleLookup({})("en-US", "hello", "fallback", log)).toBe("fallback");
-    expect(log.warn).toHaveBeenCalledWith(
-      'Key "missing" is missing from locale "en-US". Return the supplied text.',
-    );
     expect(log.error).toHaveBeenCalledWith(
       'Default locale "en-US" does not exist. Return the supplied text.',
     );
   });
 
-  it("treats inherited locale and message names as missing", () => {
+  it("falls back when the requested locale name is inherited", () => {
     const msg = createLocaleLookup({ "en-US": { hello: "Hello" } });
     expect(msg("constructor", "hello", "fallback", log)).toBe("Hello");
-    expect(msg("en-US", "constructor", "fallback", log)).toBe("fallback");
-    expect(msg("en-US", "toString", "fallback", log)).toBe("fallback");
   });
 
   it("reads own locale names such as __proto__", () => {

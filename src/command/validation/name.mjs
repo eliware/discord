@@ -1,7 +1,8 @@
-const commandNamePattern = /^[-_\u02BC\p{L}\p{N}\p{sc=Deva}\p{sc=Thai}]{1,32}$/u;
+import hasValidCommandNameCharacters from "./name/characters.mjs";
+import isLowercaseCommandName from "./name/case.mjs";
 
 const validateCommandName = (name) => {
-  if (typeof name !== "string" || !commandNamePattern.test(name) || name !== name.toLowerCase()) {
+  if (!hasValidCommandNameCharacters(name) || !isLowercaseCommandName(name)) {
     return "name must use 1-32 valid Discord command characters";
   }
   return null;

@@ -40,6 +40,21 @@ describe("shutdownDiscord", () => {
     expect(removeSignal).toHaveBeenCalledTimes(1);
   });
 
+  it("cleans partial process setup after registration fails", async () => {
+    const client = { destroy: jest.fn().mockResolvedValue(undefined) };
+    const signalRegistration = { removeHandlers: jest.fn() };
+    const processHandlerRegistration = { removeHandlers: jest.fn() };
+
+    await shutdownDiscord(client, {
+      signalRegistration,
+      processHandlerRegistration,
+    });
+
+    expect(signalRegistration.removeHandlers).toHaveBeenCalledTimes(1);
+    expect(processHandlerRegistration.removeHandlers).toHaveBeenCalledTimes(1);
+    expect(client.destroy).toHaveBeenCalledTimes(1);
+  });
+
   it("runs later cleanup when event cleanup throws", async () => {
     const clearLocalesFn = jest.fn();
     const client = { destroy: jest.fn().mockResolvedValue(undefined) };

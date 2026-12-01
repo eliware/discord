@@ -1,5 +1,4 @@
 import { jest } from "@jest/globals";
-import shutdownDiscord from "../src/shutdown.mjs";
 
 const registerProcessHandlers = jest.fn();
 const registerSignalHandlers = jest.fn();
@@ -74,11 +73,6 @@ it("cleans partial process setup after registration fails", async () => {
   ).toThrow(error);
 
   expect(registrations).toEqual({ signalRegistration, processHandlerRegistration });
-  const destroy = jest.fn();
-  await shutdownDiscord({ destroy }, registrations);
-  expect(signalRegistration.removeHandlers).toHaveBeenCalledTimes(1);
-  expect(processHandlerRegistration.removeHandlers).toHaveBeenCalledTimes(1);
-  expect(destroy).toHaveBeenCalledTimes(1);
 });
 
 it("does not keep an unusable process cleanup value", () => {

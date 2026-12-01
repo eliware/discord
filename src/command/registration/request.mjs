@@ -1,14 +1,21 @@
-import { REST } from "@discordjs/rest";
-import { Routes } from "discord.js";
+import createCommandRequestClient from "./request-client.mjs";
 
-const createCommandRequest = ({ clientId, token, restClass = REST, routes = Routes }) => {
-  const rest = new restClass({ version: "10" }).setToken(token);
-  const commandRoute = routes.applicationCommands(clientId);
+const createCommandRequest = ({
+  clientId,
+  token,
+  restClass,
+  routes,
+  requestClientFactory = createCommandRequestClient,
+}) => {
+  const clientOptions = { clientId, token };
+  if (restClass !== undefined) clientOptions.restClass = restClass;
+  if (routes !== undefined) clientOptions.routes = routes;
+  const { rest, commandRoute, applicationCommandRoute } = requestClientFactory(clientOptions);
   return {
     getExistingCommands: () => rest.get(commandRoute),
     createCommand: (commandDef) => rest.post(commandRoute, { body: commandDef }),
     updateCommand: (commandId, commandDef) =>
-      rest.patch(routes.applicationCommand(clientId, commandId), { body: commandDef }),
+      rest.patch(applicationCommandRoute(commandId), { body: commandDef }),
   };
 };
 
