@@ -5,7 +5,7 @@ import resolveClientCredentials from "./client/credentials.mjs";
 import createClientLocaleStore from "./client/locale-store.mjs";
 import setupClientShutdown from "./client/shutdown-setup.mjs";
 import initializeDiscord from "./initialize.mjs";
-import validateContext from "./context-validation.mjs";
+import validateContext from "./client/context-validation.mjs";
 import registerOptionalHandlers from "./handler-registration.mjs";
 import loginDiscordClient from "./client/login.mjs";
 import createClientLogger from "./client/logger.mjs";

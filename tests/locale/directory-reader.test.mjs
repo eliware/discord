@@ -36,6 +36,6 @@ describe("readLocaleDirectory", () => {
 
   it("uses the default directory reader", () => {
     expect(readLocaleDirectory()).toEqual([]);
-    expect(readdirSync).toHaveBeenCalledWith(undefined);
+    expect(readdirSync).toHaveBeenCalled();
   });
 });

@@ -1,4 +1,4 @@
-import validateContext from "../src/context-validation.mjs";
+import validateContext from "../../src/client/context-validation.mjs";
 
 describe("validateContext", () => {
   it("rejects reserved fields and non-plain context", () => {

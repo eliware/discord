@@ -8,6 +8,15 @@ describe("validateClientOptionMaps", () => {
     );
   });
 
+  it("rejects non-boolean intent and partial values", () => {
+    expect(() => validateClientOptionMaps({ Guilds: 1 }, undefined)).toThrow(
+      "intents.Guilds must be a boolean.",
+    );
+    expect(() => validateClientOptionMaps(undefined, { Channel: "yes" })).toThrow(
+      "partials.Channel must be a boolean.",
+    );
+  });
+
   it("accepts omitted option maps", () => {
     expect(validateClientOptionMaps(undefined, undefined)).toBeUndefined();
   });

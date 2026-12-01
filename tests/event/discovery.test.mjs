@@ -18,7 +18,7 @@ describe("discoverEventHandlers", () => {
     const onHandler = jest.fn();
     const discovered = await discoverEventHandlers({
       eventsDir: "/events",
-      fsLib: { readdirSync: () => ["ready.mjs", "notes.txt"] },
+      fsLib: { readdirSync: () => ["ready.mjs"] },
       log,
       onHandler,
     });

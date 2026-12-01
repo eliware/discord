@@ -1,4 +1,4 @@
-import isPlainObject from "./object-validation.mjs";
+import isPlainObject from "../object-validation.mjs";
 
 /** Validate application context and reserve framework-owned fields. */
 const validateContext = (

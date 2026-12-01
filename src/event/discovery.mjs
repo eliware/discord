@@ -1,18 +1,19 @@
 import { log as logger } from "@eliware/common/log";
-import { readdirSync } from "fs";
 import loadEventHandler from "./handler-loader.mjs";
+import readEventDirectory from "./directory-reader.mjs";
+import filterEventFiles from "./file-filter.mjs";
 
 /** Find event files and load valid handlers. */
 const discoverEventHandlers = async ({
   eventsDir,
   log = logger,
-  fsLib = { readdirSync },
+  fsLib,
   importFn = (filePath) => import(filePath),
   onHandler,
 } = {}) => {
   let files;
   try {
-    files = fsLib.readdirSync(eventsDir).filter((file) => file.endsWith(".mjs"));
+    files = filterEventFiles(readEventDirectory({ eventsDir, fsLib }));
   } catch {
     log.warn(`Events directory missing or unreadable: ${eventsDir}`);
     return false;
