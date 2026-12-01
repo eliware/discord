@@ -1,6 +1,5 @@
 import { jest } from "@jest/globals";
 import validateRegistrationInput from "../../../src/command/registration/input-validation.mjs";
-import { withEnvironment } from "../../../test-fixtures/environment.mjs";
 import { withSilentDefaultLog } from "../../../test-fixtures/test-support.mjs";
 
 const log = { warn: jest.fn() };
@@ -28,24 +27,9 @@ describe("validateRegistrationInput", () => {
     expect(log.warn).toHaveBeenCalledTimes(3);
   });
 
-  it("uses environment credentials when options omit them", async () => {
-    await withEnvironment(
-      { DISCORD_CLIENT_ID: "env-cid", DISCORD_TOKEN: "env-token" },
-      async () => {
-        expect(validateRegistrationInput({ commandDefs, log })).toEqual({
-          clientId: "env-cid",
-          token: "env-token",
-          commandDefs,
-        });
-      },
-    );
-  });
-
-  it("handles absent options and environment credentials", async () => {
-    await withEnvironment({ DISCORD_CLIENT_ID: undefined, DISCORD_TOKEN: undefined }, async () => {
-      await withSilentDefaultLog(async () => {
-        expect(validateRegistrationInput()).toBeUndefined();
-      });
+  it("uses the default logger when options are omitted", async () => {
+    await withSilentDefaultLog(async () => {
+      expect(validateRegistrationInput()).toBeUndefined();
     });
   });
 });

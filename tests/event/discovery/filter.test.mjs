@@ -1,4 +1,4 @@
-import filterEventFiles from "../../src/event/file-filter.mjs";
+import filterEventFiles from "../../../src/event/discovery/filter.mjs";
 
 describe("filterEventFiles", () => {
   it("keeps JavaScript module files", () => {

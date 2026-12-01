@@ -1,9 +1,7 @@
 import { log as logger } from "@eliware/common/log";
-import resolveRegistrationConfig from "./environment.mjs";
-
 const validateRegistrationInput = (options = {}) => {
   const { commandDefs, log = logger } = options;
-  const { clientId, token } = resolveRegistrationConfig(options);
+  const { clientId, token } = options;
   if (!token) {
     log.warn("DISCORD_TOKEN is not set. Skip command setup.");
     return undefined;

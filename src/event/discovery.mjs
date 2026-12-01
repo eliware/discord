@@ -1,7 +1,7 @@
 import { log as logger } from "@eliware/common/log";
 import loadEventHandler from "./handler-loader.mjs";
 import readEventDirectory from "./directory-reader.mjs";
-import filterEventFiles from "./file-filter.mjs";
+import filterEventFiles from "./discovery/filter.mjs";
 
 /** Find event files and load valid handlers. */
 const discoverEventHandlers = async ({
