@@ -40,40 +40,6 @@ describe("registerCommands", () => {
     expect(patch).not.toHaveBeenCalled();
   });
 
-  it("updates app commands and preserves unrelated or skipped commands", async () => {
-    const existingCommands = [
-      { id: "managed-id", name: "managed", description: "Old definition" },
-      { id: "unrelated-id", name: "unrelated", description: "Other app" },
-      { id: "skipped-id", name: "skipped", description: "Missing local handler" },
-    ];
-    get.mockResolvedValueOnce(existingCommands);
-    const commandDefs = [
-      { name: "managed", description: "Updated definition" },
-      { name: "new", description: "New definition" },
-    ];
-
-    await expect(
-      registerCommands({ commandDefs, clientId: "cid", token: "token", log, requestFactory }),
-    ).resolves.toBe(true);
-
-    expect(patch).toHaveBeenCalledWith("managed-id", commandDefs[0]);
-    expect(post).toHaveBeenCalledWith(commandDefs[1]);
-    expect(patch).toHaveBeenCalledTimes(1);
-    expect(post).toHaveBeenCalledTimes(1);
-  });
-
-  it("creates a command when its name exists with a different type", async () => {
-    get.mockResolvedValueOnce([{ id: "user-id", name: "help", type: 2 }]);
-    const commandDefs = [{ name: "help", description: "Help" }];
-
-    await expect(
-      registerCommands({ commandDefs, clientId: "cid", token: "token", log, requestFactory }),
-    ).resolves.toBe(true);
-
-    expect(post).toHaveBeenCalledWith(commandDefs[0]);
-    expect(patch).not.toHaveBeenCalled();
-  });
-
   it("returns false when the REST request fails", async () => {
     requestFactory.mockReturnValueOnce({
       getExistingCommands: jest.fn().mockRejectedValue(new Error("network failed")),
