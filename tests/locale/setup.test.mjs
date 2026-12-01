@@ -2,7 +2,7 @@ import { jest } from "@jest/globals";
 import readLocaleDirectory from "../../src/locale/directory-reader.mjs";
 import replaceLocaleStore from "../../src/locale/store/setup.mjs";
 
-const discoverFiles = jest.fn(() => []);
+const discoverFiles = jest.fn(() => ({ files: [], localesDir: undefined }));
 const readFiles = jest.fn(() => []);
 const loadDefinitions = jest.fn(() => []);
 const setupStore = jest.fn(replaceLocaleStore);
@@ -20,7 +20,7 @@ const setupLocaleStore = (await import("../../src/locale/setup.mjs")).default;
 
 describe("setupLocaleStore", () => {
   afterEach(() => {
-    discoverFiles.mockReset().mockReturnValue([]);
+    discoverFiles.mockReset().mockReturnValue({ files: [], localesDir: undefined });
     readFiles.mockReset().mockReturnValue([]);
     loadDefinitions.mockReset().mockReturnValue([]);
     setupStore.mockReset().mockImplementation(replaceLocaleStore);
@@ -29,7 +29,7 @@ describe("setupLocaleStore", () => {
 
   it("clears stale locales and stores loaded definitions", () => {
     locales.stale = { old: "value" };
-    discoverFiles.mockReturnValue(["en-US.json"]);
+    discoverFiles.mockReturnValue({ files: ["en-US.json"], localesDir: "/locales" });
     readFiles.mockReturnValue([{ file: "en-US.json", content: '{"hello":"Hello"}' }]);
     loadDefinitions.mockReturnValue([["en-US", { hello: "Hello" }]]);
     const msg = jest.fn();
@@ -66,18 +66,19 @@ describe("setupLocaleStore", () => {
     expect(result).toEqual({ msg, loadedLocales: ["en-US"] });
   });
 
-  it("loads defaults into the shared locale store", () => {
+  it("passes the directory resolved by discovery to the reader", () => {
+    discoverFiles.mockReturnValue({ files: [], localesDir: "/resolved-locales" });
     expect(setupLocaleStore({ locales, clearLocalesFn: clearLocales, setupStore })).toEqual({
       msg: undefined,
       loadedLocales: [],
     });
     expect(discoverFiles).toHaveBeenCalledWith({
-      localesDir: expect.any(String),
+      localesDir: undefined,
       fsLib: undefined,
     });
     expect(readFiles).toHaveBeenCalledWith({
       files: [],
-      localesDir: expect.any(String),
+      localesDir: "/resolved-locales",
       fsLib: undefined,
       log: expect.any(Object),
     });
@@ -99,7 +100,10 @@ describe("setupLocaleStore", () => {
       log,
       locales,
       clearLocalesFn: clearLocales,
-      discoverFiles: ({ localesDir, fsLib }) => readLocaleDirectory({ localesDir, fsLib }),
+      discoverFiles: ({ localesDir, fsLib }) => ({
+        files: readLocaleDirectory({ localesDir, fsLib }),
+        localesDir,
+      }),
     });
 
     expect(result.loadedLocales).toEqual([]);

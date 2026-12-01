@@ -11,13 +11,19 @@ describe("discoverLocaleFiles", () => {
 
   it("reads names from the directory reader", () => {
     const readDirectory = jest.fn(() => ["en-US.json"]);
-    expect(discoverLocaleFiles({ localesDir, readDirectory })).toEqual(["en-US.json"]);
+    expect(discoverLocaleFiles({ localesDir, readDirectory })).toEqual({
+      files: ["en-US.json"],
+      localesDir,
+    });
     expect(readDirectory).toHaveBeenCalledWith({ localesDir, fsLib: undefined });
   });
 
   it("uses the default directory reader", () => {
     readLocaleDirectory.mockReturnValue(["en-US.json"]);
-    expect(discoverLocaleFiles()).toEqual(["en-US.json"]);
+    expect(discoverLocaleFiles()).toEqual({
+      files: ["en-US.json"],
+      localesDir: expect.any(String),
+    });
     expect(readLocaleDirectory).toHaveBeenCalledWith({
       localesDir: expect.any(String),
       fsLib: undefined,

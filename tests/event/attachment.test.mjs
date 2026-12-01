@@ -2,28 +2,6 @@ import { jest } from "@jest/globals";
 import attachEventHandler from "../../src/event/attachment.mjs";
 
 describe("attachEventHandler", () => {
-  it("creates and attaches an event listener", async () => {
-    const client = { on: jest.fn() };
-    const handler = jest.fn();
-    const listeners = [];
-    const loadedEvents = [];
-    await attachEventHandler({
-      client,
-      context: {},
-      log: { error: jest.fn() },
-      msg: jest.fn(),
-      eventName: "ready",
-      commandHandlers: {},
-      handler,
-      onHandlerError: jest.fn(),
-      listeners,
-      loadedEvents,
-    });
-    expect(client.on).toHaveBeenCalledWith("ready", expect.any(Function));
-    expect(listeners).toEqual([["ready", client.on.mock.calls[0][1]]]);
-    expect(loadedEvents).toEqual(["ready"]);
-  });
-
   it("logs a missing client without adding an event", async () => {
     const log = { error: jest.fn() };
     const listeners = [];

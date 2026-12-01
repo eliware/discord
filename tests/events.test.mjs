@@ -21,6 +21,7 @@ describe("setupEvents", () => {
 
     expect(result.loadedEvents).toEqual(["ready"]);
     const listener = client.on.mock.calls[0][1];
+    expect(client.on).toHaveBeenCalledWith("ready", listener);
     listener("arg");
     await Promise.resolve();
     expect(handler).toHaveBeenCalledWith(

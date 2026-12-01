@@ -7,7 +7,8 @@ const discoverLocaleFiles = ({
   fsLib,
   readDirectory = readLocaleDirectory,
 } = {}) => {
-  return filterLocaleFiles(readDirectory({ localesDir, fsLib }));
+  const files = filterLocaleFiles(readDirectory({ localesDir, fsLib }));
+  return { files, localesDir };
 };
 
 export default discoverLocaleFiles;
