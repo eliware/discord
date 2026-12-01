@@ -34,3 +34,17 @@ it("uses the default client options when no arguments are given", () => {
     partials: [1, 2, 3],
   });
 });
+
+it("passes custom client options through option resolution", () => {
+  const client = {};
+  const ClientClass = jest.fn(() => client);
+  createDiscordClient({
+    clientOptions: { applicationId: "custom-app" },
+    ClientClass,
+  });
+  expect(ClientClass).toHaveBeenCalledWith({
+    intents: [],
+    partials: [1, 2, 3],
+    applicationId: "custom-app",
+  });
+});

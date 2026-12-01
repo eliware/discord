@@ -1,6 +1,6 @@
 import { log as logger } from "@eliware/common/log";
-import { path } from "@eliware/common/path";
 import createDiscordClient from "./client/factory.mjs";
+import resolveClientPaths from "./client/paths.mjs";
 import resolveClientCredentials from "./client/credentials.mjs";
 import createClientLocaleStore from "./client/locale-store.mjs";
 import setupClientShutdown from "./client/shutdown-setup.mjs";
@@ -10,24 +10,22 @@ import registerOptionalHandlers from "./handler-registration.mjs";
 import loginDiscordClient from "./client/login.mjs";
 import createClientLogger from "./client/logger.mjs";
 
-const createDiscord = async ({
-  clientId,
-  token,
-  log = logger,
-  rootDir = process.cwd(),
-  localesDir = path(rootDir, "locales"),
-  commandsDir = path(rootDir, "commands"),
-  eventsDir = path(rootDir, "events"),
-  intents,
-  partials,
-  context = {},
-  clientOptions = {},
-  enabled = true,
-  signals = false,
-  signalOptions = {},
-  processHandlers = false,
-  processHandlerOptions = {},
-} = {}) => {
+const createDiscord = async (options = {}) => {
+  const {
+    clientId,
+    token,
+    log = logger,
+    intents,
+    partials,
+    context = {},
+    clientOptions = {},
+    enabled = true,
+    signals = false,
+    signalOptions = {},
+    processHandlers = false,
+    processHandlerOptions = {},
+  } = options;
+  const { localesDir, commandsDir, eventsDir } = resolveClientPaths(options);
   if (enabled === false) return null;
   const credentials = resolveClientCredentials({ clientId, token });
   validateContext(context);
