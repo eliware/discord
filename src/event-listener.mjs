@@ -1,6 +1,6 @@
-import { createEventContext } from "./event/context.mjs";
+import createEventContext from "./event/context.mjs";
 
-export const createEventListener =
+const createEventListener =
   ({ client, context, log, msg, eventName, commandHandlers, handler, onHandlerError }) =>
   (...eventArgs) => {
     const handlerContext = createEventContext({
@@ -15,3 +15,5 @@ export const createEventListener =
       .then(() => handler(handlerContext, ...eventArgs))
       .catch((error) => onHandlerError(error, eventName));
   };
+
+export default createEventListener;

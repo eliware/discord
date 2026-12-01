@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { attachEventHandler } from "../../src/event/attachment.mjs";
+import attachEventHandler from "../../src/event/attachment.mjs";
 
 describe("attachEventHandler", () => {
   it("creates and attaches an event listener", async () => {

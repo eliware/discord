@@ -1,6 +1,6 @@
-import { shutdownDiscord } from "../shutdown.mjs";
+import shutdownDiscord from "../shutdown.mjs";
 
-export const setupClientShutdown = ({
+const setupClientShutdown = ({
   client,
   getCleanupEvents,
   clearLocalesFn,
@@ -16,3 +16,5 @@ export const setupClientShutdown = ({
   client.shutdown = cleanup;
   return cleanup;
 };
+
+export default setupClientShutdown;

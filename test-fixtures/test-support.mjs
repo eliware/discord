@@ -1,4 +1,4 @@
-import { log as sharedLog } from "@eliware/log";
+import { log as sharedLog } from "@eliware/common/log";
 
 export const withSilentDefaultLog = async (fn) => {
   const transports = sharedLog.transports ?? [];

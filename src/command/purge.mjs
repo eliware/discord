@@ -1,3 +1,5 @@
-import { runPurgeCoordinator } from "./purge/coordinator.mjs";
+import runPurgeCoordinator from "./purge/coordinator.mjs";
 
-export const purgeCommands = (options) => runPurgeCoordinator(options);
+const purgeCommands = (options) => runPurgeCoordinator(options);
+
+export default purgeCommands;

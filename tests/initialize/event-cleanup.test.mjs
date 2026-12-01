@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import { createListenerClient } from "../../test-fixtures/initialize-listener-client.mjs";
-import { setupEventCleanup } from "../../src/initialize/event-cleanup.mjs";
+import setupEventCleanup from "../../src/initialize/event-cleanup.mjs";
 
 it("returns event setup output and its cleanup function", async () => {
   const client = {};

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { createEventListener } from "../src/event-listener.mjs";
+import createEventListener from "../src/event-listener.mjs";
 
 describe("createEventListener", () => {
   it("passes event arguments to a handler", async () => {

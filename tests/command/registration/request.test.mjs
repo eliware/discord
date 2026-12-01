@@ -7,7 +7,8 @@ const defaultRoutes = {
 const defaultRest = jest.fn(() => ({ setToken: jest.fn().mockReturnThis() }));
 jest.unstable_mockModule("@discordjs/rest", () => ({ REST: defaultRest }));
 jest.unstable_mockModule("discord.js", () => ({ Routes: defaultRoutes }));
-const { createCommandRequest } = await import("../../../src/command/registration/request.mjs");
+const createCommandRequest = (await import("../../../src/command/registration/request.mjs"))
+  .default;
 
 it("constructs REST command requests with injected and default dependencies", async () => {
   const get = jest.fn().mockResolvedValue([]);

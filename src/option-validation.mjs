@@ -1,7 +1,7 @@
-import { isPlainObject } from "./object-validation.mjs";
+import isPlainObject from "./object-validation.mjs";
 
 /** Validate a string-keyed boolean option map. */
-export const validateBooleanMap = (value, allowedKeys, optionName) => {
+const validateBooleanMap = (value, allowedKeys, optionName) => {
   if (value === undefined) return;
   if (!isPlainObject(value)) {
     throw new TypeError(`${optionName} must be an object of boolean values.`);
@@ -13,3 +13,5 @@ export const validateBooleanMap = (value, allowedKeys, optionName) => {
     }
   }
 };
+
+export default validateBooleanMap;

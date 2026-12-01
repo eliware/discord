@@ -1,15 +1,16 @@
-import { log as logger } from "@eliware/log";
-import { cleanupEventListeners } from "./event/listener-cleanup.mjs";
-import { discoverEventHandlers } from "./event/discovery.mjs";
-import { createDefaultEventErrorHandler, createDefaultEventMessage } from "./event/defaults.mjs";
-import { attachEventHandler } from "./event/attachment.mjs";
+import { log as logger } from "@eliware/common/log";
+import cleanupEventListeners from "./event/listener-cleanup.mjs";
+import discoverEventHandlers from "./event/discovery.mjs";
+import createDefaultEventErrorHandler from "./event/default-error-handler.mjs";
+import createDefaultEventMessage from "./event/defaults.mjs";
+import attachEventHandler from "./event/attachment.mjs";
 
 /**
  * Load event handlers from a folder and attach them to a client.
  * @param {Object} options Setup values include the client, folder, message function, handlers, file methods, and module loader.
  * @returns {Promise<{ loadedEvents: string[] }>} Loaded event names and cleanup function.
  */
-export const setupEvents = async ({
+const setupEvents = async ({
   client,
   eventsDir,
   log = logger,
@@ -54,3 +55,5 @@ export const setupEvents = async ({
   }
   return { loadedEvents, cleanup };
 };
+
+export default setupEvents;

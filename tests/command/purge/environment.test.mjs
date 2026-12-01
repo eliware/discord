@@ -1,4 +1,4 @@
-import { resolvePurgeConfig } from "../../../src/command/purge/environment.mjs";
+import resolvePurgeConfig from "../../../src/command/purge/environment.mjs";
 import { withEnvironment } from "../../../test-fixtures/environment.mjs";
 
 it("uses the environment guild when no guild is supplied", () => {

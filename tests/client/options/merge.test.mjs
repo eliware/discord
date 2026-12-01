@@ -1,4 +1,4 @@
-import { mergeClientOptions } from "../../../src/client/options/merge.mjs";
+import mergeClientOptions from "../../../src/client/options/merge.mjs";
 
 describe("mergeClientOptions", () => {
   it("keeps normalized options when no client options are supplied", () => {

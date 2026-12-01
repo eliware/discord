@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { cleanupDiscordState } from "../../src/shutdown/cleanup.mjs";
+import cleanupDiscordState from "../../src/shutdown/cleanup.mjs";
 
 it("cleans event, locale, handler, and client state in order", async () => {
   const calls = [];

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { removeProcessHandlers } from "../../src/shutdown/process-handler-removal.mjs";
+import removeProcessHandlers from "../../src/shutdown/process-handler-removal.mjs";
 
 it("removes registered process handlers", () => {
   const removeHandlers = jest.fn();

@@ -1,4 +1,4 @@
-export const readCommandDirectory = ({ commandsDir, fsLib, log }) => {
+const readCommandDirectory = ({ commandsDir, fsLib, log }) => {
   try {
     if (fsLib.existsSync && !fsLib.existsSync(commandsDir)) {
       log.warn(`Commands directory does not exist: ${commandsDir}`);
@@ -10,3 +10,5 @@ export const readCommandDirectory = ({ commandsDir, fsLib, log }) => {
     return [];
   }
 };
+
+export default readCommandDirectory;

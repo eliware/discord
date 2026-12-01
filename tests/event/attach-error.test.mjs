@@ -1,4 +1,4 @@
-import { markEventListenerAttachError } from "../../src/event/attach-error.mjs";
+import markEventListenerAttachError from "../../src/event/attach-error.mjs";
 
 describe("markEventListenerAttachError", () => {
   it("marks and returns the original error", () => {

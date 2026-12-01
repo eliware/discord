@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { createClientLogger } from "../../src/client/logger.mjs";
+import createClientLogger from "../../src/client/logger.mjs";
 
 it("creates a logger scoped to the Discord client", () => {
   const child = { info: jest.fn() };

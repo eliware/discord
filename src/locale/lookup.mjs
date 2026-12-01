@@ -1,5 +1,5 @@
-import { log as logger } from "@eliware/log";
-import { resolveLocaleFallback } from "./fallback.mjs";
+import { log as logger } from "@eliware/common/log";
+import resolveLocaleFallback from "./fallback.mjs";
 
 const hasOwn = (value, key) => Object.hasOwn(value, key);
 
@@ -8,7 +8,7 @@ const hasOwn = (value, key) => Object.hasOwn(value, key);
  * @param {Object.<string, Object.<string, string>>} locales Locale messages.
  * @returns {Function} A function that returns a locale message or fallback text.
  */
-export const createLocaleLookup =
+const createLocaleLookup =
   (locales) =>
   (locale, key, defaultValue = "An important error occurred.", log = logger) => {
     const fallback = resolveLocaleFallback(locales, locale);
@@ -27,3 +27,5 @@ export const createLocaleLookup =
     }
     return messageMap[key];
   };
+
+export default createLocaleLookup;

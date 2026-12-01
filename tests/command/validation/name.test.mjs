@@ -1,4 +1,4 @@
-import { validateCommandName } from "../../../src/command/validation/name.mjs";
+import validateCommandName from "../../../src/command/validation/name.mjs";
 
 describe("validateCommandName", () => {
   it.each([

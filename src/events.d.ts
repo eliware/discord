@@ -1,6 +1,6 @@
 // Type definitions for event setup and registration
 import type { Client } from "discord.js";
-import type { Logger } from "@eliware/log";
+import type { LoggerWithConfiguredLevels as Logger } from "@eliware/common/log";
 
 export interface SetupEventsOptions {
   client: Client;

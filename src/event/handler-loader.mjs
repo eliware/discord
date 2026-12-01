@@ -1,11 +1,11 @@
-import { pathUrl } from "@eliware/path";
+import { pathUrl } from "@eliware/common/path";
 
 /**
  * Import and validate an event handler module.
  * @param {Object} options Event name, folder, loader, and logger.
  * @returns {Promise<Function|undefined>} A valid default handler when one exists.
  */
-export const loadEventHandler = async ({ eventName, eventsDir, importFn, log }) => {
+const loadEventHandler = async ({ eventName, eventsDir, importFn, log }) => {
   try {
     const module = await importFn(pathUrl(eventsDir, `${eventName}.mjs`));
     if (typeof module?.default !== "function") {
@@ -18,3 +18,5 @@ export const loadEventHandler = async ({ eventName, eventsDir, importFn, log }) 
     return undefined;
   }
 };
+
+export default loadEventHandler;

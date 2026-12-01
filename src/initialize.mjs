@@ -1,10 +1,10 @@
-import { setupEvents } from "./events.mjs";
-import { setupCommands } from "./command/setup.mjs";
-import { registerCommands } from "./command/registration.mjs";
-import { setupLocales } from "./locale/setup-api.mjs";
-import { setupEventCleanup } from "./initialize/event-cleanup.mjs";
+import setupEvents from "./events.mjs";
+import setupCommands from "./command/setup.mjs";
+import registerCommands from "./command/registration.mjs";
+import setupLocales from "./locale/setup-api.mjs";
+import setupEventCleanup from "./initialize/event-cleanup.mjs";
 
-export const initializeDiscord = async ({
+const initializeDiscord = async ({
   client,
   clientId,
   token,
@@ -72,3 +72,5 @@ export const initializeDiscord = async ({
     throw error;
   }
 };
+
+export default initializeDiscord;

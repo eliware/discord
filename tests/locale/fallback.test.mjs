@@ -1,4 +1,4 @@
-import { resolveLocaleFallback } from "../../src/locale/fallback.mjs";
+import resolveLocaleFallback from "../../src/locale/fallback.mjs";
 
 describe("resolveLocaleFallback", () => {
   it("keeps an available locale", () => {

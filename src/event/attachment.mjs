@@ -1,7 +1,7 @@
-import { createEventListener } from "../event-listener.mjs";
-import { markEventListenerAttachError } from "./attach-error.mjs";
+import createEventListener from "../event-listener.mjs";
+import markEventListenerAttachError from "./attach-error.mjs";
 
-export const attachEventHandler = async ({
+const attachEventHandler = async ({
   client,
   context,
   log,
@@ -37,3 +37,5 @@ export const attachEventHandler = async ({
     log.error(`Failed to load event ${eventName}:`, error);
   }
 };
+
+export default attachEventHandler;

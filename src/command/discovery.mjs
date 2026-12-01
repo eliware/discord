@@ -1,8 +1,6 @@
-import { readCommandDirectory } from "./directory-reader.mjs";
+import readCommandDirectory from "./directory-reader.mjs";
 
-export const discoverCommandFiles = ({
-  commandsDir,
-  fsLib,
-  log,
-  readDirectory = readCommandDirectory,
-}) => readDirectory({ commandsDir, fsLib, log }).filter((file) => file.endsWith(".json"));
+const discoverCommandFiles = ({ commandsDir, fsLib, log, readDirectory = readCommandDirectory }) =>
+  readDirectory({ commandsDir, fsLib, log }).filter((file) => file.endsWith(".json"));
+
+export default discoverCommandFiles;

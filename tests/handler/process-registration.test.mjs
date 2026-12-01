@@ -1,8 +1,9 @@
 import { jest } from "@jest/globals";
 
 const registerHandlers = jest.fn();
-jest.unstable_mockModule("@eliware/errors", () => ({ registerHandlers }));
-const { registerProcessHandlers } = await import("../../src/handler/process-registration.mjs");
+jest.unstable_mockModule("@eliware/common/errors", () => ({ registerHandlers }));
+const registerProcessHandlers = (await import("../../src/handler/process-registration.mjs"))
+  .default;
 
 it("registers process handlers with the app logger", () => {
   const registration = { removeHandlers: jest.fn() };

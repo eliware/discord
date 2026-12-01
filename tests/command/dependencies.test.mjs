@@ -1,4 +1,4 @@
-import { createCommandDependencies } from "../../src/command/dependencies.mjs";
+import createCommandDependencies from "../../src/command/dependencies.mjs";
 
 describe("createCommandDependencies", () => {
   it("provides filesystem and import defaults", () => {

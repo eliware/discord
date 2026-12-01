@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { reportLocaleFileFailure } from "../../src/locale/failure-reporting.mjs";
+import reportLocaleFileFailure from "../../src/locale/failure-reporting.mjs";
 
 it("reports the locale file and the original error", () => {
   const error = new Error("read failed");

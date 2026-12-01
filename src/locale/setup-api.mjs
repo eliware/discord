@@ -1,5 +1,5 @@
 import { clearLocales, locales, msg } from "./api.mjs";
-import { setupLocaleStore } from "./setup.mjs";
+import setupLocaleStore from "./setup.mjs";
 
 /**
  * Load locale JSON files from a folder.
@@ -8,5 +8,7 @@ import { setupLocaleStore } from "./setup.mjs";
  * @param {Object} [options.fsLib] File methods for tests.
  * @returns {{ msg: typeof msg, loadedLocales: string[] }} Message function and locale names.
  */
-export const setupLocales = (options = {}) =>
+const setupLocales = (options = {}) =>
   setupLocaleStore({ ...options, clearLocalesFn: clearLocales, locales, msg });
+
+export default setupLocales;

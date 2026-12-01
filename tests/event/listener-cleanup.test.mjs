@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { cleanupEventListeners } from "../../src/event/listener-cleanup.mjs";
+import cleanupEventListeners from "../../src/event/listener-cleanup.mjs";
 
 describe("cleanupEventListeners", () => {
   it("removes listeners and clears the listener list", () => {

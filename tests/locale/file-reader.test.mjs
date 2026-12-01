@@ -3,8 +3,8 @@ import { jest } from "@jest/globals";
 const readFileSync = jest.fn(() => "{}");
 const log = { error: jest.fn() };
 jest.unstable_mockModule("fs", () => ({ readFileSync }));
-jest.unstable_mockModule("@eliware/log", () => ({ log }));
-const { readLocaleFiles } = await import("../../src/locale/file-reader.mjs");
+jest.unstable_mockModule("@eliware/common/log", () => ({ log }));
+const readLocaleFiles = (await import("../../src/locale/file-reader.mjs")).default;
 
 describe("readLocaleFiles", () => {
   const localesDir = "/locales";

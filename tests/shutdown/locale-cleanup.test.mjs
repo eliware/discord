@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { cleanupShutdownLocales } from "../../src/shutdown/locale-cleanup.mjs";
+import cleanupShutdownLocales from "../../src/shutdown/locale-cleanup.mjs";
 
 describe("cleanupShutdownLocales", () => {
   it("runs the supplied locale cleanup", () => {

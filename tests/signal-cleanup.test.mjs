@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { createSignalCleanupHook } from "../src/signal-cleanup.mjs";
+import createSignalCleanupHook from "../src/signal-cleanup.mjs";
 
 describe("createSignalCleanupHook", () => {
   it("cleans up before calling the user hook", async () => {

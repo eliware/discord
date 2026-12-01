@@ -1,4 +1,6 @@
-export const mergeClientOptions = (normalizedOptions, clientOptions = {}) => ({
+const mergeClientOptions = (normalizedOptions, clientOptions = {}) => ({
   ...normalizedOptions,
   ...clientOptions,
 });
+
+export default mergeClientOptions;

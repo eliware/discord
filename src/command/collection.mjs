@@ -1,7 +1,7 @@
-import { loadCommandDefinitions } from "./definition-loader.mjs";
-import { loadCommandHandler } from "./handler-loader.mjs";
+import loadCommandDefinitions from "./definition-loader.mjs";
+import loadCommandHandler from "./handler-loader.mjs";
 
-export const createCommandCollection = async ({ files, commandsDir, fsLib, importFn, log }) => {
+const createCommandCollection = async ({ files, commandsDir, fsLib, importFn, log }) => {
   const commandHandlers = {};
   const commandDefs = [];
   for (const { name, definition } of loadCommandDefinitions({
@@ -17,3 +17,5 @@ export const createCommandCollection = async ({ files, commandsDir, fsLib, impor
   }
   return { commandDefs, commandHandlers };
 };
+
+export default createCommandCollection;

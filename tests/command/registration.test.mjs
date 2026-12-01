@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { registerCommands } from "../../src/command/registration.mjs";
+import registerCommands from "../../src/command/registration.mjs";
 import { withSilentDefaultLog } from "../../test-fixtures/test-support.mjs";
 import { withEnvironment } from "../../test-fixtures/environment.mjs";
 

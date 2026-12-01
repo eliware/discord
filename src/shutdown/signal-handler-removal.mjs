@@ -1,1 +1,3 @@
-export const removeSignalHandlers = (registration) => registration?.removeHandlers?.();
+const removeSignalHandlers = (registration) => registration?.removeHandlers?.();
+
+export default removeSignalHandlers;

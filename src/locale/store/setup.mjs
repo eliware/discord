@@ -1,6 +1,6 @@
-import { storeLocaleDefinitions } from "./store.mjs";
+import storeLocaleDefinitions from "./definitions.mjs";
 
-export const replaceLocaleStore = ({
+const replaceLocaleStore = ({
   locales,
   loaded,
   clearLocalesFn,
@@ -9,3 +9,5 @@ export const replaceLocaleStore = ({
   clearLocalesFn();
   storeDefinitions({ locales, loaded });
 };
+
+export default replaceLocaleStore;

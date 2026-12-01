@@ -14,24 +14,24 @@ Create a Discord.js client, load app files, send command definitions, and log in
 The function returns a client with a `shutdown()` method.
 It returns `null` when `enabled` is `false`.
 
-| Option                  | Default                            | Purpose                                               |
-| ----------------------- | ---------------------------------- | ----------------------------------------------------- |
-| `enabled`               | `true`                             | Set `false` to skip Discord setup and return `null`.  |
-| `clientId`              | `DISCORD_CLIENT_ID`                | Set the Discord application ID.                       |
-| `token`                 | `DISCORD_TOKEN`                    | Set the bot token.                                    |
-| `log`                   | `@eliware/log` logger              | Set a logger with a `child()` method.                 |
-| `rootDir`               | `process.cwd()`                    | Set the app root folder.                              |
-| `commandsDir`           | `rootDir/commands`                 | Set the command folder.                               |
-| `eventsDir`             | `rootDir/events`                   | Set the event folder.                                 |
-| `localesDir`            | `rootDir/locales`                  | Set the locale folder.                                |
-| `intents`               | All disabled                       | Enable the required Discord gateway intents.          |
-| `partials`              | Message, Channel, Reaction enabled | Enable incomplete Discord data objects.               |
-| `context`               | `{}`                               | Pass app values to event and command handlers.        |
-| `clientOptions`         | `{}`                               | Pass other Discord.js client options.                 |
-| `signals`               | `false`                            | Add library signal handlers for Discord-only cleanup. |
-| `signalOptions`         | `{}`                               | Pass options to `@eliware/signals`.                   |
-| `processHandlers`       | `false`                            | Add process error handlers from `@eliware/errors`.    |
-| `processHandlerOptions` | `{}`                               | Pass options to `@eliware/errors`.                    |
+| Option                  | Default                            | Purpose                                                   |
+| ----------------------- | ---------------------------------- | --------------------------------------------------------- |
+| `enabled`               | `true`                             | Set `false` to skip Discord setup and return `null`.      |
+| `clientId`              | `DISCORD_CLIENT_ID`                | Set the Discord application ID.                           |
+| `token`                 | `DISCORD_TOKEN`                    | Set the bot token.                                        |
+| `log`                   | `@eliware/common/log` logger       | Set a logger with a `child()` method.                     |
+| `rootDir`               | `process.cwd()`                    | Set the app root folder.                                  |
+| `commandsDir`           | `rootDir/commands`                 | Set the command folder.                                   |
+| `eventsDir`             | `rootDir/events`                   | Set the event folder.                                     |
+| `localesDir`            | `rootDir/locales`                  | Set the locale folder.                                    |
+| `intents`               | All disabled                       | Enable the required Discord gateway intents.              |
+| `partials`              | Message, Channel, Reaction enabled | Enable incomplete Discord data objects.                   |
+| `context`               | `{}`                               | Pass app values to event and command handlers.            |
+| `clientOptions`         | `{}`                               | Pass other Discord.js client options.                     |
+| `signals`               | `false`                            | Add library signal handlers for Discord-only cleanup.     |
+| `signalOptions`         | `{}`                               | Pass options to `@eliware/common/signals`.                |
+| `processHandlers`       | `false`                            | Add process error handlers from `@eliware/common/errors`. |
+| `processHandlerOptions` | `{}`                               | Pass options to `@eliware/common/errors`.                 |
 
 Set `clientId` and `token` in the options or process environment.
 Set `clientId` to the Discord application ID.

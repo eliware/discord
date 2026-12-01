@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { shutdownDiscord } from "../src/shutdown.mjs";
+import shutdownDiscord from "../src/shutdown.mjs";
 
 describe("shutdownDiscord", () => {
   it("cleans all state once", async () => {

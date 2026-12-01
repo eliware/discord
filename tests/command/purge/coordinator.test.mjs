@@ -3,8 +3,10 @@ import { withSilentDefaultLog } from "../../../test-fixtures/test-support.mjs";
 import { withEnvironment } from "../../../test-fixtures/environment.mjs";
 
 const sendPurgeRequest = jest.fn();
-jest.unstable_mockModule("../../../src/command/purge/request.mjs", () => ({ sendPurgeRequest }));
-const { runPurgeCoordinator } = await import("../../../src/command/purge/coordinator.mjs");
+jest.unstable_mockModule("../../../src/command/purge/request.mjs", () => ({
+  default: sendPurgeRequest,
+}));
+const runPurgeCoordinator = (await import("../../../src/command/purge/coordinator.mjs")).default;
 
 afterEach(() => {
   jest.clearAllMocks();

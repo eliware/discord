@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { loadEventHandler } from "../../src/event/handler-loader.mjs";
+import loadEventHandler from "../../src/event/handler-loader.mjs";
 
 describe("loadEventHandler", () => {
   const log = { error: jest.fn(), warn: jest.fn() };

@@ -1,1 +1,3 @@
-export const removeProcessHandlers = (registration) => registration?.removeHandlers?.();
+const removeProcessHandlers = (registration) => registration?.removeHandlers?.();
+
+export default removeProcessHandlers;

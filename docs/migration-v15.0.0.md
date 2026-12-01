@@ -27,7 +27,7 @@ Pass `rootDir`, `commandsDir`, `eventsDir`, or `localesDir` when the app uses ot
 
 If the app passes a custom `log` value, make sure that the logger has a `child()` method.
 Make sure that `child()` returns a logger.
-The default `@eliware/log` logger meets this requirement.
+The default `@eliware/common/log` logger meets this requirement.
 
 ## Check the bot setup
 

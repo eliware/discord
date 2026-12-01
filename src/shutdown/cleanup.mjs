@@ -1,7 +1,7 @@
-import { cleanupShutdownClient } from "./client-cleanup.mjs";
-import { cleanupShutdownLocales } from "./locale-cleanup.mjs";
+import cleanupShutdownClient from "./client-cleanup.mjs";
+import cleanupShutdownLocales from "./locale-cleanup.mjs";
 
-export const cleanupDiscordState = async (
+const cleanupDiscordState = async (
   client,
   { cleanupEvents, clearLocalesFn, signalRegistration, processHandlerRegistration },
 ) => {
@@ -15,3 +15,5 @@ export const cleanupDiscordState = async (
     }
   }
 };
+
+export default cleanupDiscordState;

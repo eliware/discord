@@ -1,4 +1,4 @@
-import { validateCommandDescription } from "../../../src/command/validation/description.mjs";
+import validateCommandDescription from "../../../src/command/validation/description.mjs";
 
 describe("validateCommandDescription", () => {
   it.each([undefined, 1, "", "x".repeat(101)])("rejects invalid description %#", (description) => {

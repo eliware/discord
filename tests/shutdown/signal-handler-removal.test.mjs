@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { removeSignalHandlers } from "../../src/shutdown/signal-handler-removal.mjs";
+import removeSignalHandlers from "../../src/shutdown/signal-handler-removal.mjs";
 
 it("removes registered signal handlers", () => {
   const removeHandlers = jest.fn();

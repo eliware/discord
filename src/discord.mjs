@@ -1,15 +1,15 @@
-import { log as logger } from "@eliware/log";
-import { path } from "@eliware/path";
-import { createDiscordClient } from "./client/create.mjs";
-import { createClientLocaleStore } from "./client/locale-store.mjs";
-import { setupClientShutdown } from "./client/shutdown-setup.mjs";
-import { initializeDiscord } from "./initialize.mjs";
-import { validateContext } from "./context-validation.mjs";
-import { registerOptionalHandlers } from "./handler-registration.mjs";
-import { loginDiscordClient } from "./client/login.mjs";
-import { createClientLogger } from "./client/logger.mjs";
+import { log as logger } from "@eliware/common/log";
+import { path } from "@eliware/common/path";
+import createDiscordClient from "./client/create.mjs";
+import createClientLocaleStore from "./client/locale-store.mjs";
+import setupClientShutdown from "./client/shutdown-setup.mjs";
+import initializeDiscord from "./initialize.mjs";
+import validateContext from "./context-validation.mjs";
+import registerOptionalHandlers from "./handler-registration.mjs";
+import loginDiscordClient from "./client/login.mjs";
+import createClientLogger from "./client/logger.mjs";
 
-export const createDiscord = async ({
+const createDiscord = async ({
   clientId,
   token = process.env.DISCORD_TOKEN,
   log = logger,
@@ -74,3 +74,5 @@ export const createDiscord = async ({
     throw error;
   }
 };
+
+export default createDiscord;

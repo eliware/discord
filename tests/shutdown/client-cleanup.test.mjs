@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { cleanupShutdownClient } from "../../src/shutdown/client-cleanup.mjs";
+import cleanupShutdownClient from "../../src/shutdown/client-cleanup.mjs";
 
 describe("cleanupShutdownClient", () => {
   it("removes registered handlers and destroys the client", async () => {

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { loadLocaleDefinitions } from "../../src/locale/definition-loader.mjs";
+import loadLocaleDefinitions from "../../src/locale/definition-loader.mjs";
 
 describe("loadLocaleDefinitions", () => {
   const log = { error: jest.fn() };

@@ -7,17 +7,17 @@ const defaultSetupEventsFn = jest.fn(async () => ({ loadedEvents: [] }));
 const defaultRegisterCommandsFn = jest.fn(async () => true);
 
 jest.unstable_mockModule("../src/locale/setup-api.mjs", () => ({
-  setupLocales: defaultSetupLocalesFn,
+  default: defaultSetupLocalesFn,
 }));
 jest.unstable_mockModule("../src/command/setup.mjs", () => ({
-  setupCommands: defaultSetupCommandsFn,
+  default: defaultSetupCommandsFn,
 }));
-jest.unstable_mockModule("../src/events.mjs", () => ({ setupEvents: defaultSetupEventsFn }));
+jest.unstable_mockModule("../src/events.mjs", () => ({ default: defaultSetupEventsFn }));
 jest.unstable_mockModule("../src/command/registration.mjs", () => ({
-  registerCommands: defaultRegisterCommandsFn,
+  default: defaultRegisterCommandsFn,
 }));
 
-const { initializeDiscord } = await import("../src/initialize.mjs");
+const initializeDiscord = (await import("../src/initialize.mjs")).default;
 
 const log = { error: jest.fn(), info: jest.fn(), warn: jest.fn() };
 const base = {

@@ -1,7 +1,7 @@
-import { registerSignalHandlers } from "./handler/signal-registration.mjs";
-import { registerProcessHandlers } from "./handler/process-registration.mjs";
+import registerSignalHandlers from "./handler/signal-registration.mjs";
+import registerProcessHandlers from "./handler/process-registration.mjs";
 
-export const registerOptionalHandlers = ({
+const registerOptionalHandlers = ({
   signals,
   signalOptions,
   processHandlers,
@@ -26,3 +26,5 @@ export const registerOptionalHandlers = ({
     }
   }
 };
+
+export default registerOptionalHandlers;

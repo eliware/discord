@@ -1,4 +1,4 @@
-export const createEventCleanup = (client) => {
+const createEventCleanup = (client) => {
   if (
     typeof client?.eventNames !== "function" ||
     typeof client.listeners !== "function" ||
@@ -16,3 +16,5 @@ export const createEventCleanup = (client) => {
     }
   };
 };
+
+export default createEventCleanup;

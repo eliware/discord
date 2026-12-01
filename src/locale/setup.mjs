@@ -1,11 +1,11 @@
-import { log as logger } from "@eliware/log";
-import { path } from "@eliware/path";
-import { discoverLocaleFiles } from "./discovery.mjs";
-import { readLocaleFiles } from "./file-reader.mjs";
-import { loadLocaleDefinitions } from "./definition-loader.mjs";
-import { replaceLocaleStore } from "./store-setup.mjs";
+import { log as logger } from "@eliware/common/log";
+import { path } from "@eliware/common/path";
+import discoverLocaleFiles from "./discovery.mjs";
+import readLocaleFiles from "./file-reader.mjs";
+import loadLocaleDefinitions from "./definition-loader.mjs";
+import replaceLocaleStore from "./store/setup.mjs";
 
-export const setupLocaleStore = ({
+const setupLocaleStore = ({
   localesDir = path(import.meta, "..", "..", "locales"),
   log = logger,
   fsLib,
@@ -23,3 +23,5 @@ export const setupLocaleStore = ({
   setupStore({ locales: localeMaps, loaded, clearLocalesFn });
   return { msg, loadedLocales: Object.keys(localeMaps) };
 };
+
+export default setupLocaleStore;

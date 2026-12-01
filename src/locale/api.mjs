@@ -1,5 +1,5 @@
-import { createLocaleStore } from "./store.mjs";
-import { createLocaleLookup } from "./lookup.mjs";
+import createLocaleStore from "./store.mjs";
+import createLocaleLookup from "./lookup.mjs";
 
 const sharedLocaleStore = createLocaleStore();
 export const locales = sharedLocaleStore.locales;

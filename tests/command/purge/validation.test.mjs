@@ -1,4 +1,4 @@
-import { hasPurgeCredentials } from "../../../src/command/purge/validation.mjs";
+import hasPurgeCredentials from "../../../src/command/purge/validation.mjs";
 
 describe("hasPurgeCredentials", () => {
   it("requires both a client ID and token", () => {

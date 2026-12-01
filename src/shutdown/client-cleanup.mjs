@@ -1,6 +1,6 @@
-import { cleanupShutdownHandlers } from "./handler-cleanup.mjs";
+import cleanupShutdownHandlers from "./handler-cleanup.mjs";
 
-export const cleanupShutdownClient = async (
+const cleanupShutdownClient = async (
   client,
   { signalRegistration, processHandlerRegistration },
 ) => {
@@ -10,3 +10,5 @@ export const cleanupShutdownClient = async (
     if (typeof client.destroy === "function") await client.destroy();
   }
 };
+
+export default cleanupShutdownClient;

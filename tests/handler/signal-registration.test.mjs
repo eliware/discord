@@ -2,9 +2,11 @@ import { jest } from "@jest/globals";
 
 const registerSignals = jest.fn();
 const createSignalCleanupHook = jest.fn(() => "cleanup-hook");
-jest.unstable_mockModule("@eliware/signals", () => ({ registerSignals }));
-jest.unstable_mockModule("../../src/signal-cleanup.mjs", () => ({ createSignalCleanupHook }));
-const { registerSignalHandlers } = await import("../../src/handler/signal-registration.mjs");
+jest.unstable_mockModule("@eliware/common/signals", () => ({ registerSignals }));
+jest.unstable_mockModule("../../src/signal-cleanup.mjs", () => ({
+  default: createSignalCleanupHook,
+}));
+const registerSignalHandlers = (await import("../../src/handler/signal-registration.mjs")).default;
 
 it("registers signal handlers with a cleanup hook", () => {
   const registration = { removeHandlers: jest.fn() };

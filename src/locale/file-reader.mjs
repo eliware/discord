@@ -1,9 +1,9 @@
-import { log as logger } from "@eliware/log";
-import { path } from "@eliware/path";
+import { log as logger } from "@eliware/common/log";
+import { path } from "@eliware/common/path";
 import { readFileSync } from "fs";
-import { reportLocaleFileFailure } from "./failure-reporting.mjs";
+import reportLocaleFileFailure from "./failure-reporting.mjs";
 
-export const readLocaleFiles = ({ files, localesDir, fsLib = { readFileSync }, log = logger }) =>
+const readLocaleFiles = ({ files, localesDir, fsLib = { readFileSync }, log = logger }) =>
   files
     .map((file) => {
       try {
@@ -14,3 +14,5 @@ export const readLocaleFiles = ({ files, localesDir, fsLib = { readFileSync }, l
       }
     })
     .filter(Boolean);
+
+export default readLocaleFiles;

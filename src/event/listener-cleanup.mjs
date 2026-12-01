@@ -4,7 +4,7 @@
  * @param {Array<[string, Function]>} listeners Attached event listeners.
  * @returns {void}
  */
-export const cleanupEventListeners = (client, listeners) => {
+const cleanupEventListeners = (client, listeners) => {
   let cleanupError;
   for (const [eventName, listener] of listeners) {
     try {
@@ -16,3 +16,5 @@ export const cleanupEventListeners = (client, listeners) => {
   listeners.length = 0;
   if (cleanupError) throw cleanupError;
 };
+
+export default cleanupEventListeners;

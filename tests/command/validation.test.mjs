@@ -1,4 +1,4 @@
-import { validateCommandDefinition } from "../../src/command/validation.mjs";
+import validateCommandDefinition from "../../src/command/validation.mjs";
 
 describe("validateCommandDefinition", () => {
   it("returns object validation errors", () => {

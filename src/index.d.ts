@@ -1,5 +1,5 @@
 import type { Client, ClientOptions } from "discord.js";
-import type { Logger } from "@eliware/log";
+import type { LoggerWithConfiguredLevels as Logger } from "@eliware/common/log";
 
 export type { PurgeCommandsOptions } from "./command/purge.d.ts";
 export type DiscordClient = Client & { shutdown: () => Promise<void> };

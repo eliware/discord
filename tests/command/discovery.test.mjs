@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { discoverCommandFiles } from "../../src/command/discovery.mjs";
+import discoverCommandFiles from "../../src/command/discovery.mjs";
 
 describe("discoverCommandFiles", () => {
   const commandsDir = "/commands";

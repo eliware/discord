@@ -55,7 +55,7 @@ Do not set these reserved keys in `context`.
 
 ## Logger
 
-The package uses the default `@eliware/log` logger when `log` is not set.
+The package uses the default `@eliware/common/log` logger when `log` is not set.
 If you pass `log`, provide a logger with a `child()` method that returns a logger.
 
 ## Optional handlers

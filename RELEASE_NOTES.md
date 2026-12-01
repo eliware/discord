@@ -1,5 +1,14 @@
 # Release Notes
 
+## 16.0.0 — 2026-12-01
+
+### Changed
+
+- The package and consumer specification move to version 16.0.0 and 16.0.
+- The package replaces `@eliware/errors`, `@eliware/log`, `@eliware/path`, and `@eliware/signals` with matching `@eliware/common` entry points.
+- The package updates `@eliware/common` and `@eliware/test` to version 16.0.0 and updates `discord.js` to 14.28.1.
+- Runtime imports, type imports, tests, and guides use the shared package entry points.
+
 ## 15.0.2 — 2026-10-28
 
 ### Changed

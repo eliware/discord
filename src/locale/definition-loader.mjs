@@ -1,8 +1,8 @@
-import { validateLocale } from "./validation.mjs";
-import { reportLocaleFileFailure } from "./failure-reporting.mjs";
+import validateLocale from "./validation.mjs";
+import reportLocaleFileFailure from "./failure-reporting.mjs";
 
 /** Parse and validate locale file contents. */
-export const loadLocaleDefinitions = ({ files, log }) => {
+const loadLocaleDefinitions = ({ files, log }) => {
   const definitions = [];
   for (const { file, content } of files) {
     try {
@@ -17,3 +17,5 @@ export const loadLocaleDefinitions = ({ files, log }) => {
   }
   return definitions;
 };
+
+export default loadLocaleDefinitions;

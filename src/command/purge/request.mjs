@@ -1,7 +1,7 @@
 import { REST } from "@discordjs/rest";
 import { Routes } from "discord.js";
 
-export const sendPurgeRequest = async ({ clientId, token, guildId, log }) => {
+const sendPurgeRequest = async ({ clientId, token, guildId, log }) => {
   const rest = new REST({ version: "10" }).setToken(token);
   const route = guildId
     ? Routes.applicationGuildCommands(clientId, guildId)
@@ -13,3 +13,5 @@ export const sendPurgeRequest = async ({ clientId, token, guildId, log }) => {
       : "All global application commands purged.",
   );
 };
+
+export default sendPurgeRequest;

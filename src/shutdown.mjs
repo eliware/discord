@@ -1,7 +1,7 @@
-import { getShutdownPromise } from "./shutdown/promise.mjs";
-import { cleanupDiscordState } from "./shutdown/cleanup.mjs";
+import getShutdownPromise from "./shutdown/promise.mjs";
+import cleanupDiscordState from "./shutdown/cleanup.mjs";
 
-export const shutdownDiscord = (client, options = {}) => {
+const shutdownDiscord = (client, options = {}) => {
   if (!client) return Promise.resolve();
   const { cleanupEvents = () => {}, clearLocalesFn, registrations } = options;
   return getShutdownPromise(client, () =>
@@ -14,3 +14,5 @@ export const shutdownDiscord = (client, options = {}) => {
     ),
   );
 };
+
+export default shutdownDiscord;

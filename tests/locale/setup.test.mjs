@@ -1,22 +1,22 @@
 import { jest } from "@jest/globals";
-import { readLocaleDirectory } from "../../src/locale/directory-reader.mjs";
-import { replaceLocaleStore } from "../../src/locale/store-setup.mjs";
+import readLocaleDirectory from "../../src/locale/directory-reader.mjs";
+import replaceLocaleStore from "../../src/locale/store/setup.mjs";
 
 const discoverFiles = jest.fn(() => []);
 const readFiles = jest.fn(() => []);
 const loadDefinitions = jest.fn(() => []);
 const setupStore = jest.fn(replaceLocaleStore);
 jest.unstable_mockModule("../../src/locale/discovery.mjs", () => ({
-  discoverLocaleFiles: discoverFiles,
+  default: discoverFiles,
 }));
 jest.unstable_mockModule("../../src/locale/file-reader.mjs", () => ({
-  readLocaleFiles: readFiles,
+  default: readFiles,
 }));
 jest.unstable_mockModule("../../src/locale/definition-loader.mjs", () => ({
-  loadLocaleDefinitions: loadDefinitions,
+  default: loadDefinitions,
 }));
 const { clearLocales, locales } = await import("../../src/locale/api.mjs");
-const { setupLocaleStore } = await import("../../src/locale/setup.mjs");
+const setupLocaleStore = (await import("../../src/locale/setup.mjs")).default;
 
 describe("setupLocaleStore", () => {
   afterEach(() => {

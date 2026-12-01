@@ -1,7 +1,7 @@
-import { path, pathUrl } from "@eliware/path";
+import { path, pathUrl } from "@eliware/common/path";
 
 /** Import a command handler when its file exists and exports a function. */
-export const loadCommandHandler = async ({ name, commandsDir, fsLib, importFn, log }) => {
+const loadCommandHandler = async ({ name, commandsDir, fsLib, importFn, log }) => {
   const handlerPath = path(commandsDir, `${name}.mjs`);
   try {
     if (fsLib.existsSync && !fsLib.existsSync(handlerPath)) {
@@ -19,3 +19,5 @@ export const loadCommandHandler = async ({ name, commandsDir, fsLib, importFn, l
     return undefined;
   }
 };
+
+export default loadCommandHandler;

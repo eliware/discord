@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { loadCommandDefinitions } from "../../src/command/definition-loader.mjs";
+import loadCommandDefinitions from "../../src/command/definition-loader.mjs";
 
 describe("loadCommandDefinitions", () => {
   const log = { error: jest.fn() };

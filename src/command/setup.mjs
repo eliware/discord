@@ -1,9 +1,9 @@
-import { log as logger } from "@eliware/log";
-import { createCommandDependencies } from "./dependencies.mjs";
-import { discoverCommandFiles } from "./discovery.mjs";
-import { createCommandCollection } from "./collection.mjs";
+import { log as logger } from "@eliware/common/log";
+import createCommandDependencies from "./dependencies.mjs";
+import discoverCommandFiles from "./discovery.mjs";
+import createCommandCollection from "./collection.mjs";
 
-export const setupCommands = async ({ commandsDir, log = logger, fsLib, importFn } = {}) => {
+const setupCommands = async ({ commandsDir, log = logger, fsLib, importFn } = {}) => {
   const { fsLib: commandFs, importFn: commandImport } = createCommandDependencies({
     fsLib,
     importFn,
@@ -17,3 +17,5 @@ export const setupCommands = async ({ commandsDir, log = logger, fsLib, importFn
     log,
   });
 };
+
+export default setupCommands;

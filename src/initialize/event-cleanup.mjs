@@ -1,6 +1,6 @@
-import { createEventCleanup } from "../event/cleanup-snapshot.mjs";
+import createEventCleanup from "../event/cleanup-snapshot.mjs";
 
-export const setupEventCleanup = async ({ client, setupEventsFn, eventOptions }) => {
+const setupEventCleanup = async ({ client, setupEventsFn, eventOptions }) => {
   const fallbackCleanup = createEventCleanup(client);
   try {
     const eventResult = await setupEventsFn(eventOptions);
@@ -14,3 +14,5 @@ export const setupEventCleanup = async ({ client, setupEventsFn, eventOptions })
     throw error;
   }
 };
+
+export default setupEventCleanup;

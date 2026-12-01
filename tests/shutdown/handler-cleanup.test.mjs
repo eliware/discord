@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { cleanupShutdownHandlers } from "../../src/shutdown/handler-cleanup.mjs";
+import cleanupShutdownHandlers from "../../src/shutdown/handler-cleanup.mjs";
 
 describe("cleanupShutdownHandlers", () => {
   it("removes signal and process handlers", () => {

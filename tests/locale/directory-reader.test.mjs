@@ -2,7 +2,7 @@ import { jest } from "@jest/globals";
 
 const readdirSync = jest.fn(() => []);
 jest.unstable_mockModule("fs", () => ({ readdirSync }));
-const { readLocaleDirectory } = await import("../../src/locale/directory-reader.mjs");
+const readLocaleDirectory = (await import("../../src/locale/directory-reader.mjs")).default;
 
 describe("readLocaleDirectory", () => {
   const localesDir = "/locales";

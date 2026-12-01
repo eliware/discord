@@ -1,7 +1,7 @@
-import { isPlainObject } from "./object-validation.mjs";
+import isPlainObject from "./object-validation.mjs";
 
 /** Validate application context and reserve framework-owned fields. */
-export const validateContext = (
+const validateContext = (
   value,
   reservedKeys = new Set(["client", "log", "msg", "commandHandlers"]),
 ) => {
@@ -11,3 +11,5 @@ export const validateContext = (
       throw new RangeError(`context cannot define reserved key: ${key}`);
   }
 };
+
+export default validateContext;

@@ -1,5 +1,6 @@
 import { jest } from "@jest/globals";
-import { path } from "@eliware/path";
+import { EventEmitter } from "node:events";
+import { path } from "@eliware/common/path";
 import { log, setup } from "../test-fixtures/discord-setup.mjs";
 import { withEnvironment } from "../test-fixtures/environment.mjs";
 
@@ -9,13 +10,13 @@ jest.unstable_mockModule("discord.js", () => ({
   Partials: {},
 }));
 jest.unstable_mockModule("../src/command/registration.mjs", () => ({
-  registerCommands: jest.fn(),
+  default: jest.fn(),
 }));
 const initialize = jest.fn(async () => () => {});
-jest.unstable_mockModule("../src/initialize.mjs", () => ({ initializeDiscord: initialize }));
+jest.unstable_mockModule("../src/initialize.mjs", () => ({ default: initialize }));
 
 const { Client } = await import("discord.js");
-const { createDiscord } = await import("../src/discord.mjs");
+const createDiscord = (await import("../src/discord.mjs")).default;
 
 afterEach(() => {
   jest.clearAllMocks();
@@ -92,7 +93,10 @@ it("cleans up the client after login fails", async () => {
 });
 
 it("cleans up signal and process handlers", async () => {
-  const processObj = { on: jest.fn(), once: jest.fn(), off: jest.fn(), exit: jest.fn() };
+  const processObj = new EventEmitter();
+  jest.spyOn(processObj, "on");
+  jest.spyOn(processObj, "off");
+  processObj.exit = jest.fn();
   const signalHook = jest.fn().mockResolvedValue(undefined);
   const client = { login: jest.fn().mockResolvedValue("ok"), destroy: jest.fn() };
   Client.mockImplementation(() => client);
@@ -128,7 +132,10 @@ it("uses the child logger", async () => {
 });
 
 it("accepts signals without a user hook", async () => {
-  const processObj = { on: jest.fn(), once: jest.fn(), off: jest.fn(), exit: jest.fn() };
+  const processObj = new EventEmitter();
+  jest.spyOn(processObj, "on");
+  jest.spyOn(processObj, "off");
+  processObj.exit = jest.fn();
   const client = { login: jest.fn().mockResolvedValue("ok"), destroy: jest.fn() };
   Client.mockImplementation(() => client);
   await createDiscord({

@@ -1,4 +1,4 @@
-export function splitMsg(message, maxLength = 2000) {
+function splitMsg(message, maxLength = 2000) {
   if (typeof message !== "string") throw new TypeError("msg must be a string.");
   if (!Number.isInteger(maxLength) || maxLength < 1) {
     throw new RangeError("maxLength must be a positive integer.");
@@ -20,3 +20,5 @@ export function splitMsg(message, maxLength = 2000) {
   chunks.push(remaining);
   return chunks;
 }
+
+export default splitMsg;

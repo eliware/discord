@@ -1,8 +1,8 @@
-import { path } from "@eliware/path";
-import { validateCommandDefinition } from "./validation.mjs";
+import { path } from "@eliware/common/path";
+import validateCommandDefinition from "./validation.mjs";
 
 /** Parse and validate command definition files in order. */
-export function* loadCommandDefinitions({ files, commandsDir, fsLib, log }) {
+function* loadCommandDefinitions({ files, commandsDir, fsLib, log }) {
   for (const file of files) {
     try {
       const definition = JSON.parse(fsLib.readFileSync(path(commandsDir, file), "utf8"));
@@ -20,3 +20,5 @@ export function* loadCommandDefinitions({ files, commandsDir, fsLib, log }) {
     }
   }
 }
+
+export default loadCommandDefinitions;

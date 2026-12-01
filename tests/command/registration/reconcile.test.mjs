@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { reconcileCommands } from "../../../src/command/registration/reconcile.mjs";
+import reconcileCommands from "../../../src/command/registration/reconcile.mjs";
 
 describe("reconcileCommands", () => {
   it("updates a matching command without creating a duplicate", async () => {

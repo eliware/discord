@@ -1,4 +1,4 @@
-import { resolveRegistrationConfig } from "../../../src/command/registration/environment.mjs";
+import resolveRegistrationConfig from "../../../src/command/registration/environment.mjs";
 import { withEnvironment } from "../../../test-fixtures/environment.mjs";
 
 describe("resolveRegistrationConfig", () => {

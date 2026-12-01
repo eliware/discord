@@ -9,7 +9,7 @@ const setToken = jest.fn().mockReturnThis();
 const REST = jest.fn(() => ({ setToken, put }));
 jest.unstable_mockModule("@discordjs/rest", () => ({ REST }));
 jest.unstable_mockModule("discord.js", () => ({ Routes }));
-const { sendPurgeRequest } = await import("../../../src/command/purge/request.mjs");
+const sendPurgeRequest = (await import("../../../src/command/purge/request.mjs")).default;
 
 afterEach(() => jest.clearAllMocks());
 

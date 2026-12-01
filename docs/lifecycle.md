@@ -47,7 +47,7 @@ Call `shutdownApp` for manual shutdown too.
 
 ## Signals
 
-Set `signals: true` to add signal handlers from `@eliware/signals`.
+Set `signals: true` to add signal handlers from `@eliware/common/signals`.
 The package runs client cleanup before it calls a custom `signalOptions.shutdownHook`.
 It sets `exit: false`, so the signal handler does not exit the process.
 The package does not add signal handlers when Discord is disabled.
@@ -58,7 +58,7 @@ coordinator. Do not use two signal coordinators.
 
 ## Process errors
 
-Set `processHandlers: true` to add handlers from `@eliware/errors`.
+Set `processHandlers: true` to add handlers from `@eliware/common/errors`.
 The dependency handles uncaught exceptions, unhandled rejections, and warnings by default.
 The package removes these handlers during client shutdown.
 

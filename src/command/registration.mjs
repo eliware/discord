@@ -1,10 +1,10 @@
-import { log as logger } from "@eliware/log";
-import { reportRegistrationError } from "./registration-error.mjs";
-import { resolveRegistrationConfig } from "./registration/environment.mjs";
-import { createCommandRequest } from "./registration/request.mjs";
-import { reconcileCommands } from "./registration/reconcile.mjs";
+import { log as logger } from "@eliware/common/log";
+import reportRegistrationError from "./registration-error.mjs";
+import resolveRegistrationConfig from "./registration/environment.mjs";
+import createCommandRequest from "./registration/request.mjs";
+import reconcileCommands from "./registration/reconcile.mjs";
 
-export const registerCommands = async (options = {}) => {
+const registerCommands = async (options = {}) => {
   const { commandDefs, log = logger, restClass, routes } = options;
   const { clientId, token } = resolveRegistrationConfig(options);
   if (!token) {
@@ -30,3 +30,5 @@ export const registerCommands = async (options = {}) => {
     return false;
   }
 };
+
+export default registerCommands;

@@ -1,8 +1,8 @@
-import { createLocaleLookup } from "../locale/lookup.mjs";
-import { setupLocaleStore } from "../locale/setup.mjs";
-import { createLocaleStore } from "../locale/store.mjs";
+import createLocaleLookup from "../locale/lookup.mjs";
+import setupLocaleStore from "../locale/setup.mjs";
+import createLocaleStore from "../locale/store.mjs";
 
-export const createClientLocaleStore = () => {
+const createClientLocaleStore = () => {
   const store = createLocaleStore();
   const msg = createLocaleLookup(store.locales);
   return {
@@ -17,3 +17,5 @@ export const createClientLocaleStore = () => {
       }),
   };
 };
+
+export default createClientLocaleStore;

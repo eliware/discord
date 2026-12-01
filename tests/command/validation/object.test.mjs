@@ -1,4 +1,4 @@
-import { validateCommandObject } from "../../../src/command/validation/object.mjs";
+import validateCommandObject from "../../../src/command/validation/object.mjs";
 
 describe("validateCommandObject", () => {
   it.each([null, undefined, [], "help", 1])("rejects a non-object definition %#", (definition) => {

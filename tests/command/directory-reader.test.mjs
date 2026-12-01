@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { readCommandDirectory } from "../../src/command/directory-reader.mjs";
+import readCommandDirectory from "../../src/command/directory-reader.mjs";
 
 describe("readCommandDirectory", () => {
   const commandsDir = "/commands";

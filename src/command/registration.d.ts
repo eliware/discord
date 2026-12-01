@@ -1,4 +1,4 @@
-import type { Logger } from "@eliware/log";
+import type { LoggerWithConfiguredLevels as Logger } from "@eliware/common/log";
 
 export interface RegisterCommandsOptions {
   commandDefs: unknown[];

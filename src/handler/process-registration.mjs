@@ -1,4 +1,6 @@
-import { registerHandlers } from "@eliware/errors";
+import { registerHandlers } from "@eliware/common/errors";
 
-export const registerProcessHandlers = ({ processHandlerOptions, log }) =>
+const registerProcessHandlers = ({ processHandlerOptions, log }) =>
   registerHandlers({ ...processHandlerOptions, log });
+
+export default registerProcessHandlers;

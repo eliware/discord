@@ -1,9 +1,9 @@
-import { log as logger } from "@eliware/log";
+import { log as logger } from "@eliware/common/log";
 import { readdirSync } from "fs";
-import { loadEventHandler } from "./handler-loader.mjs";
+import loadEventHandler from "./handler-loader.mjs";
 
 /** Find event files and load valid handlers. */
-export const discoverEventHandlers = async ({
+const discoverEventHandlers = async ({
   eventsDir,
   log = logger,
   fsLib = { readdirSync },
@@ -24,3 +24,5 @@ export const discoverEventHandlers = async ({
   }
   return true;
 };
+
+export default discoverEventHandlers;

@@ -1,4 +1,4 @@
-import { splitMsg } from "../src/split-msg.mjs";
+import splitMsg from "../src/split-msg.mjs";
 
 describe("splitMsg", () => {
   it("checks message and limit types", () => {

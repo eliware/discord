@@ -1,5 +1,5 @@
 // Type definitions for locales setup and management
-import type { Logger } from "@eliware/log";
+import type { LoggerWithConfiguredLevels as Logger } from "@eliware/common/log";
 
 export interface SetupLocalesOptions {
   localesDir?: string;

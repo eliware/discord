@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { createEventCleanup } from "../../src/event/cleanup-snapshot.mjs";
+import createEventCleanup from "../../src/event/cleanup-snapshot.mjs";
 
 describe("createEventCleanup", () => {
   it("removes listeners added after the snapshot and keeps existing listeners", () => {

@@ -3,10 +3,12 @@ import { jest } from "@jest/globals";
 const loadCommandDefinitions = jest.fn();
 const loadCommandHandler = jest.fn();
 jest.unstable_mockModule("../../src/command/definition-loader.mjs", () => ({
-  loadCommandDefinitions,
+  default: loadCommandDefinitions,
 }));
-jest.unstable_mockModule("../../src/command/handler-loader.mjs", () => ({ loadCommandHandler }));
-const { createCommandCollection } = await import("../../src/command/collection.mjs");
+jest.unstable_mockModule("../../src/command/handler-loader.mjs", () => ({
+  default: loadCommandHandler,
+}));
+const createCommandCollection = (await import("../../src/command/collection.mjs")).default;
 
 afterEach(() => {
   jest.clearAllMocks();

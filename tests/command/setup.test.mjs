@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 
-import { setupCommands } from "../../src/command/setup.mjs";
+import setupCommands from "../../src/command/setup.mjs";
 import {
   mockLogger,
   mockFs,

@@ -1,4 +1,4 @@
-import { validateClientOptionMaps } from "../../../src/client/options/validation.mjs";
+import validateClientOptionMaps from "../../../src/client/options/validation.mjs";
 
 describe("validateClientOptionMaps", () => {
   it("rejects unknown intent and partial names", () => {

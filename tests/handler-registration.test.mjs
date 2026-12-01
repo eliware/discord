@@ -1,15 +1,15 @@
 import { jest } from "@jest/globals";
-import { shutdownDiscord } from "../src/shutdown.mjs";
+import shutdownDiscord from "../src/shutdown.mjs";
 
 const registerProcessHandlers = jest.fn();
 const registerSignalHandlers = jest.fn();
 jest.unstable_mockModule("../src/handler/process-registration.mjs", () => ({
-  registerProcessHandlers,
+  default: registerProcessHandlers,
 }));
 jest.unstable_mockModule("../src/handler/signal-registration.mjs", () => ({
-  registerSignalHandlers,
+  default: registerSignalHandlers,
 }));
-const { registerOptionalHandlers } = await import("../src/handler-registration.mjs");
+const registerOptionalHandlers = (await import("../src/handler-registration.mjs")).default;
 
 afterEach(() => jest.clearAllMocks());
 

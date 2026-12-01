@@ -1,4 +1,4 @@
-import { filterLocaleFiles } from "../../src/locale/filter.mjs";
+import filterLocaleFiles from "../../src/locale/filter.mjs";
 
 describe("filterLocaleFiles", () => {
   it("keeps JSON file names", () => {

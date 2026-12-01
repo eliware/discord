@@ -1,3 +1,5 @@
 import { clearLocales } from "../locale/api.mjs";
 
-export const cleanupShutdownLocales = (clearLocalesFn = clearLocales) => clearLocalesFn();
+const cleanupShutdownLocales = (clearLocalesFn = clearLocales) => clearLocalesFn();
+
+export default cleanupShutdownLocales;

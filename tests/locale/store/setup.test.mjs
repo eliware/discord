@@ -1,5 +1,5 @@
-import { createLocaleStore } from "../../src/locale/store.mjs";
-import { replaceLocaleStore } from "../../src/locale/store-setup.mjs";
+import createLocaleStore from "../../../src/locale/store.mjs";
+import replaceLocaleStore from "../../../src/locale/store/setup.mjs";
 
 describe("replaceLocaleStore", () => {
   it("clears old definitions before it stores loaded definitions", () => {

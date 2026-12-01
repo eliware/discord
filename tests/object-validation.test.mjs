@@ -1,4 +1,4 @@
-import { isPlainObject } from "../src/object-validation.mjs";
+import isPlainObject from "../src/object-validation.mjs";
 
 describe("isPlainObject", () => {
   it.each([null, [], "value", 1, true])("rejects non-plain object: %p", (value) => {

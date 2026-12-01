@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { loadCommandHandler } from "../../src/command/handler-loader.mjs";
+import loadCommandHandler from "../../src/command/handler-loader.mjs";
 
 describe("loadCommandHandler", () => {
   const log = { warn: jest.fn() };

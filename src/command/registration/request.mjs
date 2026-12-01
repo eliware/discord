@@ -1,7 +1,7 @@
 import { REST } from "@discordjs/rest";
 import { Routes } from "discord.js";
 
-export const createCommandRequest = ({ clientId, token, restClass = REST, routes = Routes }) => {
+const createCommandRequest = ({ clientId, token, restClass = REST, routes = Routes }) => {
   const rest = new restClass({ version: "10" }).setToken(token);
   const commandRoute = routes.applicationCommands(clientId);
   return {
@@ -11,3 +11,5 @@ export const createCommandRequest = ({ clientId, token, restClass = REST, routes
       rest.patch(routes.applicationCommand(clientId, commandId), { body: commandDef }),
   };
 };
+
+export default createCommandRequest;

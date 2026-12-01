@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { getShutdownPromise } from "../../src/shutdown/promise.mjs";
+import getShutdownPromise from "../../src/shutdown/promise.mjs";
 
 describe("getShutdownPromise", () => {
   it("creates one promise for a client", () => {

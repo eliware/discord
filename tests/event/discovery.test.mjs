@@ -2,8 +2,10 @@ import { jest } from "@jest/globals";
 import { withSilentDefaultLog } from "../../test-fixtures/test-support.mjs";
 
 const loadEventHandler = jest.fn();
-jest.unstable_mockModule("../../src/event/handler-loader.mjs", () => ({ loadEventHandler }));
-const { discoverEventHandlers } = await import("../../src/event/discovery.mjs");
+jest.unstable_mockModule("../../src/event/handler-loader.mjs", () => ({
+  default: loadEventHandler,
+}));
+const discoverEventHandlers = (await import("../../src/event/discovery.mjs")).default;
 
 describe("discoverEventHandlers", () => {
   const log = { error: jest.fn(), warn: jest.fn() };

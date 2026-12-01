@@ -1,4 +1,4 @@
-import { setupEvents } from "../src/events.mjs";
+import setupEvents from "../src/events.mjs";
 import { jest } from "@jest/globals";
 import { withSilentDefaultLog } from "../test-fixtures/test-support.mjs";
 

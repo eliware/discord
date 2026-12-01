@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { createLocaleLookup } from "../../src/locale/lookup.mjs";
+import createLocaleLookup from "../../src/locale/lookup.mjs";
 
 describe("createLocaleLookup", () => {
   const log = { error: jest.fn(), warn: jest.fn() };

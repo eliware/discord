@@ -1,4 +1,4 @@
-import { createEventContext } from "../../src/event/context.mjs";
+import createEventContext from "../../src/event/context.mjs";
 
 describe("createEventContext", () => {
   it("adds Discord values to the app context", () => {
