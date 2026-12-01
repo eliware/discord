@@ -2,6 +2,8 @@ import type { Client, ClientOptions } from "discord.js";
 import type { LoggerWithConfiguredLevels as Logger } from "@eliware/common/log";
 
 export type { PurgeCommandsOptions } from "./command/purge.d.ts";
+export { purgeCommands } from "./command/purge.d.ts";
+export { splitMsg } from "./message/split.d.ts";
 export type DiscordClient = Client & { shutdown: () => Promise<void> };
 export type CommandHandler = (
   context: EventHandlerContext,
