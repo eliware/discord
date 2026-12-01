@@ -1,43 +1,21 @@
 import { jest } from "@jest/globals";
 
 const readFileSync = jest.fn(() => "{}");
-const log = { error: jest.fn() };
 jest.unstable_mockModule("fs", () => ({ readFileSync }));
-jest.unstable_mockModule("@eliware/common/log", () => ({ log }));
-const readLocaleFiles = (await import("../../src/locale/file-reader.mjs")).default;
+const readLocaleFile = (await import("../../src/locale/file-reader.mjs")).default;
 
-describe("readLocaleFiles", () => {
-  const localesDir = "/locales";
-  afterEach(() => jest.clearAllMocks());
-
-  it("reads each discovered file with custom or default readers", () => {
+describe("readLocaleFile", () => {
+  it("reads one file with custom or default readers", () => {
     const fsLib = { readFileSync: jest.fn().mockReturnValue('{"hello":"Hello"}') };
-    expect(readLocaleFiles({ files: ["en-US.json"], localesDir, fsLib, log })).toEqual([
-      { file: "en-US.json", content: '{"hello":"Hello"}' },
-    ]);
-    expect(fsLib.readFileSync).toHaveBeenCalledWith(expect.stringContaining("en-US.json"), "utf8");
-    expect(readLocaleFiles({ files: ["en-US.json"], localesDir })).toEqual([
-      { file: "en-US.json", content: "{}" },
-    ]);
-    expect(readFileSync).toHaveBeenCalled();
-  });
-
-  it("logs and skips a file that cannot be read", () => {
-    const error = new Error("file read failed");
-    const result = readLocaleFiles({
-      files: ["en-US.json"],
-      localesDir,
-      fsLib: {
-        readFileSync: jest.fn(() => {
-          throw error;
-        }),
-      },
-      log,
+    expect(readLocaleFile({ file: "en-US.json", localesDir: "/locales", fsLib })).toEqual({
+      file: "en-US.json",
+      content: '{"hello":"Hello"}',
     });
-    expect(result).toEqual([]);
-    expect(log.error).toHaveBeenCalledWith(
-      "Failed to load or parse locale file en-US.json:",
-      error,
-    );
+    expect(fsLib.readFileSync).toHaveBeenCalledWith(expect.stringContaining("en-US.json"), "utf8");
+    expect(readLocaleFile({ file: "en-US.json", localesDir: "/locales" })).toEqual({
+      file: "en-US.json",
+      content: "{}",
+    });
+    expect(readFileSync).toHaveBeenCalled();
   });
 });

@@ -4,7 +4,7 @@ import createClientOptions from "./client/options/create.mjs";
 import resolveClientPaths from "./client/paths.mjs";
 import resolveClientCredentials from "./client/credentials.mjs";
 import createClientLocaleStore from "./client/locale-store.mjs";
-import setupClientShutdown from "./client/shutdown-setup.mjs";
+import setupClientShutdown from "./client/lifecycle/shutdown.mjs";
 import initializeDiscord from "./initialize.mjs";
 import validateContext from "./client/context-validation.mjs";
 import registerOptionalHandlers from "./handler-registration.mjs";

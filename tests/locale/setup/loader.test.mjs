@@ -8,7 +8,7 @@ const setupStore = jest.fn(replaceLocaleStore);
 jest.unstable_mockModule("../../../src/locale/discovery.mjs", () => ({
   default: discoverFiles,
 }));
-jest.unstable_mockModule("../../../src/locale/file-reader.mjs", () => ({
+jest.unstable_mockModule("../../../src/locale/load-files.mjs", () => ({
   default: readFiles,
 }));
 jest.unstable_mockModule("../../../src/locale/definition-loader.mjs", () => ({

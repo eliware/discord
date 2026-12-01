@@ -1,5 +1,6 @@
 import { jest } from "@jest/globals";
 import registerCommands from "../../src/command/registration.mjs";
+import validateRegistrationInput from "../../src/command/registration/input-validation.mjs";
 import { withSilentDefaultLog } from "../../test-fixtures/test-support.mjs";
 import { withEnvironment } from "../../test-fixtures/environment.mjs";
 
@@ -20,6 +21,7 @@ describe("registerCommands", () => {
     await withEnvironment({ DISCORD_CLIENT_ID: undefined, DISCORD_TOKEN: undefined }, async () => {
       await withSilentDefaultLog(async () => {
         await expect(registerCommands()).resolves.toBe(false);
+        expect(validateRegistrationInput()).toBeUndefined();
       });
     });
   });

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import setupClientShutdown from "../../src/client/shutdown-setup.mjs";
+import setupClientShutdown from "../../../src/client/lifecycle/shutdown.mjs";
 
 it("attaches shutdown and reads current event cleanup when called", async () => {
   const client = {};

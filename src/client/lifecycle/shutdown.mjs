@@ -1,4 +1,4 @@
-import shutdownDiscord from "../shutdown.mjs";
+import shutdownDiscord from "../../shutdown.mjs";
 
 const setupClientShutdown = ({
   client,

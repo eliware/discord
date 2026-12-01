@@ -1,6 +1,5 @@
 import { jest } from "@jest/globals";
 import validateRegistrationInput from "../../../src/command/registration/input-validation.mjs";
-import { withSilentDefaultLog } from "../../../test-fixtures/test-support.mjs";
 
 const log = { warn: jest.fn() };
 const commandDefs = [{ name: "help" }];
@@ -25,11 +24,5 @@ describe("validateRegistrationInput", () => {
       validateRegistrationInput({ clientId: "cid", token: "token", commandDefs: [], log }),
     ).toBeUndefined();
     expect(log.warn).toHaveBeenCalledTimes(3);
-  });
-
-  it("uses the default logger when options are omitted", async () => {
-    await withSilentDefaultLog(async () => {
-      expect(validateRegistrationInput()).toBeUndefined();
-    });
   });
 });
