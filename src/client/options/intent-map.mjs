@@ -1,6 +1,6 @@
-import { GatewayIntentBits, Partials } from "discord.js";
+import { GatewayIntentBits } from "discord.js";
 
-export const INTENT_MAP = {
+const intentMap = {
   Guilds: GatewayIntentBits.Guilds,
   GuildMembers: GatewayIntentBits.GuildMembers,
   GuildModeration: GatewayIntentBits.GuildModeration,
@@ -24,12 +24,4 @@ export const INTENT_MAP = {
   DirectMessagePolls: GatewayIntentBits.DirectMessagePolls,
 };
 
-export const PARTIALS_MAP = {
-  Message: Partials.Message,
-  Channel: Partials.Channel,
-  Reaction: Partials.Reaction,
-  GuildMember: Partials.GuildMember,
-  User: Partials.User,
-  ThreadMember: Partials.ThreadMember,
-  GuildScheduledEvent: Partials.GuildScheduledEvent,
-};
+export default intentMap;

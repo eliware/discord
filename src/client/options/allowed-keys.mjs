@@ -1,4 +1,9 @@
-import { INTENT_MAP, PARTIALS_MAP } from "./maps.mjs";
+import intentMap from "./intent-map.mjs";
+import partialMap from "./partial-map.mjs";
 
-export const ALLOWED_INTENT_KEYS = new Set(Object.keys(INTENT_MAP));
-export const ALLOWED_PARTIAL_KEYS = new Set(Object.keys(PARTIALS_MAP));
+const allowedKeys = {
+  intents: new Set(Object.keys(intentMap)),
+  partials: new Set(Object.keys(partialMap)),
+};
+
+export default allowedKeys;
