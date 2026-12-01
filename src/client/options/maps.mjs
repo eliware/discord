@@ -33,8 +33,3 @@ export const PARTIALS_MAP = {
   ThreadMember: Partials.ThreadMember,
   GuildScheduledEvent: Partials.GuildScheduledEvent,
 };
-
-export const DEFAULT_INTENTS = Object.fromEntries(
-  Object.keys(INTENT_MAP).map((key) => [key, false]),
-);
-export const DEFAULT_PARTIALS = { Message: true, Channel: true, Reaction: true };

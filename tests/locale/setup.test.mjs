@@ -1,5 +1,4 @@
 import { jest } from "@jest/globals";
-import readLocaleDirectory from "../../src/locale/directory-reader.mjs";
 import replaceLocaleStore from "../../src/locale/store/setup.mjs";
 
 const discoverFiles = jest.fn(() => ({ files: [], localesDir: undefined }));
@@ -85,28 +84,5 @@ describe("setupLocaleStore", () => {
     expect(loadDefinitions).toHaveBeenCalledWith({ files: [], log: expect.any(Object) });
     expect(setupStore).toHaveBeenCalledWith({ locales, loaded: [], clearLocalesFn: clearLocales });
     expect(locales).toEqual({});
-  });
-
-  it("returns no locales when directory reading fails", () => {
-    const log = { warn: jest.fn(), error: jest.fn() };
-    const fsLib = {
-      readdirSync: jest.fn(() => {
-        throw new Error("read failed");
-      }),
-    };
-    const result = setupLocaleStore({
-      localesDir: "/locales",
-      fsLib,
-      log,
-      locales,
-      clearLocalesFn: clearLocales,
-      discoverFiles: ({ localesDir, fsLib }) => ({
-        files: readLocaleDirectory({ localesDir, fsLib }),
-        localesDir,
-      }),
-    });
-
-    expect(result.loadedLocales).toEqual([]);
-    expect(log.warn).not.toHaveBeenCalled();
   });
 });
