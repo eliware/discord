@@ -1,4 +1,4 @@
-import loadCommandDefinitions from "./definition-loader.mjs";
+import loadCommandDefinitions from "./collection/definitions.mjs";
 import loadCommandHandler from "./handler-loader.mjs";
 
 const createCommandCollection = async ({ files, commandsDir, fsLib, importFn, log }) => {

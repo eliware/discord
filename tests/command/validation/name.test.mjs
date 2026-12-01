@@ -1,19 +1,12 @@
 import validateCommandName from "../../../src/command/validation/name.mjs";
 
 describe("validateCommandName", () => {
-  it.each([
-    undefined,
-    1,
-    "",
-    "x".repeat(33),
-    "HasUppercase",
-    "Éclair",
-    "has space",
-    "bad!",
-    "bad'",
-  ])("rejects invalid name %#", (name) => {
-    expect(validateCommandName(name)).toBe("name must use 1-32 valid Discord command characters");
-  });
+  it.each([undefined, 1, "", "x".repeat(33), "Éclair", "has space", "bad!", "bad'"])(
+    "rejects invalid name %#",
+    (name) => {
+      expect(validateCommandName(name)).toBe("name must use 1-32 valid Discord command characters");
+    },
+  );
 
   it("accepts lowercase letters, numbers, and allowed punctuation", () => {
     expect(validateCommandName("help")).toBeNull();

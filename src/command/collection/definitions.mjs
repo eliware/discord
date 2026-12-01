@@ -1,5 +1,5 @@
 import { path } from "@eliware/common/path";
-import validateCommandDefinition from "./validation.mjs";
+import validateCommandDefinition from "../validation.mjs";
 
 /** Parse and validate command definition files in order. */
 function* loadCommandDefinitions({ files, commandsDir, fsLib, log }) {

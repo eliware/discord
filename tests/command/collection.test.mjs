@@ -2,7 +2,7 @@ import { jest } from "@jest/globals";
 
 const loadCommandDefinitions = jest.fn();
 const loadCommandHandler = jest.fn();
-jest.unstable_mockModule("../../src/command/definition-loader.mjs", () => ({
+jest.unstable_mockModule("../../src/command/collection/definitions.mjs", () => ({
   default: loadCommandDefinitions,
 }));
 jest.unstable_mockModule("../../src/command/handler-loader.mjs", () => ({
