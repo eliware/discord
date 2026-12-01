@@ -1,4 +1,6 @@
-import { clearLocales } from "../locale/api.mjs";
+import sharedLocaleStore from "../locale/api.mjs";
+
+const { clearLocales } = sharedLocaleStore;
 
 const cleanupShutdownLocales = (clearLocalesFn = clearLocales) => clearLocalesFn();
 

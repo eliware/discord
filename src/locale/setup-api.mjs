@@ -1,5 +1,7 @@
-import { clearLocales, locales, msg } from "./api.mjs";
+import publicLocaleApi from "./public-api.mjs";
 import setupLocaleStore from "./setup.mjs";
+
+const { clearLocales, locales, msg } = publicLocaleApi;
 
 /**
  * Load locale JSON files from a folder.

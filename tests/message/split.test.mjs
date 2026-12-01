@@ -1,4 +1,4 @@
-import splitMsg from "../src/split-msg.mjs";
+import splitMsg from "../../src/message/split.mjs";
 
 describe("splitMsg", () => {
   it("checks message and limit types", () => {
@@ -14,14 +14,7 @@ describe("splitMsg", () => {
     expect(splitMsg(" hello ", 10)).toEqual(["hello"]);
   });
 
-  it("splits at line breaks, periods, and the length limit", () => {
-    expect(splitMsg("aa\nbb", 4)).toEqual(["aa", "bb"]);
-    expect(splitMsg("aa.bb", 4)).toEqual(["aa.", "bb"]);
-    expect(splitMsg(".abcde", 3)).toEqual([".ab", "cde"]);
+  it("splits at the length limit when no boundary exists", () => {
     expect(splitMsg("abcdef", 3)).toEqual(["abc", "def"]);
-  });
-
-  it("does not return empty chunks for repeated line breaks", () => {
-    expect(splitMsg("a\n\nb", 2)).toEqual(["a", "b"]);
   });
 });

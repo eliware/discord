@@ -14,7 +14,8 @@ jest.unstable_mockModule("../../src/locale/file-reader.mjs", () => ({
 jest.unstable_mockModule("../../src/locale/definition-loader.mjs", () => ({
   default: loadDefinitions,
 }));
-const { clearLocales, locales } = await import("../../src/locale/api.mjs");
+const { default: sharedLocaleStore } = await import("../../src/locale/api.mjs");
+const { clearLocales, locales } = sharedLocaleStore;
 const setupLocaleStore = (await import("../../src/locale/setup.mjs")).default;
 
 describe("setupLocaleStore", () => {

@@ -1,6 +1,8 @@
 import { jest } from "@jest/globals";
 import createClientLocaleStore from "../../src/client/locale-store.mjs";
-import { clearLocales, locales } from "../../src/locale/api.mjs";
+import publicLocaleApi from "../../src/locale/public-api.mjs";
+
+const { clearLocales, locales } = publicLocaleApi;
 
 describe("createClientLocaleStore", () => {
   afterEach(() => clearLocales());
