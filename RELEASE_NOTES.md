@@ -2,15 +2,23 @@
 
 ## 16.0.0 — 2026-12-01
 
+### Added
+
+- The root TypeScript declarations include `purgeCommands` and `splitMsg`.
+- Command names support lowercase ASCII letters, digits, documented punctuation, and qualifying Devanagari or Thai letters with same-script combining marks.
+
 ### Changed
 
-- The package and consumer specification move to version 16.0.0 and 16.0.
+- The package and consumer specifications move to version 16.0.0 and 16.0.
 - The package replaces `@eliware/errors`, `@eliware/log`, `@eliware/path`, and `@eliware/signals` with matching `@eliware/common` entry points.
 - The package updates `@eliware/common` and `@eliware/test` to version 16.0.0 and updates `discord.js` to 14.28.1.
 - Runtime imports, type imports, tests, and guides use the shared package entry points.
 - Internal modules export one method by default, and each source module has a matching test path.
+- Client startup, command discovery and registration, event setup and cleanup, locale loading, and message splitting use focused modules with matching tests.
+- Listener attachment errors preserve primitive thrown values as causes.
+- The guides describe the standalone locale entrypoint and its process-wide store.
 - Environment ignore rules allow only `.env.example` files.
-- The repository removes its Dockerfile, Compose file, and Docker ignore file because the package is an npm library.
+- The library removes its Dockerfile, Compose file, and Docker ignore file because it is an npm package.
 
 ## 15.0.2 — 2026-10-28
 
