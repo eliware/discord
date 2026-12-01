@@ -16,6 +16,14 @@ const requestFactory = jest.fn(() => ({
 afterEach(() => jest.clearAllMocks());
 
 describe("registerCommands", () => {
+  it("returns false when called without options or environment credentials", async () => {
+    await withEnvironment({ DISCORD_CLIENT_ID: undefined, DISCORD_TOKEN: undefined }, async () => {
+      await withSilentDefaultLog(async () => {
+        await expect(registerCommands()).resolves.toBe(false);
+      });
+    });
+  });
+
   it("creates new command definitions without replacing the global command list", async () => {
     const commandDefs = [{ name: "help", description: "Help" }];
     await expect(
@@ -64,27 +72,6 @@ describe("registerCommands", () => {
 
     expect(post).toHaveBeenCalledWith(commandDefs[0]);
     expect(patch).not.toHaveBeenCalled();
-  });
-
-  it("returns false when credentials or definitions are absent", async () => {
-    const commandDefs = [{ name: "help", description: "Help" }];
-    await expect(
-      registerCommands({ commandDefs, clientId: "cid", token: undefined, log }),
-    ).resolves.toBe(false);
-    await expect(
-      registerCommands({ commandDefs, clientId: undefined, token: "token", log }),
-    ).resolves.toBe(false);
-    await expect(
-      registerCommands({ commandDefs: [], clientId: "cid", token: "token", log }),
-    ).resolves.toBe(false);
-  });
-
-  it("returns false when called without options or environment credentials", async () => {
-    await withEnvironment({ DISCORD_CLIENT_ID: undefined, DISCORD_TOKEN: undefined }, async () => {
-      await withSilentDefaultLog(async () => {
-        await expect(registerCommands()).resolves.toBe(false);
-      });
-    });
   });
 
   it("returns false when the REST request fails", async () => {

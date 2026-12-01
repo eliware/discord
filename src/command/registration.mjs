@@ -1,30 +1,14 @@
 import { log as logger } from "@eliware/common/log";
-import reportRegistrationError from "./registration-error.mjs";
-import resolveRegistrationConfig from "./registration/environment.mjs";
+import reportRegistrationError from "./registration/error.mjs";
+import validateRegistrationInput from "./registration/validation.mjs";
 import createCommandRequest from "./registration/request.mjs";
 import reconcileCommands from "./registration/reconcile.mjs";
 
 const registerCommands = async (options = {}) => {
-  const {
-    commandDefs,
-    log = logger,
-    restClass,
-    routes,
-    requestFactory = createCommandRequest,
-  } = options;
-  const { clientId, token } = resolveRegistrationConfig(options);
-  if (!token) {
-    log.warn("DISCORD_TOKEN is not set. Skip command setup.");
-    return false;
-  }
-  if (!clientId) {
-    log.warn("DISCORD_CLIENT_ID is not set. Skip command setup.");
-    return false;
-  }
-  if (!commandDefs.length) {
-    log.warn("No commands are available to send.");
-    return false;
-  }
+  const { log = logger, restClass, routes, requestFactory = createCommandRequest } = options;
+  const input = validateRegistrationInput({ ...options, log });
+  if (!input) return false;
+  const { clientId, token, commandDefs } = input;
   try {
     const request = requestFactory({ clientId, token, restClass, routes });
     const existingCommands = await request.getExistingCommands();

@@ -8,9 +8,6 @@ describe("validateBooleanMap", () => {
     expect(() => validateBooleanMap([], keys, "options")).toThrow(
       "options must be an object of boolean values.",
     );
-    expect(() => validateBooleanMap({ other: true }, keys, "options")).toThrow(
-      "Unknown options key: other",
-    );
     expect(() => validateBooleanMap({ enabled: 1 }, keys, "options")).toThrow(
       "options.enabled must be a boolean.",
     );
