@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import createDefaultEventErrorHandler from "../../src/event/default-error-handler.mjs";
+import createDefaultEventErrorHandler from "../../../src/event/default/error-handler.mjs";
 
 it("logs event handler errors", () => {
   const log = { error: jest.fn() };

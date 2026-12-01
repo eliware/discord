@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import createDefaultEventMessage from "../../src/event/defaults.mjs";
+import createDefaultEventMessage from "../../../src/event/default/message.mjs";
 
 describe("default event behavior", () => {
   it("returns the fallback message and logs the missing lookup", () => {

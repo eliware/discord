@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import validateRegistrationInput from "../../../src/command/registration/validation.mjs";
+import validateRegistrationInput from "../../../src/command/registration/input-validation.mjs";
 import { withEnvironment } from "../../../test-fixtures/environment.mjs";
 import { withSilentDefaultLog } from "../../../test-fixtures/test-support.mjs";
 

@@ -1,8 +1,8 @@
 import { log as logger } from "@eliware/common/log";
 import cleanupEventListeners from "./event/listener-cleanup.mjs";
 import discoverEventHandlers from "./event/discovery.mjs";
-import createDefaultEventErrorHandler from "./event/default-error-handler.mjs";
-import createDefaultEventMessage from "./event/defaults.mjs";
+import createDefaultEventErrorHandler from "./event/default/error-handler.mjs";
+import createDefaultEventMessage from "./event/default/message.mjs";
 import attachEventHandler from "./event/attachment.mjs";
 
 /**

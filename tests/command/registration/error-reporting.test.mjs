@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import reportRegistrationError from "../../../src/command/registration/error.mjs";
+import reportRegistrationError from "../../../src/command/registration/error-reporting.mjs";
 
 describe("reportRegistrationError", () => {
   it.each([

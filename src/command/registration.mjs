@@ -1,6 +1,6 @@
 import { log as logger } from "@eliware/common/log";
-import reportRegistrationError from "./registration/error.mjs";
-import validateRegistrationInput from "./registration/validation.mjs";
+import reportRegistrationError from "./registration/error-reporting.mjs";
+import validateRegistrationInput from "./registration/input-validation.mjs";
 import createCommandRequest from "./registration/request.mjs";
 import reconcileCommands from "./registration/reconcile.mjs";
 
