@@ -59,24 +59,16 @@ describe("setupCommands", () => {
   });
 });
 
-describe("empty command directory", () => {
-  it("returns empty results when discovery finds no command files", async () => {
+describe("default and empty command setup", () => {
+  it("returns empty results with defaults and for an empty directory", async () => {
+    await withSilentDefaultLog(async () => {
+      await expect(setupCommands()).resolves.toEqual({ commandDefs: [], commandHandlers: {} });
+    });
     mockFs.existsSync.mockReturnValue(true);
     mockFs.readdirSync.mockReturnValue([]);
     await expect(setupMockCommands()).resolves.toEqual({
       commandDefs: [],
       commandHandlers: {},
-    });
-  });
-});
-
-describe("default argument coverage", () => {
-  it("covers setupCommands defaults", async () => {
-    await withSilentDefaultLog(async () => {
-      await expect(setupCommands()).resolves.toEqual({
-        commandDefs: [],
-        commandHandlers: {},
-      });
     });
   });
 });

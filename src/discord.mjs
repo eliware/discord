@@ -10,7 +10,7 @@ import validateContext from "./client/context-validation.mjs";
 import registerOptionalHandlers from "./handler-registration.mjs";
 import loginDiscordClient from "./client/login.mjs";
 import createClientLogger from "./client/logger.mjs";
-import cleanupFailedStartup from "./client/startup-cleanup.mjs";
+import runClientStartup from "./client/lifecycle/startup.mjs";
 
 const createDiscord = async (options = {}) => {
   const {
@@ -46,32 +46,33 @@ const createDiscord = async (options = {}) => {
     registrations,
   });
 
-  try {
-    registerOptionalHandlers({
-      signals,
-      signalOptions,
-      processHandlers,
-      processHandlerOptions,
-      log: appLog,
-      cleanup,
-      registrations,
-    });
-    cleanupEvents = await initializeDiscord({
-      client,
-      clientId: credentials.clientId,
-      token: credentials.token,
-      localesDir,
-      commandsDir,
-      eventsDir,
-      log: appLog,
-      context,
-      setupLocalesFn: localeStore.setupLocales,
-    });
-    await loginDiscordClient(client, credentials.token);
-    return client;
-  } catch (error) {
-    return cleanupFailedStartup({ cleanup, error });
-  }
+  return runClientStartup({
+    cleanup,
+    start: async () => {
+      registerOptionalHandlers({
+        signals,
+        signalOptions,
+        processHandlers,
+        processHandlerOptions,
+        log: appLog,
+        cleanup,
+        registrations,
+      });
+      cleanupEvents = await initializeDiscord({
+        client,
+        clientId: credentials.clientId,
+        token: credentials.token,
+        localesDir,
+        commandsDir,
+        eventsDir,
+        log: appLog,
+        context,
+        setupLocalesFn: localeStore.setupLocales,
+      });
+      await loginDiscordClient(client, credentials.token);
+      return client;
+    },
+  });
 };
 
 export default createDiscord;
