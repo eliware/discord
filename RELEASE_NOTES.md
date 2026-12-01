@@ -8,6 +8,9 @@
 - The package replaces `@eliware/errors`, `@eliware/log`, `@eliware/path`, and `@eliware/signals` with matching `@eliware/common` entry points.
 - The package updates `@eliware/common` and `@eliware/test` to version 16.0.0 and updates `discord.js` to 14.28.1.
 - Runtime imports, type imports, tests, and guides use the shared package entry points.
+- Internal modules export one method by default, and each source module has a matching test path.
+- Environment ignore rules allow only `.env.example` files.
+- The repository removes its Dockerfile, Compose file, and Docker ignore file because the package is an npm library.
 
 ## 15.0.2 — 2026-10-28
 
