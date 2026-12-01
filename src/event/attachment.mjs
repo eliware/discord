@@ -1,5 +1,5 @@
 import createEventListener from "./listener/create.mjs";
-import createAttachmentErrorHandler from "./attachment/error.mjs";
+import createAttachmentErrorHandler from "./errors/attachment.mjs";
 
 const attachmentError = createAttachmentErrorHandler();
 

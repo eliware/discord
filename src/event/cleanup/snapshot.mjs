@@ -1,5 +1,5 @@
-import captureEventSnapshot from "./cleanup/capture-snapshot.mjs";
-import removeAddedEventListeners from "./cleanup/remove-added.mjs";
+import captureEventSnapshot from "./capture-snapshot.mjs";
+import removeAddedEventListeners from "./remove-added.mjs";
 
 const createEventCleanup = (client) => {
   const existing = captureEventSnapshot(client);

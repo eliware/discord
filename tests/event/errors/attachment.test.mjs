@@ -1,4 +1,4 @@
-import createAttachmentErrorHandler from "../../../src/event/attachment/error.mjs";
+import createAttachmentErrorHandler from "../../../src/event/errors/attachment.mjs";
 
 describe("createAttachmentErrorHandler", () => {
   it("marks and recognizes attachment errors", () => {

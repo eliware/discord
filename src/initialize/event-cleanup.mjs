@@ -1,4 +1,4 @@
-import createEventCleanup from "../event/cleanup-snapshot.mjs";
+import createEventCleanup from "../event/cleanup/snapshot.mjs";
 
 const setupEventCleanup = async ({ client, setupEventsFn, eventOptions }) => {
   const fallbackCleanup = createEventCleanup(client);
