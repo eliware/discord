@@ -1,5 +1,5 @@
-import createEventListener from "../event-listener.mjs";
-import markEventListenerAttachError from "./attach-error.mjs";
+import createEventListener from "./listener/create.mjs";
+import markEventListenerAttachError from "./listener/mark-attach-error.mjs";
 
 const attachEventHandler = async ({
   client,

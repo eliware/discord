@@ -1,4 +1,4 @@
-import createEventContext from "./event/context.mjs";
+import createEventContext from "../context.mjs";
 
 const createEventListener =
   ({ client, context, log, msg, eventName, commandHandlers, handler, onHandlerError }) =>

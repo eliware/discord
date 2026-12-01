@@ -10,12 +10,16 @@ describe("readLocaleFiles", () => {
   const localesDir = "/locales";
   afterEach(() => jest.clearAllMocks());
 
-  it("reads each discovered file", () => {
+  it("reads each discovered file with custom or default readers", () => {
     const fsLib = { readFileSync: jest.fn().mockReturnValue('{"hello":"Hello"}') };
     expect(readLocaleFiles({ files: ["en-US.json"], localesDir, fsLib, log })).toEqual([
       { file: "en-US.json", content: '{"hello":"Hello"}' },
     ]);
     expect(fsLib.readFileSync).toHaveBeenCalledWith(expect.stringContaining("en-US.json"), "utf8");
+    expect(readLocaleFiles({ files: ["en-US.json"], localesDir })).toEqual([
+      { file: "en-US.json", content: "{}" },
+    ]);
+    expect(readFileSync).toHaveBeenCalled();
   });
 
   it("logs and skips a file that cannot be read", () => {
@@ -35,12 +39,5 @@ describe("readLocaleFiles", () => {
       "Failed to load or parse locale file en-US.json:",
       error,
     );
-  });
-
-  it("uses the default reader and logger", () => {
-    expect(readLocaleFiles({ files: ["en-US.json"], localesDir })).toEqual([
-      { file: "en-US.json", content: "{}" },
-    ]);
-    expect(readFileSync).toHaveBeenCalled();
   });
 });

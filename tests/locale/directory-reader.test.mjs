@@ -9,7 +9,7 @@ describe("readLocaleDirectory", () => {
 
   afterEach(() => jest.clearAllMocks());
 
-  it("returns directory entries", () => {
+  it("returns directory entries with custom or default readers", () => {
     const fsLib = {
       existsSync: jest.fn(() => true),
       readdirSync: jest.fn(() => ["en-US.json"]),
@@ -17,6 +17,8 @@ describe("readLocaleDirectory", () => {
     expect(readLocaleDirectory({ localesDir, fsLib })).toEqual(["en-US.json"]);
     expect(fsLib.existsSync).toHaveBeenCalledWith(localesDir);
     expect(fsLib.readdirSync).toHaveBeenCalledWith(localesDir);
+    expect(readLocaleDirectory()).toEqual([]);
+    expect(readdirSync).toHaveBeenCalled();
   });
 
   it("returns no entries when the folder does not exist", () => {
@@ -32,10 +34,5 @@ describe("readLocaleDirectory", () => {
       }),
     };
     expect(readLocaleDirectory({ localesDir, fsLib })).toEqual([]);
-  });
-
-  it("uses the default directory reader", () => {
-    expect(readLocaleDirectory()).toEqual([]);
-    expect(readdirSync).toHaveBeenCalled();
   });
 });

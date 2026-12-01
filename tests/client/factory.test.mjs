@@ -11,40 +11,13 @@ const createDiscordClient = (await import("../../src/client/factory.mjs")).defau
 it("constructs a client with resolved options", () => {
   const client = {};
   const ClientClass = jest.fn(() => client);
+  const options = { intents: [1], partials: [2], applicationId: "app-id" };
 
-  expect(
-    createDiscordClient({
-      intents: { Guilds: true },
-      partials: { Message: true },
-      clientOptions: { applicationId: "app-id" },
-      ClientClass,
-    }),
-  ).toBe(client);
-  expect(ClientClass).toHaveBeenCalledWith({
-    intents: [1],
-    partials: [1, 2, 3],
-    applicationId: "app-id",
-  });
+  expect(createDiscordClient({ options, ClientClass })).toBe(client);
+  expect(ClientClass).toHaveBeenCalledWith(options);
 });
 
 it("uses the default client options when no arguments are given", () => {
   createDiscordClient();
-  expect(DefaultClient).toHaveBeenCalledWith({
-    intents: [],
-    partials: [1, 2, 3],
-  });
-});
-
-it("passes custom client options through option resolution", () => {
-  const client = {};
-  const ClientClass = jest.fn(() => client);
-  createDiscordClient({
-    clientOptions: { applicationId: "custom-app" },
-    ClientClass,
-  });
-  expect(ClientClass).toHaveBeenCalledWith({
-    intents: [],
-    partials: [1, 2, 3],
-    applicationId: "custom-app",
-  });
+  expect(DefaultClient).toHaveBeenCalledWith(undefined);
 });

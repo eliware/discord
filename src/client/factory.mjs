@@ -1,7 +1,5 @@
 import { Client } from "discord.js";
-import createClientOptions from "./options/create.mjs";
 
-const createDiscordClient = ({ intents, partials, clientOptions, ClientClass = Client } = {}) =>
-  new ClientClass(createClientOptions(intents, partials, clientOptions));
+const createDiscordClient = ({ options, ClientClass = Client } = {}) => new ClientClass(options);
 
 export default createDiscordClient;

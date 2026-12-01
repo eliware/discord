@@ -1,5 +1,6 @@
 import { log as logger } from "@eliware/common/log";
 import createDiscordClient from "./client/factory.mjs";
+import createClientOptions from "./client/options/create.mjs";
 import resolveClientPaths from "./client/paths.mjs";
 import resolveClientCredentials from "./client/credentials.mjs";
 import createClientLocaleStore from "./client/locale-store.mjs";
@@ -31,7 +32,9 @@ const createDiscord = async (options = {}) => {
   validateContext(context);
 
   const localeStore = createClientLocaleStore();
-  const client = createDiscordClient({ intents, partials, clientOptions });
+  const client = createDiscordClient({
+    options: createClientOptions(intents, partials, clientOptions),
+  });
   const appLog = createClientLogger(log, credentials.clientId);
   const registrations = {};
   let cleanupEvents = () => {};
