@@ -1,8 +1,8 @@
 import validateCommandDefinition from "../../src/command/validation.mjs";
 
 describe("validateCommandDefinition", () => {
-  it("returns object validation errors", () => {
-    expect(validateCommandDefinition(null)).toBe("definition must be an object");
+  it("rejects callable input before checking command fields", () => {
+    expect(validateCommandDefinition(() => {})).toBe("definition must be an object");
   });
 
   it.each([

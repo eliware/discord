@@ -10,6 +10,7 @@ import validateContext from "./client/context-validation.mjs";
 import registerOptionalHandlers from "./handler-registration.mjs";
 import loginDiscordClient from "./client/login.mjs";
 import createClientLogger from "./client/logger.mjs";
+import cleanupFailedStartup from "./client/startup-cleanup.mjs";
 
 const createDiscord = async (options = {}) => {
   const {
@@ -69,8 +70,7 @@ const createDiscord = async (options = {}) => {
     await loginDiscordClient(client, credentials.token);
     return client;
   } catch (error) {
-    await cleanup();
-    throw error;
+    return cleanupFailedStartup({ cleanup, error });
   }
 };
 
