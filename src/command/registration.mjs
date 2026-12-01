@@ -5,7 +5,13 @@ import createCommandRequest from "./registration/request.mjs";
 import reconcileCommands from "./registration/reconcile.mjs";
 
 const registerCommands = async (options = {}) => {
-  const { commandDefs, log = logger, restClass, routes } = options;
+  const {
+    commandDefs,
+    log = logger,
+    restClass,
+    routes,
+    requestFactory = createCommandRequest,
+  } = options;
   const { clientId, token } = resolveRegistrationConfig(options);
   if (!token) {
     log.warn("DISCORD_TOKEN is not set. Skip command setup.");
@@ -20,7 +26,7 @@ const registerCommands = async (options = {}) => {
     return false;
   }
   try {
-    const request = createCommandRequest({ clientId, token, restClass, routes });
+    const request = requestFactory({ clientId, token, restClass, routes });
     const existingCommands = await request.getExistingCommands();
     await reconcileCommands({ commandDefs, existingCommands, request });
     log.debug(`Discord accepted ${commandDefs.length} commands.`);

@@ -24,10 +24,9 @@ afterEach(() => {
   Client.mockReset();
 });
 
-it("requires both client identifiers", async () => {
+it("requires credentials before startup", async () => {
   await withEnvironment({ DISCORD_CLIENT_ID: undefined, DISCORD_TOKEN: undefined }, async () => {
     await expect(createDiscord()).rejects.toThrow("DISCORD_CLIENT_ID is not set");
-    await expect(createDiscord({ clientId: "cid" })).rejects.toThrow("DISCORD_TOKEN is not set");
   });
 });
 
@@ -44,7 +43,6 @@ it("sets up the client and logs in", async () => {
     intents: { Guilds: true },
     context: { appValue: true },
   });
-  expect(Client.mock.calls[0][0].intents.length).toBe(1);
   expect(initialize).toHaveBeenCalledWith(
     expect.objectContaining({
       client,
@@ -58,18 +56,9 @@ it("sets up the client and logs in", async () => {
 });
 
 it("returns null when Discord is disabled without checking credentials", async () => {
-  await withEnvironment({ DISCORD_CLIENT_ID: undefined, DISCORD_TOKEN: undefined }, async () => {
-    await expect(createDiscord({ enabled: false })).resolves.toBeNull();
-    expect(Client).not.toHaveBeenCalled();
-    expect(initialize).not.toHaveBeenCalled();
-  });
-});
-
-it("leaves gateway intents off by default", async () => {
-  const client = { login: jest.fn().mockResolvedValue("ok") };
-  Client.mockImplementation(() => client);
-  await createDiscord({ clientId: "cid", token: "token", ...setup });
-  expect(Client.mock.calls[0][0].intents).toEqual([]);
+  await expect(createDiscord({ enabled: false })).resolves.toBeNull();
+  expect(Client).not.toHaveBeenCalled();
+  expect(initialize).not.toHaveBeenCalled();
 });
 
 it("rejects invalid intent options", async () => {

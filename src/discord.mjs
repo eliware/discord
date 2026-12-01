@@ -1,6 +1,7 @@
 import { log as logger } from "@eliware/common/log";
 import { path } from "@eliware/common/path";
-import createDiscordClient from "./client/create.mjs";
+import createDiscordClient from "./client/factory.mjs";
+import resolveClientCredentials from "./client/credentials.mjs";
 import createClientLocaleStore from "./client/locale-store.mjs";
 import setupClientShutdown from "./client/shutdown-setup.mjs";
 import initializeDiscord from "./initialize.mjs";
@@ -11,7 +12,7 @@ import createClientLogger from "./client/logger.mjs";
 
 const createDiscord = async ({
   clientId,
-  token = process.env.DISCORD_TOKEN,
+  token,
   log = logger,
   rootDir = process.cwd(),
   localesDir = path(rootDir, "locales"),
@@ -28,15 +29,12 @@ const createDiscord = async ({
   processHandlerOptions = {},
 } = {}) => {
   if (enabled === false) return null;
-  const resolvedClientId = clientId ?? process.env.DISCORD_CLIENT_ID;
-  if (!resolvedClientId)
-    throw new Error("DISCORD_CLIENT_ID is not set. Please check your .env file.");
-  if (!token) throw new Error("DISCORD_TOKEN is not set. Please check your .env file.");
+  const credentials = resolveClientCredentials({ clientId, token });
   validateContext(context);
 
   const localeStore = createClientLocaleStore();
   const client = createDiscordClient({ intents, partials, clientOptions });
-  const appLog = createClientLogger(log, resolvedClientId);
+  const appLog = createClientLogger(log, credentials.clientId);
   const registrations = {};
   let cleanupEvents = () => {};
   const cleanup = setupClientShutdown({
@@ -58,8 +56,8 @@ const createDiscord = async ({
     });
     cleanupEvents = await initializeDiscord({
       client,
-      clientId: resolvedClientId,
-      token,
+      clientId: credentials.clientId,
+      token: credentials.token,
       localesDir,
       commandsDir,
       eventsDir,
@@ -67,7 +65,7 @@ const createDiscord = async ({
       context,
       setupLocalesFn: localeStore.setupLocales,
     });
-    await loginDiscordClient(client, token);
+    await loginDiscordClient(client, credentials.token);
     return client;
   } catch (error) {
     await cleanup();

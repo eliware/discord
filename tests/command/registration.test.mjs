@@ -4,19 +4,13 @@ import { withSilentDefaultLog } from "../../test-fixtures/test-support.mjs";
 import { withEnvironment } from "../../test-fixtures/environment.mjs";
 
 const log = { debug: jest.fn(), error: jest.fn(), info: jest.fn(), warn: jest.fn() };
-const routes = {
-  applicationCommands: jest.fn(() => "/commands"),
-  applicationCommand: jest.fn((clientId, commandId) => `/commands/${clientId}/${commandId}`),
-  applicationGuildCommands: jest.fn(() => "/guild-commands"),
-};
 const get = jest.fn().mockResolvedValue([]);
 const post = jest.fn().mockResolvedValue({});
 const patch = jest.fn().mockResolvedValue({});
-const restClass = jest.fn(() => ({
-  setToken: jest.fn().mockReturnThis(),
-  get,
-  post,
-  patch,
+const requestFactory = jest.fn(() => ({
+  getExistingCommands: get,
+  createCommand: post,
+  updateCommand: patch,
 }));
 
 afterEach(() => jest.clearAllMocks());
@@ -25,12 +19,16 @@ describe("registerCommands", () => {
   it("creates new command definitions without replacing the global command list", async () => {
     const commandDefs = [{ name: "help", description: "Help" }];
     await expect(
-      registerCommands({ commandDefs, clientId: "cid", token: "token", log, restClass, routes }),
+      registerCommands({ commandDefs, clientId: "cid", token: "token", log, requestFactory }),
     ).resolves.toBe(true);
-    expect(get).toHaveBeenCalledWith("/commands");
-    expect(post).toHaveBeenCalledWith("/commands", {
-      body: commandDefs[0],
+    expect(requestFactory).toHaveBeenCalledWith({
+      clientId: "cid",
+      token: "token",
+      restClass: undefined,
+      routes: undefined,
     });
+    expect(get).toHaveBeenCalledTimes(1);
+    expect(post).toHaveBeenCalledWith(commandDefs[0]);
     expect(patch).not.toHaveBeenCalled();
   });
 
@@ -47,11 +45,11 @@ describe("registerCommands", () => {
     ];
 
     await expect(
-      registerCommands({ commandDefs, clientId: "cid", token: "token", log, restClass, routes }),
+      registerCommands({ commandDefs, clientId: "cid", token: "token", log, requestFactory }),
     ).resolves.toBe(true);
 
-    expect(patch).toHaveBeenCalledWith("/commands/cid/managed-id", { body: commandDefs[0] });
-    expect(post).toHaveBeenCalledWith("/commands", { body: commandDefs[1] });
+    expect(patch).toHaveBeenCalledWith("managed-id", commandDefs[0]);
+    expect(post).toHaveBeenCalledWith(commandDefs[1]);
     expect(patch).toHaveBeenCalledTimes(1);
     expect(post).toHaveBeenCalledTimes(1);
   });
@@ -61,10 +59,10 @@ describe("registerCommands", () => {
     const commandDefs = [{ name: "help", description: "Help" }];
 
     await expect(
-      registerCommands({ commandDefs, clientId: "cid", token: "token", log, restClass, routes }),
+      registerCommands({ commandDefs, clientId: "cid", token: "token", log, requestFactory }),
     ).resolves.toBe(true);
 
-    expect(post).toHaveBeenCalledWith("/commands", { body: commandDefs[0] });
+    expect(post).toHaveBeenCalledWith(commandDefs[0]);
     expect(patch).not.toHaveBeenCalled();
   });
 
@@ -90,20 +88,18 @@ describe("registerCommands", () => {
   });
 
   it("returns false when the REST request fails", async () => {
-    const failedRest = jest.fn(() => ({
-      setToken: jest.fn().mockReturnThis(),
-      get: jest.fn().mockRejectedValue(new Error("network failed")),
-      post: jest.fn(),
-      patch: jest.fn(),
-    }));
+    requestFactory.mockReturnValueOnce({
+      getExistingCommands: jest.fn().mockRejectedValue(new Error("network failed")),
+      createCommand: jest.fn(),
+      updateCommand: jest.fn(),
+    });
     await expect(
       registerCommands({
         commandDefs: [{ name: "help", description: "Help" }],
         clientId: "cid",
         token: "token",
         log,
-        restClass: failedRest,
-        routes,
+        requestFactory,
       }),
     ).resolves.toBe(false);
   });
