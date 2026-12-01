@@ -6,7 +6,15 @@ Import the public functions from the package root:
 import { createDiscord, purgeCommands, splitMsg } from "@eliware/discord";
 ```
 
-The package exports TypeScript declarations from the package root. It does not export setup helpers.
+The package exports TypeScript declarations from the package root. The root does not expose internal setup hooks.
+Use the locale entrypoint for standalone locale setup:
+
+```js
+import { clearLocales, locales, msg, setupLocales } from "@eliware/discord/locales";
+```
+
+The locale entrypoint exports `setupLocales`, `clearLocales`, `locales`, and `msg`.
+Read the [localization guide](localization.md) for its shared store behavior.
 
 ## `createDiscord(options)`
 

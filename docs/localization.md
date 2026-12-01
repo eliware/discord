@@ -32,3 +32,14 @@ Each client can use a different locale folder in the same process.
 When a client shuts down, it clears only its own locale data.
 When the locale folder is missing, lookups use the supplied default text.
 The package logs an error and skips a locale file when its JSON or values are invalid.
+
+## Standalone locale entrypoint
+
+Import `setupLocales`, `clearLocales`, `locales`, and `msg` from `@eliware/discord/locales` when the app needs standalone locale access.
+Pass `localesDir` to `setupLocales` to load locale files from the app.
+The function returns `msg` and the names of loaded locales.
+
+The standalone entrypoint uses one shared locale store for the process.
+The `locales` export exposes that store, and `clearLocales` clears it.
+Each `createDiscord` client has its own locale store.
+Use the event context `msg` function for messages handled by a Discord client.
