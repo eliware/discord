@@ -17,4 +17,13 @@ describe("splitMsg", () => {
   it("splits at the length limit when no boundary exists", () => {
     expect(splitMsg("abcdef", 3)).toEqual(["abc", "def"]);
   });
+
+  it("prefers line breaks, then periods, when it selects a split point", () => {
+    expect(splitMsg("aa\nbb", 4)).toEqual(["aa", "bb"]);
+    expect(splitMsg("aa.bb", 4)).toEqual(["aa.", "bb"]);
+  });
+
+  it("keeps a boundary at the start from creating an empty chunk", () => {
+    expect(splitMsg(".abcde", 3)).toEqual([".ab", "cde"]);
+  });
 });

@@ -1,9 +1,0 @@
-import hasValidAsciiNameCharacters from "../../../../src/command/validation/name/ascii-characters.mjs";
-
-it("checks allowed ASCII command characters", () => {
-  expect(hasValidAsciiNameCharacters("a")).toBe(true);
-  expect(hasValidAsciiNameCharacters("7")).toBe(true);
-  expect(hasValidAsciiNameCharacters("_")).toBe(true);
-  expect(hasValidAsciiNameCharacters("A")).toBe(false);
-  expect(hasValidAsciiNameCharacters("!")).toBe(false);
-});

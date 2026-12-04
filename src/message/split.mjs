@@ -1,4 +1,10 @@
-import selectSplitBoundary from "./split-boundary.mjs";
+const selectSplitBoundary = (message, maxLength) => {
+  const start = message.slice(0, maxLength);
+  let splitIndex = start.lastIndexOf("\n");
+  if (splitIndex === -1) splitIndex = start.lastIndexOf(".");
+  if (splitIndex === -1 || splitIndex < 1) return maxLength;
+  return splitIndex + 1;
+};
 
 const splitMsg = (message, maxLength = 2000) => {
   if (typeof message !== "string") throw new TypeError("msg must be a string.");
