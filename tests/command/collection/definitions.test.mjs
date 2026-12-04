@@ -1,5 +1,11 @@
 import { jest } from "@jest/globals";
-import loadCommandDefinitions from "../../../src/command/collection/definitions.mjs";
+
+const validateDefinitionFilename = jest.fn(({ definition }) => definition.name);
+jest.unstable_mockModule("../../../src/command/collection/name-validation.mjs", () => ({
+  default: validateDefinitionFilename,
+}));
+const loadCommandDefinitions = (await import("../../../src/command/collection/definitions.mjs"))
+  .default;
 
 describe("loadCommandDefinitions", () => {
   const log = { error: jest.fn() };
@@ -15,16 +21,11 @@ describe("loadCommandDefinitions", () => {
     ]);
   });
 
-  it("logs schema errors and file name mismatches", () => {
-    const fsLib = {
-      readFileSync: (file) =>
-        file.endsWith("invalid.json")
-          ? '{"name":"bad","description":""}'
-          : '{"name":"other","description":"Help"}',
-    };
+  it("logs schema errors", () => {
+    const fsLib = { readFileSync: () => '{"name":"bad","description":""}' };
     expect(
       load({
-        files: ["invalid.json", "help.json"],
+        files: ["invalid.json"],
         commandsDir,
         fsLib,
         log,
@@ -32,9 +33,6 @@ describe("loadCommandDefinitions", () => {
     ).toEqual([]);
     expect(log.error).toHaveBeenCalledWith(
       "Invalid command definition for invalid.json: description must be 1-100 characters",
-    );
-    expect(log.error).toHaveBeenCalledWith(
-      "Invalid command definition for help.json: name must match file name",
     );
   });
 
@@ -47,6 +45,13 @@ describe("loadCommandDefinitions", () => {
     expect(log.error).toHaveBeenCalledWith(
       "Invalid command definition for bad name.json: name must use 1-32 valid Discord command characters",
     );
+  });
+
+  it("skips definitions rejected by the filename validator", () => {
+    validateDefinitionFilename.mockReturnValueOnce(undefined);
+    const fsLib = { readFileSync: () => '{"name":"help","description":"Help"}' };
+
+    expect(load({ files: ["help.json"], commandsDir, fsLib, log })).toEqual([]);
   });
 
   it("logs file read and JSON parse errors", () => {

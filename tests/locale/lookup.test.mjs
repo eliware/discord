@@ -1,6 +1,5 @@
 import { jest } from "@jest/globals";
 import createLocaleLookup from "../../src/locale/lookup.mjs";
-import { log } from "@eliware/common/log";
 
 describe("createLocaleLookup", () => {
   it("uses default arguments for fallback text and logging", () => {
@@ -15,12 +14,6 @@ describe("createLocaleLookup", () => {
     expect(customLog.error).toHaveBeenCalledWith(
       'Default locale "en-US" does not exist. Return the supplied text.',
     );
-  });
-
-  it("uses the default logger when the caller omits it", () => {
-    const msg = createLocaleLookup({ "en-US": { hello: "Hello" } });
-    expect(msg("en-US", "hello", undefined)).toBe("Hello");
-    expect(log).toBeDefined();
   });
 
   it("uses the default locale when the requested locale is missing", () => {

@@ -1,3 +1,5 @@
+import filterCommandFiles from "./discovery/filter.mjs";
+
 const discoverCommandFiles = ({ commandsDir, fsLib, log }) => {
   let files;
   try {
@@ -10,7 +12,7 @@ const discoverCommandFiles = ({ commandsDir, fsLib, log }) => {
     log.warn(`Commands directory missing or unreadable: ${commandsDir}`);
     return [];
   }
-  return files.filter((file) => file.endsWith(".json"));
+  return filterCommandFiles(files);
 };
 
 export default discoverCommandFiles;

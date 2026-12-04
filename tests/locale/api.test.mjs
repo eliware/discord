@@ -1,7 +1,6 @@
-import sharedLocaleStore from "../../src/locale/api.mjs";
+import publicLocaleApi from "../../src/locale/api.mjs";
+import sharedLocaleApi from "../../src/locale/store/api.mjs";
 
-it("looks up messages from the shared locale API", () => {
-  sharedLocaleStore.locales["en-US"] = { hello: "Hello" };
-  expect(sharedLocaleStore.msg("en-US", "hello")).toBe("Hello");
-  sharedLocaleStore.clearLocales();
+it("exposes the assembled shared locale API", () => {
+  expect(publicLocaleApi).toBe(sharedLocaleApi);
 });
