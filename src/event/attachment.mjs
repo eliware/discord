@@ -1,9 +1,6 @@
 import createEventListener from "./listener/create.mjs";
-import createAttachmentErrorHandler from "./errors/attachment.mjs";
 import registerEventListener from "./listener/register.mjs";
 import reportEventAttachmentFailure from "./failure-reporting.mjs";
-
-const attachmentError = createAttachmentErrorHandler();
 
 const attachEventHandler = async ({
   client,
@@ -14,6 +11,7 @@ const attachEventHandler = async ({
   commandHandlers,
   handler,
   onHandlerError,
+  attachmentError,
   listeners,
   loadedEvents,
 }) => {

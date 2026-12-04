@@ -4,6 +4,7 @@ import discoverEventHandlers from "./event/discovery.mjs";
 import createDefaultEventErrorHandler from "./event/default/error-handler.mjs";
 import createDefaultEventMessage from "./event/default/message.mjs";
 import attachEventHandler from "./event/attachment.mjs";
+import createAttachmentErrorHandler from "./event/errors/attachment.mjs";
 import cleanupAfterSetupFailure from "./event/setup-cleanup.mjs";
 
 /**
@@ -24,6 +25,7 @@ const setupEvents = async ({
 } = {}) => {
   const loadedEvents = [];
   const listeners = [];
+  const attachmentError = createAttachmentErrorHandler();
   const cleanup = () => cleanupEventListeners(client, listeners);
   try {
     const discoveredHandlers = await discoverEventHandlers({
@@ -42,6 +44,7 @@ const setupEvents = async ({
         commandHandlers,
         handler,
         onHandlerError,
+        attachmentError,
         listeners,
         loadedEvents,
       });

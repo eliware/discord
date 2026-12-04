@@ -1,7 +1,11 @@
 import createRegistrationInput from "../../../src/command/registration/input.mjs";
 
 describe("createRegistrationInput", () => {
-  it("adds resolved credentials and the logger", () => {
+  it("uses empty options when none are supplied", () => {
+    expect(createRegistrationInput()).toEqual({ log: undefined });
+  });
+
+  it("merges options and the logger", () => {
     const log = {};
     expect(
       createRegistrationInput({ clientId: "client-id", token: "token", commandDefs: [] }, log),

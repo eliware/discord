@@ -1,5 +1,4 @@
 import resolveRegistrationConfig from "../../../src/command/registration/environment.mjs";
-import createRegistrationInput from "../../../src/command/registration/input.mjs";
 import { withEnvironment } from "../../../test-fixtures/environment.mjs";
 
 describe("resolveRegistrationConfig", () => {
@@ -10,11 +9,6 @@ describe("resolveRegistrationConfig", () => {
         expect(resolveRegistrationConfig()).toEqual({
           clientId: "process-id",
           token: "process-token",
-        });
-        expect(createRegistrationInput()).toEqual({
-          clientId: "process-id",
-          token: "process-token",
-          log: undefined,
         });
       },
     );

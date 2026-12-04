@@ -1,5 +1,6 @@
 import { jest } from "@jest/globals";
 import attachEventHandler from "../../src/event/attachment.mjs";
+import createAttachmentErrorHandler from "../../src/event/errors/attachment.mjs";
 
 describe("attachEventHandler", () => {
   it("attaches a listener and records the loaded event", async () => {
@@ -11,6 +12,7 @@ describe("attachEventHandler", () => {
       eventName: "ready",
       handler: jest.fn(),
       log: { error: jest.fn() },
+      attachmentError: createAttachmentErrorHandler(),
       listeners,
       loadedEvents,
     });
@@ -22,7 +24,13 @@ describe("attachEventHandler", () => {
     const log = { error: jest.fn() };
     const listeners = [];
     const loadedEvents = [];
-    await attachEventHandler({ eventName: "ready", log, listeners, loadedEvents });
+    await attachEventHandler({
+      eventName: "ready",
+      log,
+      attachmentError: createAttachmentErrorHandler(),
+      listeners,
+      loadedEvents,
+    });
     expect(log.error).toHaveBeenCalledWith("Failed to load event ready:", expect.any(Error));
     expect(listeners).toEqual([]);
     expect(loadedEvents).toEqual([]);
@@ -40,6 +48,7 @@ describe("attachEventHandler", () => {
         },
         eventName: "ready",
         log: { error: jest.fn() },
+        attachmentError: createAttachmentErrorHandler(),
         listeners,
         loadedEvents: [],
       }),
