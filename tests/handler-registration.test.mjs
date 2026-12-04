@@ -2,7 +2,7 @@ import { jest } from "@jest/globals";
 
 const registerProcessHandlers = jest.fn();
 const registerSignalHandlers = jest.fn();
-jest.unstable_mockModule("../src/handler/process-registration.mjs", () => ({
+jest.unstable_mockModule("../src/handler/process/registration.mjs", () => ({
   default: registerProcessHandlers,
 }));
 jest.unstable_mockModule("../src/handler/signal-registration.mjs", () => ({

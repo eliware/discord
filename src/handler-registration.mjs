@@ -1,5 +1,6 @@
 import registerSignalHandlers from "./handler/signal-registration.mjs";
-import registerProcessHandlers from "./handler/process-registration.mjs";
+import registerProcessHandlers from "./handler/process/registration.mjs";
+import recoverProcessRegistration from "./handler/process/recovery.mjs";
 
 const registerOptionalHandlers = ({
   signals,
@@ -19,9 +20,7 @@ const registerOptionalHandlers = ({
         log,
       });
     } catch (error) {
-      if (typeof error?.registration?.removeHandlers === "function") {
-        registrations.processHandlerRegistration = error.registration;
-      }
+      recoverProcessRegistration({ error, registrations });
       throw error;
     }
   }
