@@ -1,6 +1,6 @@
-import createClientOptions from "../options/create.mjs";
-import resolveClientCredentials from "../credentials.mjs";
-import validateContext from "../context/validation/index.mjs";
+import resolveClientSetupCredentials from "./configuration/credentials.mjs";
+import validateClientSetupContext from "./configuration/context.mjs";
+import createClientSetupOptions from "./configuration/options.mjs";
 
 const resolveClientSetupConfiguration = (options = {}) => {
   const {
@@ -13,9 +13,9 @@ const resolveClientSetupConfiguration = (options = {}) => {
     clientOptions = {},
   } = options;
   if (enabled === false) return null;
-  const credentials = resolveClientCredentials({ clientId, token });
-  validateContext(context);
-  const resolvedOptions = createClientOptions(intents, partials, clientOptions);
+  const credentials = resolveClientSetupCredentials({ clientId, token });
+  validateClientSetupContext(context);
+  const resolvedOptions = createClientSetupOptions({ intents, partials, clientOptions });
   return { ...credentials, context, clientOptions: resolvedOptions };
 };
 

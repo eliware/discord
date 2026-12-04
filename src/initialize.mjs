@@ -3,6 +3,9 @@ import setupCommands from "./command/setup.mjs";
 import registerCommands from "./command/registration.mjs";
 import setupLocales from "./locale/setup-api.mjs";
 import setupEventCleanup from "./initialize/event-cleanup.mjs";
+import validateLocaleSetupResult from "./initialize/validation/locale.mjs";
+import validateCommandSetupResult from "./initialize/validation/commands.mjs";
+import validateEventSetupResult from "./initialize/validation/events.mjs";
 
 const initializeDiscord = async ({
   client,
@@ -19,23 +22,9 @@ const initializeDiscord = async ({
   registerCommandsFn = registerCommands,
 }) => {
   const localeResult = await setupLocalesFn({ localesDir, log });
-  if (
-    !localeResult ||
-    typeof localeResult.msg !== "function" ||
-    !Array.isArray(localeResult.loadedLocales)
-  ) {
-    throw new TypeError("setupLocalesFn must return { msg, loadedLocales }.");
-  }
+  validateLocaleSetupResult(localeResult);
   const commandResult = await setupCommandsFn({ commandsDir, log });
-  if (
-    !commandResult ||
-    (commandResult.commandDefs !== undefined && !Array.isArray(commandResult.commandDefs)) ||
-    !commandResult.commandHandlers ||
-    typeof commandResult.commandHandlers !== "object"
-  ) {
-    throw new TypeError("setupCommandsFn must return { commandDefs, commandHandlers }.");
-  }
-  const commandDefs = commandResult.commandDefs ?? [];
+  const commandDefs = validateCommandSetupResult(commandResult);
   const { eventResult, cleanupEvents } = await setupEventCleanup({
     client,
     setupEventsFn,
@@ -49,9 +38,7 @@ const initializeDiscord = async ({
     },
   });
   try {
-    if (!eventResult || !Array.isArray(eventResult.loadedEvents)) {
-      throw new TypeError("setupEventsFn must return { loadedEvents, cleanup }.");
-    }
+    validateEventSetupResult(eventResult);
     if (commandDefs.length > 0) {
       const success = await registerCommandsFn({ commandDefs, clientId, token, log });
       if (!success)
