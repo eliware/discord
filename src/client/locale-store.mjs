@@ -1,6 +1,6 @@
 import createLocaleLookup from "../locale/lookup.mjs";
-import setupLocaleStore from "../locale/setup.mjs";
 import createLocaleStore from "../locale/store.mjs";
+import setupClientLocales from "./locale/setup.mjs";
 
 const createClientLocaleStore = () => {
   const store = createLocaleStore();
@@ -9,8 +9,8 @@ const createClientLocaleStore = () => {
     msg,
     clearLocales: store.clearLocales,
     setupLocales: (options) =>
-      setupLocaleStore({
-        ...options,
+      setupClientLocales({
+        options,
         locales: store.locales,
         clearLocalesFn: store.clearLocales,
         msg,

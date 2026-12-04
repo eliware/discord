@@ -1,11 +1,15 @@
 import { REST } from "@discordjs/rest";
-import { Routes } from "discord.js";
+import resolvePurgeRoute from "./route.mjs";
 
-const sendPurgeRequest = async ({ clientId, token, guildId, log }) => {
+const sendPurgeRequest = async ({
+  clientId,
+  token,
+  guildId,
+  log,
+  resolveRoute = resolvePurgeRoute,
+}) => {
   const rest = new REST({ version: "10" }).setToken(token);
-  const route = guildId
-    ? Routes.applicationGuildCommands(clientId, guildId)
-    : Routes.applicationCommands(clientId);
+  const route = resolveRoute({ clientId, guildId });
   await rest.put(route, { body: [] });
   log.info(
     guildId

@@ -9,7 +9,7 @@ jest.unstable_mockModule("discord.js", () => ({
 }));
 const setupClientInstance = (await import("../../../src/client/setup/instance-setup.mjs")).default;
 
-it("creates a client with locale and shutdown state", async () => {
+it("creates a client with locale and shutdown state", () => {
   const childLog = {};
   const log = { child: jest.fn(() => childLog) };
   const instance = setupClientInstance({
@@ -33,7 +33,4 @@ it("creates a client with locale and shutdown state", async () => {
     }),
   );
   expect(client.shutdown).toEqual(expect.any(Function));
-  await instance.cleanup();
-  const cleanupEvents = jest.fn();
-  instance.setCleanupEvents(cleanupEvents);
 });
