@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import cleanupShutdownLocales from "../../src/shutdown/locale-cleanup.mjs";
-import sharedLocaleStore from "../../src/locale/api.mjs";
+import sharedLocaleStore from "../../src/locale/store/api.mjs";
 
 describe("cleanupShutdownLocales", () => {
   it("runs the supplied locale cleanup", () => {

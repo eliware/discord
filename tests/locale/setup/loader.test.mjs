@@ -5,7 +5,7 @@ const loadLocaleSetupFiles = jest.fn(() => []);
 jest.unstable_mockModule("../../../src/locale/setup/file-loader.mjs", () => ({
   default: loadLocaleSetupFiles,
 }));
-const { default: sharedLocaleStore } = await import("../../../src/locale/api.mjs");
+const { default: sharedLocaleStore } = await import("../../../src/locale/store/api.mjs");
 const { clearLocales, locales } = sharedLocaleStore;
 const setupLocaleStore = (await import("../../../src/locale/setup/loader.mjs")).default;
 
