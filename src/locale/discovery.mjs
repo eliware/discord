@@ -1,9 +1,9 @@
-import { path } from "@eliware/common/path";
 import readLocaleDirectory from "./directory-reader.mjs";
 import filterLocaleFiles from "./discovery/filter.mjs";
+import resolveDefaultLocalesDir from "./discovery/path.mjs";
 
 const discoverLocaleFiles = ({
-  localesDir = path(import.meta, "..", "..", "locales"),
+  localesDir = resolveDefaultLocalesDir(),
   fsLib,
   readDirectory = readLocaleDirectory,
 } = {}) => {
