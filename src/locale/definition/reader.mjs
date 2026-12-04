@@ -4,9 +4,7 @@ import reportLocaleFileFailure from "../failure-reporting.mjs";
 const readLocaleDefinition = ({ file, content, log }) => {
   try {
     const locale = JSON.parse(content);
-    if (!validateLocaleDefinition(locale)) {
-      throw new TypeError("locale must be a flat object containing only string values");
-    }
+    validateLocaleDefinition(locale);
     return locale;
   } catch (error) {
     reportLocaleFileFailure({ file, error, log });

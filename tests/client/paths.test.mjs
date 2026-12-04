@@ -33,4 +33,12 @@ describe("resolveClientPaths", () => {
       eventsDir: "/data/events",
     });
   });
+
+  it("prepares client paths from setup options", () => {
+    expect(resolveClientPaths({ rootDir: "/app" })).toEqual({
+      localesDir: path("/app", "locales"),
+      commandsDir: path("/app", "commands"),
+      eventsDir: path("/app", "events"),
+    });
+  });
 });

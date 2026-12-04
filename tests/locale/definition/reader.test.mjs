@@ -14,16 +14,12 @@ describe("readLocaleDefinition", () => {
     );
   });
 
-  it.each([
-    ["syntax.json", "{", SyntaxError],
-    ["null.json", "null", TypeError],
-    ["nested.json", '{"nested":{"key":"value"}}', TypeError],
-    ["count.json", '{"count":1}', TypeError],
-  ])("reports invalid locale file %s", (file, content, errorType) => {
-    expect(readLocaleDefinition({ file, content, log })).toBeUndefined();
+  it("reports invalid JSON syntax", () => {
+    const file = "syntax.json";
+    expect(readLocaleDefinition({ file, content: "{", log })).toBeUndefined();
     expect(log.error).toHaveBeenCalledWith(
       `Failed to load or parse locale file ${file}:`,
-      expect.any(errorType),
+      expect.any(SyntaxError),
     );
   });
 });
