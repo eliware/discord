@@ -1,4 +1,4 @@
-import getShutdownPromise from "./shutdown/promise.mjs";
+import getShutdownPromise from "./shutdown/promise-cache.mjs";
 import cleanupDiscordState from "./shutdown/cleanup.mjs";
 
 const shutdownDiscord = (client, options = {}) => {
