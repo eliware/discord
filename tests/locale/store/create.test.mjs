@@ -1,5 +1,5 @@
-import createLocaleStore from "../../src/locale/store.mjs";
-import sharedLocaleStore from "../../src/locale/store/api.mjs";
+import createLocaleStore from "../../../src/locale/store/create.mjs";
+import sharedLocaleStore from "../../../src/locale/store/api.mjs";
 
 const { clearLocales, locales } = createLocaleStore();
 

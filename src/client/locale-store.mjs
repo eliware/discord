@@ -1,5 +1,5 @@
 import createLocaleLookup from "../locale/lookup.mjs";
-import createLocaleStore from "../locale/store.mjs";
+import createLocaleStore from "../locale/store/create.mjs";
 import createClientLocaleSetup from "./locale/setup.mjs";
 
 const createClientLocaleStore = () => {

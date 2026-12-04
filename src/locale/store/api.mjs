@@ -1,4 +1,4 @@
-import createLocaleStore from "../store.mjs";
+import createLocaleStore from "./create.mjs";
 import createLocaleLookup from "../lookup.mjs";
 
 const store = createLocaleStore();

@@ -1,4 +1,4 @@
-import createLocaleStore from "../../../src/locale/store.mjs";
+import createLocaleStore from "../../../src/locale/store/create.mjs";
 import replaceLocaleStore from "../../../src/locale/store/setup.mjs";
 
 describe("replaceLocaleStore", () => {
