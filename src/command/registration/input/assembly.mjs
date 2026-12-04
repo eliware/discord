@@ -1,4 +1,4 @@
-import resolveRegistrationConfig from "../environment.mjs";
+import resolveRegistrationConfig from "./environment.mjs";
 import createRegistrationInput from "../input.mjs";
 
 const assembleRegistrationInput = ({ options, log }) => ({

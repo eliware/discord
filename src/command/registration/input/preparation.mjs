@@ -1,7 +1,8 @@
 import { log as logger } from "@eliware/common/log";
-import prepareValidatedRegistrationInput from "./prepare.mjs";
+import validateRegistrationInput from "./validation.mjs";
+import assembleRegistrationInput from "./assembly.mjs";
 
 const prepareRegistrationInput = (options = {}, log = options.log ?? logger) =>
-  prepareValidatedRegistrationInput({ options, log });
+  validateRegistrationInput(assembleRegistrationInput({ options, log }));
 
 export default prepareRegistrationInput;
