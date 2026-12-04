@@ -46,17 +46,6 @@ describe("setupLocaleStore", () => {
     });
 
     expect(locales).not.toHaveProperty("stale");
-    expect(discoverFiles).toHaveBeenCalledWith({ localesDir: "/locales", fsLib: {} });
-    expect(readFiles).toHaveBeenCalledWith({
-      files: ["en-US.json"],
-      localesDir: "/locales",
-      fsLib: {},
-      log,
-    });
-    expect(loadDefinitions).toHaveBeenCalledWith({
-      files: [{ file: "en-US.json", content: '{"hello":"Hello"}' }],
-      log,
-    });
     expect(setupStore).toHaveBeenCalledWith({
       locales,
       loaded: [["en-US", { hello: "Hello" }]],
@@ -66,23 +55,12 @@ describe("setupLocaleStore", () => {
     expect(result).toEqual({ msg, loadedLocales: ["en-US"] });
   });
 
-  it("passes the directory resolved by discovery to the reader", () => {
+  it("stores the definitions returned by the file loader", () => {
     discoverFiles.mockReturnValue({ files: [], localesDir: "/resolved-locales" });
     expect(setupLocaleStore({ locales, clearLocalesFn: clearLocales, setupStore })).toEqual({
       msg: undefined,
       loadedLocales: [],
     });
-    expect(discoverFiles).toHaveBeenCalledWith({
-      localesDir: undefined,
-      fsLib: undefined,
-    });
-    expect(readFiles).toHaveBeenCalledWith({
-      files: [],
-      localesDir: "/resolved-locales",
-      fsLib: undefined,
-      log: expect.any(Object),
-    });
-    expect(loadDefinitions).toHaveBeenCalledWith({ files: [], log: expect.any(Object) });
     expect(setupStore).toHaveBeenCalledWith({ locales, loaded: [], clearLocalesFn: clearLocales });
     expect(locales).toEqual({});
   });

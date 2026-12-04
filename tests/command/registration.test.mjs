@@ -16,7 +16,7 @@ const requestFactory = jest.fn(() => ({
 afterEach(() => jest.clearAllMocks());
 
 describe("registerCommands", () => {
-  it("returns false when called without options or environment credentials", async () => {
+  it("returns false when credentials are unavailable", async () => {
     await withEnvironment({ DISCORD_CLIENT_ID: undefined, DISCORD_TOKEN: undefined }, async () => {
       await withSilentDefaultLog(async () => {
         await expect(registerCommands()).resolves.toBe(false);

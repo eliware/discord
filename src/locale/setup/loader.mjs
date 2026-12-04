@@ -1,24 +1,26 @@
-import { log as logger } from "@eliware/common/log";
-import discoverLocaleFiles from "../discovery.mjs";
-import loadLocaleFiles from "../load-files.mjs";
-import loadLocaleDefinitions from "../definition-loader.mjs";
+import loadLocaleSetupFiles from "./file-loader.mjs";
 import createLocaleStoreResult from "./store-result.mjs";
 
 const loadLocaleStore = ({
   localesDir,
-  log = logger,
+  log,
   fsLib,
   msg,
   locales: localeMaps,
-  discoverFiles = discoverLocaleFiles,
-  readFiles = loadLocaleFiles,
-  loadDefinitions = loadLocaleDefinitions,
+  discoverFiles,
+  readFiles,
+  loadDefinitions,
   setupStore,
   clearLocalesFn,
 }) => {
-  const { files, localesDir: resolvedLocalesDir } = discoverFiles({ localesDir, fsLib });
-  const contents = readFiles({ files, localesDir: resolvedLocalesDir, fsLib, log });
-  const loaded = loadDefinitions({ files: contents, log });
+  const loaded = loadLocaleSetupFiles({
+    localesDir,
+    fsLib,
+    log,
+    discoverFiles,
+    readFiles,
+    loadDefinitions,
+  });
   return createLocaleStoreResult({
     locales: localeMaps,
     loaded,

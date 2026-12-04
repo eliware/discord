@@ -1,5 +1,5 @@
 import setupClientShutdown from "../lifecycle/shutdown.mjs";
-import setupOptionalHandlers from "./optional-handlers.mjs";
+import registerClientOptionalHandlers from "./lifecycle/optional-handlers.mjs";
 
 const setupClientLifecycle = ({ client, clearLocalesFn, log, registerHandlers }) => {
   const registrations = {};
@@ -11,7 +11,7 @@ const setupClientLifecycle = ({ client, clearLocalesFn, log, registerHandlers })
     registrations,
   });
   const registerOptionalHandlers = (options) =>
-    setupOptionalHandlers({
+    registerClientOptionalHandlers({
       options,
       log,
       cleanup,
