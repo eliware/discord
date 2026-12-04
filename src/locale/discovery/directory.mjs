@@ -1,8 +1,9 @@
 import readLocaleDirectory from "../directory-reader.mjs";
+import localeDirectoryExists from "./existence.mjs";
 
 const discoverLocaleDirectory = ({ localesDir, fsLib, readDirectory = readLocaleDirectory }) => {
   try {
-    if (fsLib?.existsSync && !fsLib.existsSync(localesDir)) return [];
+    if (!localeDirectoryExists({ localesDir, fsLib })) return [];
     return readDirectory({ localesDir, fsLib });
   } catch {
     return [];

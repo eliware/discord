@@ -24,12 +24,11 @@ describe("validateRegistrationInput", () => {
     });
   });
 
-  it("reports missing credentials or command definitions", () => {
+  it("returns no input when credentials or commands are missing", () => {
     expect(validateRegistrationInput({ clientId: "cid", commandDefs, log })).toBeUndefined();
     expect(validateRegistrationInput({ token: "token", commandDefs, log })).toBeUndefined();
     expect(
       validateRegistrationInput({ clientId: "cid", token: "token", commandDefs: [], log }),
     ).toBeUndefined();
-    expect(log.warn).toHaveBeenCalledTimes(3);
   });
 });

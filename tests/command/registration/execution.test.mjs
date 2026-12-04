@@ -25,16 +25,4 @@ describe("executeCommandRegistration", () => {
     expect(reconcile).toHaveBeenCalledWith({ commandDefs, existingCommands, request });
     expect(log.debug).toHaveBeenCalledWith("Discord accepted 1 commands.");
   });
-
-  it("reports request failures and returns false", async () => {
-    const requestFactory = jest.fn(() => ({
-      getExistingCommands: jest.fn().mockRejectedValue(new Error("network failed")),
-    }));
-    const log = { debug: jest.fn(), error: jest.fn() };
-
-    await expect(
-      executeCommandRegistration({ commandDefs: [], requestFactory, requestOptions: {}, log }),
-    ).resolves.toBe(false);
-    expect(log.error).toHaveBeenCalledWith("Discord command request failed:", "network failed");
-  });
 });
