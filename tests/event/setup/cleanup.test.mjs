@@ -1,14 +1,14 @@
-import { jest } from "@jest/globals";
-import cleanupAfterSetupFailure from "../../../src/event/setup/cleanup.mjs";
+import createEventSetupCleanup from "../../../src/event/setup/cleanup.mjs";
 
-it("logs cleanup errors and rethrows the setup error", () => {
-  const error = new Error("setup failed");
-  const cleanupError = new Error("cleanup failed");
-  const cleanup = () => {
-    throw cleanupError;
-  };
-  const log = { error: jest.fn() };
+it("cleans up the registered event listeners", () => {
+  const removed = [];
+  const client = { off: (eventName, listener) => removed.push([eventName, listener]) };
+  const listener = () => {};
+  const listeners = [["ready", listener]];
+  const cleanup = createEventSetupCleanup({ client, listeners });
 
-  expect(() => cleanupAfterSetupFailure({ error, cleanup, log })).toThrow(error);
-  expect(log.error).toHaveBeenCalledWith("Failed to clean up event listeners:", cleanupError);
+  cleanup();
+
+  expect(removed).toEqual([["ready", listener]]);
+  expect(listeners).toEqual([]);
 });

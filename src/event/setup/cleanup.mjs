@@ -1,10 +1,8 @@
-const cleanupAfterSetupFailure = ({ error, cleanup, log }) => {
-  try {
-    cleanup();
-  } catch (cleanupError) {
-    log.error("Failed to clean up event listeners:", cleanupError);
-  }
-  throw error;
-};
+import cleanupEventListeners from "../listener-cleanup.mjs";
 
-export default cleanupAfterSetupFailure;
+const createEventSetupCleanup =
+  ({ client, listeners }) =>
+  () =>
+    cleanupEventListeners(client, listeners);
+
+export default createEventSetupCleanup;

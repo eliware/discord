@@ -1,11 +1,3 @@
-import cleanupEventListeners from "../listener-cleanup.mjs";
-
-const createEventSetupState = (client) => {
-  const loadedEvents = [];
-  const listeners = [];
-  const cleanup = () => cleanupEventListeners(client, listeners);
-
-  return { loadedEvents, listeners, cleanup };
-};
+const createEventSetupState = () => ({ loadedEvents: [], listeners: [] });
 
 export default createEventSetupState;

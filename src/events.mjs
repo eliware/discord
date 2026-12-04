@@ -6,7 +6,8 @@ import attachEventHandler from "./event/attachment.mjs";
 import createEventSetupState from "./event/setup/state.mjs";
 import markAttachmentError from "./event/errors/mark-attachment-error.mjs";
 import isAttachmentErrorMarked from "./event/errors/is-attachment-error-marked.mjs";
-import cleanupAfterSetupFailure from "./event/setup/cleanup.mjs";
+import createEventSetupCleanup from "./event/setup/cleanup.mjs";
+import cleanupAfterSetupFailure from "./event/setup/failure-cleanup.mjs";
 
 /**
  * Load event handlers from a folder and attach them to a client.
@@ -24,7 +25,9 @@ const setupEvents = async ({
   fsLib,
   importFn,
 } = {}) => {
-  const { loadedEvents, listeners, cleanup } = createEventSetupState(client);
+  const state = createEventSetupState();
+  const { loadedEvents, listeners } = state;
+  const cleanup = createEventSetupCleanup({ client, listeners });
   try {
     const discoveredHandlers = await discoverEventHandlers({
       eventsDir,

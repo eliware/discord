@@ -2,11 +2,24 @@ import { jest } from "@jest/globals";
 
 const loadCommandDefinitions = jest.fn();
 const loadCommandHandler = jest.fn();
+const createCommandCollectionResult = jest.fn((commands) =>
+  commands.reduce(
+    (result, { name, definition, handler }) => {
+      result.commandDefs.push(definition);
+      result.commandHandlers[name] = handler;
+      return result;
+    },
+    { commandDefs: [], commandHandlers: {} },
+  ),
+);
 jest.unstable_mockModule("../../src/command/collection/definitions.mjs", () => ({
   default: loadCommandDefinitions,
 }));
 jest.unstable_mockModule("../../src/command/handler-loader.mjs", () => ({
   default: loadCommandHandler,
+}));
+jest.unstable_mockModule("../../src/command/collection/result.mjs", () => ({
+  default: createCommandCollectionResult,
 }));
 const createCommandCollection = (await import("../../src/command/collection.mjs")).default;
 
@@ -29,6 +42,9 @@ it("collects definitions with matching handlers", async () => {
       log: {},
     }),
   ).resolves.toEqual({ commandDefs: [definition], commandHandlers: { ping: handler } });
+  expect(createCommandCollectionResult).toHaveBeenCalledWith([
+    { name: "ping", definition, handler },
+  ]);
 });
 
 it("omits definitions without handlers", async () => {
@@ -44,6 +60,7 @@ it("omits definitions without handlers", async () => {
       log: {},
     }),
   ).resolves.toEqual({ commandDefs: [], commandHandlers: {} });
+  expect(createCommandCollectionResult).toHaveBeenCalledWith([]);
 });
 
 it("returns empty collections when no definitions exist", async () => {
@@ -59,4 +76,5 @@ it("returns empty collections when no definitions exist", async () => {
     }),
   ).resolves.toEqual({ commandDefs: [], commandHandlers: {} });
   expect(loadCommandHandler).not.toHaveBeenCalled();
+  expect(createCommandCollectionResult).toHaveBeenCalledWith([]);
 });
