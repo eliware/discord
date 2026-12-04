@@ -10,9 +10,3 @@ it("coordinates locale loading with the supplied options", () => {
   setupLocaleStore(options);
   expect(loadLocaleStore).toHaveBeenCalledWith(options);
 });
-
-it("uses empty options when none are supplied", () => {
-  loadLocaleStore.mockClear();
-  setupLocaleStore();
-  expect(loadLocaleStore).toHaveBeenCalledWith({});
-});

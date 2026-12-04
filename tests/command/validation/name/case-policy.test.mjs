@@ -1,4 +1,4 @@
-import isLowercaseCommandName from "../../../../src/command/validation/name/case.mjs";
+import isLowercaseCommandName from "../../../../src/command/validation/name/case-policy.mjs";
 
 it("accepts lowercase command names", () => {
   expect(isLowercaseCommandName("help")).toBe(true);

@@ -1,5 +1,5 @@
 import hasValidCommandNameCharacters from "./name/characters.mjs";
-import isLowercaseCommandName from "./name/case.mjs";
+import isLowercaseCommandName from "./name/case-policy.mjs";
 
 const validateCommandName = (name) => {
   if (!hasValidCommandNameCharacters(name) || !isLowercaseCommandName(name)) {

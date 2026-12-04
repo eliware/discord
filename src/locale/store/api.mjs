@@ -1,10 +1,7 @@
-import createLocaleLookup from "../lookup.mjs";
 import createLocaleStore from "../store.mjs";
+import assembleLocaleApi from "./api-assembly.mjs";
 
 const store = createLocaleStore();
-const sharedLocaleApi = {
-  ...store,
-  msg: createLocaleLookup(store.locales),
-};
+const sharedLocaleApi = assembleLocaleApi(store);
 
 export default sharedLocaleApi;
