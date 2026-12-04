@@ -11,3 +11,15 @@ it("returns an available selected locale without reporting a fallback", () => {
   expect(log.warn).not.toHaveBeenCalled();
   expect(log.error).not.toHaveBeenCalled();
 });
+
+it("returns no locale when the selected fallback is unavailable", () => {
+  const log = { error: jest.fn(), warn: jest.fn() };
+  expect(
+    resolveLookupAvailability({
+      locales: {},
+      locale: "fr-FR",
+      fallback: { locale: "en-US", usedFallback: true },
+      log,
+    }),
+  ).toBeUndefined();
+});

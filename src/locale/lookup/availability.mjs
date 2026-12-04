@@ -1,10 +1,9 @@
+import reportLookupAvailability from "./availability-reporting.mjs";
+
 const resolveLookupAvailability = ({ locales, locale, fallback, log }) => {
-  if (fallback.usedFallback) log.warn(`Locale "${locale}" does not exist. Use the default locale.`);
-  if (!Object.hasOwn(locales, fallback.locale) || !locales[fallback.locale]) {
-    log.error('Default locale "en-US" does not exist. Return the supplied text.');
-    return undefined;
-  }
-  return fallback.locale;
+  const available = Object.hasOwn(locales, fallback.locale) && Boolean(locales[fallback.locale]);
+  reportLookupAvailability({ locale, usedFallback: fallback.usedFallback, available, log });
+  return available ? fallback.locale : undefined;
 };
 
 export default resolveLookupAvailability;

@@ -4,8 +4,7 @@ const setupLocaleStore = jest.fn();
 jest.unstable_mockModule("../../src/locale/setup.mjs", () => ({ default: setupLocaleStore }));
 
 const setupLocales = (await import("../../src/locale/setup-api.mjs")).default;
-const { default: sharedLocaleApi } = await import("../../src/locale/api.mjs");
-const { clearLocales, locales, msg } = sharedLocaleApi;
+const { clearLocales, locales, msg } = await import("../../src/locale/api.mjs");
 
 it("connects the shared locale API to locale setup", () => {
   const options = { localesDir: "/app/locales" };
