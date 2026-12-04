@@ -1,11 +1,18 @@
 import { jest } from "@jest/globals";
-import reportLocaleFileFailure from "../../src/locale/failure-reporting.mjs";
+import withLocaleFileFailureReporting from "../../src/locale/failure-reporting.mjs";
 
-it("reports the locale file and the original error", () => {
+it("reports a read failure and returns no result", () => {
   const error = new Error("read failed");
   const log = { error: jest.fn() };
 
-  reportLocaleFileFailure({ file: "en-US.json", error, log });
+  const result = withLocaleFileFailureReporting({
+    file: "en-US.json",
+    log,
+    read: () => {
+      throw error;
+    },
+  });
 
+  expect(result).toBeUndefined();
   expect(log.error).toHaveBeenCalledWith("Failed to load or parse locale file en-US.json:", error);
 });

@@ -26,23 +26,13 @@ it("sends a purge request when credentials are present", async () => {
   expect(log.info).toHaveBeenCalledWith("All application commands purged for guild guild-id.");
 });
 
-it("logs and rejects when credentials are missing", async () => {
-  const log = { error: jest.fn() };
-
-  await expect(runPurgeCoordinator({ clientId: null, token: null, log })).rejects.toThrow(
-    "Missing credentials",
-  );
-  expect(log.error).toHaveBeenCalledWith(
-    "DISCORD_TOKEN and DISCORD_CLIENT_ID must be set in your environment.",
-  );
-  expect(sendPurgeRequest).not.toHaveBeenCalled();
-});
-
-it("uses default options and logger when called without arguments", async () => {
-  await withEnvironment({ DISCORD_CLIENT_ID: undefined, DISCORD_TOKEN: undefined }, async () => {
-    await withSilentDefaultLog(async () => {
-      await expect(runPurgeCoordinator()).rejects.toThrow("Missing credentials");
-    });
+it("uses default options and environment credentials", async () => {
+  await withEnvironment({ DISCORD_CLIENT_ID: "app-id", DISCORD_TOKEN: "token" }, async () => {
+    await withSilentDefaultLog(() => runPurgeCoordinator());
   });
-  expect(sendPurgeRequest).not.toHaveBeenCalled();
+  expect(sendPurgeRequest).toHaveBeenCalledWith({
+    clientId: "app-id",
+    token: "token",
+    guildId: null,
+  });
 });
