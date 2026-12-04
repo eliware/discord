@@ -1,5 +1,5 @@
 import resolveClientSetupConfiguration from "./setup/configuration.mjs";
-import setupClientInstance from "./setup/instance.mjs";
+import setupClientInstance from "./setup/instance-setup.mjs";
 
 const setupDiscordClient = (options = {}) => {
   const configuration = resolveClientSetupConfiguration(options);

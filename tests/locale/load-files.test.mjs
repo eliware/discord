@@ -2,23 +2,15 @@ import { jest } from "@jest/globals";
 import loadLocaleFiles from "../../src/locale/load-files.mjs";
 
 describe("loadLocaleFiles", () => {
-  it("reads each file and skips failures after reporting them", () => {
-    const error = new Error("file read failed");
-    const readFile = jest
+  it("loads each file and filters failed results", () => {
+    const loadFile = jest
       .fn()
       .mockReturnValueOnce({ file: "en-US.json", content: "{}" })
-      .mockImplementationOnce(() => {
-        throw error;
-      });
-    const log = { error: jest.fn() };
-    expect(loadLocaleFiles({ files: ["en-US.json", "fr-FR.json"], readFile, log })).toEqual([
+      .mockReturnValueOnce(undefined);
+    expect(loadLocaleFiles({ files: ["en-US.json", "fr-FR.json"], loadFile })).toEqual([
       { file: "en-US.json", content: "{}" },
     ]);
-    expect(readFile).toHaveBeenCalledTimes(2);
-    expect(log.error).toHaveBeenCalledWith(
-      "Failed to load or parse locale file fr-FR.json:",
-      error,
-    );
+    expect(loadFile).toHaveBeenCalledTimes(2);
   });
 
   it("uses the default reader", () => {

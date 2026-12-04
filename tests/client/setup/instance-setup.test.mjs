@@ -7,7 +7,7 @@ jest.unstable_mockModule("discord.js", () => ({
   GatewayIntentBits: { Guilds: 1 },
   Partials: {},
 }));
-const setupClientInstance = (await import("../../../src/client/setup/instance.mjs")).default;
+const setupClientInstance = (await import("../../../src/client/setup/instance-setup.mjs")).default;
 
 it("creates a client with locale and shutdown state", async () => {
   const childLog = {};

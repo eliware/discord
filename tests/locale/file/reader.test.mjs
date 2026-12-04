@@ -2,7 +2,7 @@ import { jest } from "@jest/globals";
 
 const readFileSync = jest.fn(() => "{}");
 jest.unstable_mockModule("fs", () => ({ readFileSync }));
-const readLocaleFile = (await import("../../src/locale/file-reader.mjs")).default;
+const readLocaleFile = (await import("../../../src/locale/file/reader.mjs")).default;
 
 describe("readLocaleFile", () => {
   it("reads one file with custom or default readers", () => {

@@ -1,12 +1,11 @@
 import { log as logger } from "@eliware/common/log";
-import validateRegistrationInput from "./registration/input-validation.mjs";
-import createRegistrationInput from "./registration/input.mjs";
+import createValidatedRegistrationInput from "./registration/validated-input.mjs";
 import createCommandRequest from "./registration/request.mjs";
 import executeCommandRegistration from "./registration/execution.mjs";
 
 const registerCommands = async (options = {}) => {
   const { log = logger, restClass, routes, requestFactory = createCommandRequest } = options;
-  const input = validateRegistrationInput(createRegistrationInput(options, log));
+  const input = createValidatedRegistrationInput(options, log);
   if (!input) return false;
   const { clientId, token, commandDefs } = input;
   return executeCommandRegistration({

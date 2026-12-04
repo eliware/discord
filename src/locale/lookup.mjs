@@ -1,6 +1,5 @@
 import { log as logger } from "@eliware/common/log";
-import lookupLocaleMessage from "./message.mjs";
-import resolveLookupFallback from "./lookup/resolve-fallback.mjs";
+import resolveLocaleLookupMessage from "./lookup/message.mjs";
 
 /**
  * Create a message lookup function for a locale map.
@@ -10,11 +9,9 @@ import resolveLookupFallback from "./lookup/resolve-fallback.mjs";
 const createLocaleLookup =
   (locales) =>
   (locale, key, defaultValue = "An important error occurred.", log = logger) => {
-    const resolvedLocale = resolveLookupFallback({ locales, locale, log });
-    if (!resolvedLocale) return defaultValue;
-    return lookupLocaleMessage({
-      messageMap: locales[resolvedLocale],
-      locale: resolvedLocale,
+    return resolveLocaleLookupMessage({
+      locales,
+      locale,
       key,
       defaultValue,
       log,
