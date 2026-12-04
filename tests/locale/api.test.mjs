@@ -1,6 +1,7 @@
-import publicLocaleApi from "../../src/locale/api.mjs";
-import sharedLocaleApi from "../../src/locale/store/api.mjs";
+import { clearLocales, locales, msg } from "../../src/locale/api.mjs";
 
-it("exposes the assembled shared locale API", () => {
-  expect(publicLocaleApi).toBe(sharedLocaleApi);
+it("exposes locale clearing, storage, and message lookup", () => {
+  expect(clearLocales).toEqual(expect.any(Function));
+  expect(locales).toEqual(expect.any(Object));
+  expect(msg).toEqual(expect.any(Function));
 });
