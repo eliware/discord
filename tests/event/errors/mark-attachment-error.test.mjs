@@ -14,3 +14,12 @@ it("wraps a primitive error with its cause", () => {
   expect(error.cause).toBe("attach failed");
   expect(error.eventListenerAttach).toBe(true);
 });
+
+it("wraps an error that cannot be marked", () => {
+  const cause = Object.freeze(new Error("attach failed"));
+  const error = markAttachmentError(cause);
+
+  expect(error).not.toBe(cause);
+  expect(error.cause).toBe(cause);
+  expect(error.eventListenerAttach).toBe(true);
+});
