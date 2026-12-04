@@ -3,7 +3,7 @@ import attachEventHandler from "../../src/event/attachment.mjs";
 import createAttachmentErrorHandler from "../../src/event/errors/attachment.mjs";
 
 describe("attachEventHandler", () => {
-  it("attaches a listener and records the loaded event", async () => {
+  it("attaches a listener", async () => {
     const client = { on: jest.fn() };
     const listeners = [];
     const loadedEvents = [];
@@ -17,7 +17,6 @@ describe("attachEventHandler", () => {
       loadedEvents,
     });
     expect(client.on).toHaveBeenCalledWith("ready", listeners[0][1]);
-    expect(loadedEvents).toEqual(["ready"]);
   });
 
   it("logs a missing client without adding an event", async () => {

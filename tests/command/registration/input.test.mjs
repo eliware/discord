@@ -18,15 +18,15 @@ describe("createRegistrationInput", () => {
       log,
     });
   });
+});
 
-  it("assembles caller input with environment credentials", async () => {
-    await withEnvironment({ DISCORD_CLIENT_ID: "env-id", DISCORD_TOKEN: "env-token" }, async () => {
-      expect(assembleRegistrationInput({ options: { commandDefs: [] }, log: {} })).toEqual({
-        clientId: "env-id",
-        token: "env-token",
-        commandDefs: [],
-        log: {},
-      });
+it("assembles caller input with environment credentials", async () => {
+  await withEnvironment({ DISCORD_CLIENT_ID: "env-id", DISCORD_TOKEN: "env-token" }, async () => {
+    expect(assembleRegistrationInput({ options: { commandDefs: [] }, log: {} })).toEqual({
+      clientId: "env-id",
+      token: "env-token",
+      commandDefs: [],
+      log: {},
     });
   });
 });

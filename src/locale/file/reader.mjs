@@ -2,6 +2,7 @@ import { path } from "@eliware/common/path";
 import { readFileSync } from "fs";
 import { log as logger } from "@eliware/common/log";
 import reportLocaleFileFailure from "../failure-reporting.mjs";
+import normalizeLocaleFileResult from "./result.mjs";
 
 const readLocaleFile = ({
   file,
@@ -12,8 +13,7 @@ const readLocaleFile = ({
     fileSystem.readFileSync(path(directory, name), "utf8"),
 }) => {
   try {
-    const result = readFile({ file, localesDir, fsLib });
-    return result && typeof result === "object" ? result : { file, content: result };
+    return normalizeLocaleFileResult({ file, result: readFile({ file, localesDir, fsLib }) });
   } catch (error) {
     reportLocaleFileFailure({ file, error, log });
     return undefined;

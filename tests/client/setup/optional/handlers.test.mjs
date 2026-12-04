@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import setupOptionalHandlers from "../../../src/client/setup/optional-handlers.mjs";
+import setupOptionalHandlers from "../../../../src/client/setup/optional/handlers.mjs";
 
 it("passes optional handler settings to registration", () => {
   const register = jest.fn();

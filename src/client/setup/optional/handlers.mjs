@@ -1,4 +1,4 @@
-import registerOptionalHandlers from "../../handler-registration.mjs";
+import registerOptionalHandlers from "../../../handler-registration.mjs";
 
 const setupOptionalHandlers = ({
   options,

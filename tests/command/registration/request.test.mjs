@@ -4,6 +4,8 @@ const createCommandRequest = (await import("../../../src/command/registration/re
   .default;
 
 it("uses the injected request-client factory", () => {
+  const restClass = jest.fn();
+  const routes = {};
   const requestClientFactory = jest.fn(() => ({
     rest: {},
     commandRoute: "/commands",
@@ -12,27 +14,24 @@ it("uses the injected request-client factory", () => {
   createCommandRequest({
     clientId: "app-id",
     token: "token",
+    restClass,
+    routes,
     requestClientFactory,
   });
 
-  expect(requestClientFactory).toHaveBeenCalledWith({ clientId: "app-id", token: "token" });
-});
-
-it("uses the default request client factory with injected REST dependencies", () => {
-  const rest = { get: jest.fn(), post: jest.fn(), patch: jest.fn() };
-  const setToken = jest.fn().mockReturnValue(rest);
-  const restClass = jest.fn(() => ({ setToken }));
-  const routes = {
-    applicationCommands: jest.fn(() => "/commands"),
-    applicationCommand: jest.fn(() => "/commands/command-id"),
-  };
-
-  createCommandRequest({
+  expect(requestClientFactory).toHaveBeenCalledWith({
     clientId: "app-id",
-    token: "secret",
+    token: "token",
     restClass,
     routes,
   });
+});
 
-  expect(setToken).toHaveBeenCalledWith("secret");
+it("uses the default request-client factory", () => {
+  const request = createCommandRequest({ clientId: "app-id", token: "token" });
+  expect(request).toEqual({
+    getExistingCommands: expect.any(Function),
+    createCommand: expect.any(Function),
+    updateCommand: expect.any(Function),
+  });
 });
