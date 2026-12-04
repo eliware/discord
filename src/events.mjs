@@ -1,11 +1,10 @@
 import { log as logger } from "@eliware/common/log";
-import cleanupEventListeners from "./event/listener-cleanup.mjs";
 import discoverEventHandlers from "./event/discovery.mjs";
 import createDefaultEventErrorHandler from "./event/default/error-handler.mjs";
 import createDefaultEventMessage from "./event/default/message.mjs";
 import attachEventHandler from "./event/attachment.mjs";
-import createAttachmentErrorHandler from "./event/errors/attachment.mjs";
-import cleanupAfterSetupFailure from "./event/setup-cleanup.mjs";
+import createEventSetupState from "./event/setup/state.mjs";
+import cleanupAfterSetupFailure from "./event/setup/cleanup.mjs";
 
 /**
  * Load event handlers from a folder and attach them to a client.
@@ -23,10 +22,7 @@ const setupEvents = async ({
   fsLib,
   importFn,
 } = {}) => {
-  const loadedEvents = [];
-  const listeners = [];
-  const attachmentError = createAttachmentErrorHandler();
-  const cleanup = () => cleanupEventListeners(client, listeners);
+  const { loadedEvents, listeners, attachmentError, cleanup } = createEventSetupState(client);
   try {
     const discoveredHandlers = await discoverEventHandlers({
       eventsDir,

@@ -1,12 +1,14 @@
 import prepareClientSetup from "./setup/prepare.mjs";
 import setupClientInstance from "./setup/instance-setup.mjs";
+import createDiscordClient from "./setup/client.mjs";
 
 const setupDiscordClient = (options = {}) => {
   const prepared = prepareClientSetup(options);
   if (prepared === null) return null;
+  const client = createDiscordClient({ options: prepared.clientOptions });
   return {
     ...prepared,
-    ...setupClientInstance({ ...prepared, log: options.log }),
+    ...setupClientInstance({ client, ...prepared, log: options.log }),
   };
 };
 

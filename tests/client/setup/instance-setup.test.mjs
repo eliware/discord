@@ -1,24 +1,17 @@
 import { jest } from "@jest/globals";
 
-const client = {};
-const Client = jest.fn(() => client);
-jest.unstable_mockModule("discord.js", () => ({
-  Client,
-  GatewayIntentBits: { Guilds: 1 },
-  Partials: {},
-}));
 const setupClientInstance = (await import("../../../src/client/setup/instance-setup.mjs")).default;
 
-it("creates a client with locale and shutdown state", () => {
+it("sets up locale and shutdown state for a client", () => {
+  const client = {};
   const childLog = {};
   const log = { child: jest.fn(() => childLog) };
   const instance = setupClientInstance({
+    client,
     clientId: "app-id",
-    clientOptions: { intents: [] },
     log,
   });
 
-  expect(Client).toHaveBeenCalledWith({ intents: [] });
   expect(instance).toEqual(
     expect.objectContaining({
       client,
