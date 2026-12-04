@@ -1,4 +1,4 @@
-import resolveCommandNameScript from "./scripts.mjs";
+import hasValidScriptSequence from "./script-policy.mjs";
 
 const lowercaseLetterPattern = /^[a-z]$/u;
 const numberPattern = /^[0-9]$/u;
@@ -10,17 +10,11 @@ const hasValidAsciiNameCharacters = (character) =>
   punctuationPattern.test(character);
 
 const hasValidCommandNameCharacters = (name) => {
-  let precedingScript;
-  for (const character of Array.from(name)) {
-    if (hasValidAsciiNameCharacters(character)) {
-      precedingScript = undefined;
-      continue;
-    }
-    const script = resolveCommandNameScript(character, precedingScript);
-    if (!script) return false;
-    precedingScript = script;
-  }
-  return true;
+  const characters = Array.from(name);
+  return (
+    characters.every(hasValidAsciiNameCharacters) ||
+    hasValidScriptSequence(characters, hasValidAsciiNameCharacters)
+  );
 };
 
 export default hasValidCommandNameCharacters;

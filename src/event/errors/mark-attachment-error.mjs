@@ -7,9 +7,7 @@ const markAttachmentError = (error) => {
       return error;
     } catch {}
   }
-  const markedError = createWrappedAttachmentError(error);
-  markedError.eventListenerAttach = true;
-  return markedError;
+  return createWrappedAttachmentError(error);
 };
 
 export default markAttachmentError;
