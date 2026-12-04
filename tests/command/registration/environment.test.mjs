@@ -1,4 +1,5 @@
 import resolveRegistrationConfig from "../../../src/command/registration/environment.mjs";
+import createRegistrationInput from "../../../src/command/registration/input.mjs";
 import { withEnvironment } from "../../../test-fixtures/environment.mjs";
 
 describe("resolveRegistrationConfig", () => {
@@ -9,6 +10,19 @@ describe("resolveRegistrationConfig", () => {
         expect(resolveRegistrationConfig()).toEqual({
           clientId: "process-id",
           token: "process-token",
+        });
+      },
+    );
+  });
+
+  it("passes environment credentials into the registration input", async () => {
+    await withEnvironment(
+      { DISCORD_CLIENT_ID: "env-client", DISCORD_TOKEN: "env-token" },
+      async () => {
+        expect(createRegistrationInput()).toEqual({
+          clientId: "env-client",
+          token: "env-token",
+          log: undefined,
         });
       },
     );

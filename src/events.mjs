@@ -4,6 +4,7 @@ import discoverEventHandlers from "./event/discovery.mjs";
 import createDefaultEventErrorHandler from "./event/default/error-handler.mjs";
 import createDefaultEventMessage from "./event/default/message.mjs";
 import attachEventHandler from "./event/attachment.mjs";
+import cleanupAfterSetupFailure from "./event/setup-cleanup.mjs";
 
 /**
  * Load event handlers from a folder and attach them to a client.
@@ -47,12 +48,7 @@ const setupEvents = async ({
       });
     }
   } catch (error) {
-    try {
-      cleanup();
-    } catch (cleanupError) {
-      log.error("Failed to clean up event listeners:", cleanupError);
-    }
-    throw error;
+    cleanupAfterSetupFailure({ error, cleanup, log });
   }
   return { loadedEvents, cleanup };
 };
