@@ -1,4 +1,4 @@
-import validateRegistrationInput from "./input-validation.mjs";
+import validateRegistrationInput from "./input/validation.mjs";
 
 const createValidatedRegistrationInput = (input) => validateRegistrationInput(input);
 
