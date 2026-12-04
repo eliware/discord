@@ -1,6 +1,6 @@
 import readLocaleDirectory from "./directory-reader.mjs";
 import filterLocaleFiles from "./discovery/filter.mjs";
-import resolveLocaleDirectory from "./discovery/path.mjs";
+import resolveLocaleDirectory from "./discovery/directory.mjs";
 
 const discoverLocaleFiles = ({ localesDir, fsLib, readDirectory = readLocaleDirectory } = {}) => {
   const resolvedLocalesDir = resolveLocaleDirectory(localesDir);

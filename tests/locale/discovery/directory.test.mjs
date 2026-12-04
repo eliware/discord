@@ -1,4 +1,4 @@
-import resolveLocaleDirectory from "../../../src/locale/discovery/path.mjs";
+import resolveLocaleDirectory from "../../../src/locale/discovery/directory.mjs";
 
 it("resolves the default locale directory", () => {
   expect(resolveLocaleDirectory()).toEqual(expect.any(String));

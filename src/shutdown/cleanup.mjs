@@ -1,16 +1,17 @@
-import cleanupShutdownClient from "./client-cleanup.mjs";
-import cleanupShutdownLocales from "./locale-cleanup.mjs";
 import runFailureSafeCleanup from "./failure-safe-cleanup.mjs";
+import createShutdownCleanupCallbacks from "./cleanup-callbacks.mjs";
 
 const cleanupDiscordState = async (
   client,
   { cleanupEvents, clearLocalesFn, signalRegistration, processHandlerRegistration },
-) =>
-  runFailureSafeCleanup({
-    cleanupEvents,
-    cleanupLocales: () => cleanupShutdownLocales(clearLocalesFn),
-    cleanupClient: () =>
-      cleanupShutdownClient(client, { signalRegistration, processHandlerRegistration }),
+) => {
+  const callbacks = createShutdownCleanupCallbacks({
+    client,
+    clearLocalesFn,
+    signalRegistration,
+    processHandlerRegistration,
   });
+  return runFailureSafeCleanup({ cleanupEvents, ...callbacks });
+};
 
 export default cleanupDiscordState;
