@@ -1,4 +1,3 @@
-import { log as logger } from "@eliware/common/log";
 import createDiscordClient from "./factory.mjs";
 import createClientOptions from "./options/create.mjs";
 import resolveClientPaths from "./paths.mjs";
@@ -6,13 +5,13 @@ import resolveClientCredentials from "./credentials.mjs";
 import createClientLocaleStore from "./locale-store.mjs";
 import setupClientShutdown from "./lifecycle/shutdown.mjs";
 import validateContext from "./context-validation.mjs";
-import createClientLogger from "./logger.mjs";
+import setupClientLogger from "./setup/logger.mjs";
 
 const setupDiscordClient = (options = {}) => {
   const {
     clientId,
     token,
-    log = logger,
+    log,
     intents,
     partials,
     context = {},
@@ -28,7 +27,7 @@ const setupDiscordClient = (options = {}) => {
   const client = createDiscordClient({
     options: createClientOptions(intents, partials, clientOptions),
   });
-  const clientLog = createClientLogger(log, credentials.clientId);
+  const clientLog = setupClientLogger({ log, clientId: credentials.clientId });
   const registrations = {};
   let cleanupEvents = () => {};
   const cleanup = setupClientShutdown({

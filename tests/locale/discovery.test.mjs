@@ -29,4 +29,18 @@ describe("discoverLocaleFiles", () => {
       fsLib: undefined,
     });
   });
+
+  it("returns no files when the directory is absent or unreadable", () => {
+    const fsLib = { existsSync: jest.fn(() => false), readdirSync: jest.fn() };
+    expect(discoverLocaleFiles({ localesDir, fsLib })).toEqual({ files: [], localesDir });
+    expect(fsLib.readdirSync).not.toHaveBeenCalled();
+
+    const readDirectory = jest.fn(() => {
+      throw new Error("read failed");
+    });
+    expect(discoverLocaleFiles({ localesDir, readDirectory })).toEqual({
+      files: [],
+      localesDir,
+    });
+  });
 });

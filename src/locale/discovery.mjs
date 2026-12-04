@@ -7,7 +7,14 @@ const discoverLocaleFiles = ({
   fsLib,
   readDirectory = readLocaleDirectory,
 } = {}) => {
-  const files = filterLocaleFiles(readDirectory({ localesDir, fsLib }));
+  let files = [];
+  try {
+    if (!fsLib?.existsSync || fsLib.existsSync(localesDir)) {
+      files = filterLocaleFiles(readDirectory({ localesDir, fsLib }));
+    }
+  } catch {
+    files = [];
+  }
   return { files, localesDir };
 };
 

@@ -24,7 +24,7 @@ describe("discoverEventHandlers", () => {
     expect(loadEventHandler).toHaveBeenCalledTimes(1);
   });
 
-  it("returns undefined when the event folder cannot be read", async () => {
+  it("returns no handlers when the event folder cannot be read", async () => {
     const discovered = await discoverEventHandlers({
       eventsDir: "/events",
       fsLib: {
@@ -34,13 +34,13 @@ describe("discoverEventHandlers", () => {
       },
       log,
     });
-    expect(discovered).toBeUndefined();
+    expect(discovered).toEqual([]);
     expect(log.warn).toHaveBeenCalledWith("Events directory missing or unreadable: /events");
   });
 
   it("uses default dependencies when called without options", async () => {
     await withSilentDefaultLog(async () => {
-      await expect(discoverEventHandlers()).resolves.toBeUndefined();
+      await expect(discoverEventHandlers()).resolves.toEqual([]);
     });
   });
 

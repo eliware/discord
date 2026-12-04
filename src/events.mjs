@@ -32,7 +32,6 @@ const setupEvents = async ({
       fsLib,
       importFn,
     });
-    if (!discoveredHandlers) return { loadedEvents: [], cleanup };
     for (const { eventName, handler } of discoveredHandlers) {
       await attachEventHandler({
         client,
