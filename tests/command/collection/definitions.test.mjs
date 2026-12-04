@@ -1,7 +1,7 @@
 import { jest } from "@jest/globals";
 
 const validateDefinitionFilename = jest.fn(({ definition }) => definition.name);
-jest.unstable_mockModule("../../../src/command/collection/name-validation.mjs", () => ({
+jest.unstable_mockModule("../../../src/command/collection/definition/name.mjs", () => ({
   default: validateDefinitionFilename,
 }));
 const loadCommandDefinitions = (await import("../../../src/command/collection/definitions.mjs"))

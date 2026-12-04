@@ -4,7 +4,8 @@ import createDefaultEventErrorHandler from "./event/default/error-handler.mjs";
 import createDefaultEventMessage from "./event/default/message.mjs";
 import attachEventHandler from "./event/attachment.mjs";
 import createEventSetupState from "./event/setup/state.mjs";
-import createAttachmentErrorHandler from "./event/setup/attachment-error.mjs";
+import markAttachmentError from "./event/errors/mark-attachment-error.mjs";
+import isAttachmentErrorMarked from "./event/errors/is-attachment-error-marked.mjs";
 import cleanupAfterSetupFailure from "./event/setup/cleanup.mjs";
 
 /**
@@ -24,7 +25,6 @@ const setupEvents = async ({
   importFn,
 } = {}) => {
   const { loadedEvents, listeners, cleanup } = createEventSetupState(client);
-  const attachmentError = createAttachmentErrorHandler();
   try {
     const discoveredHandlers = await discoverEventHandlers({
       eventsDir,
@@ -42,7 +42,8 @@ const setupEvents = async ({
         commandHandlers,
         handler,
         onHandlerError,
-        attachmentError,
+        markAttachmentError,
+        isAttachmentErrorMarked,
         listeners,
         loadedEvents,
       });

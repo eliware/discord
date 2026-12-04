@@ -1,7 +1,7 @@
-import createValidatedRegistrationInput from "../validated-input.mjs";
+import validateRegistrationInput from "./validation.mjs";
 import assembleRegistrationInput from "./assembly.mjs";
 
 const prepareValidatedRegistrationInput = ({ options, log }) =>
-  createValidatedRegistrationInput(assembleRegistrationInput({ options, log }));
+  validateRegistrationInput(assembleRegistrationInput({ options, log }));
 
 export default prepareValidatedRegistrationInput;

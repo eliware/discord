@@ -1,6 +1,7 @@
 import { jest } from "@jest/globals";
 import attachEventHandler from "../../src/event/attachment.mjs";
-import createAttachmentErrorHandler from "../../src/event/errors/attachment.mjs";
+import markAttachmentError from "../../src/event/errors/mark-attachment-error.mjs";
+import isAttachmentErrorMarked from "../../src/event/errors/is-attachment-error-marked.mjs";
 
 describe("attachEventHandler", () => {
   it("attaches a listener", async () => {
@@ -12,7 +13,8 @@ describe("attachEventHandler", () => {
       eventName: "ready",
       handler: jest.fn(),
       log: { error: jest.fn() },
-      attachmentError: createAttachmentErrorHandler(),
+      markAttachmentError,
+      isAttachmentErrorMarked,
       listeners,
       loadedEvents,
     });
@@ -26,7 +28,8 @@ describe("attachEventHandler", () => {
     await attachEventHandler({
       eventName: "ready",
       log,
-      attachmentError: createAttachmentErrorHandler(),
+      markAttachmentError,
+      isAttachmentErrorMarked,
       listeners,
       loadedEvents,
     });
@@ -47,7 +50,8 @@ describe("attachEventHandler", () => {
         },
         eventName: "ready",
         log: { error: jest.fn() },
-        attachmentError: createAttachmentErrorHandler(),
+        markAttachmentError,
+        isAttachmentErrorMarked,
         listeners,
         loadedEvents: [],
       }),

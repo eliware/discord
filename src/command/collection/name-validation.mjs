@@ -1,8 +1,11 @@
-const validateDefinitionFilename = ({ file, definition, log }) => {
-  const name = file.replace(/\.json$/, "");
-  if (definition.name === name) return name;
-  log.error(`Invalid command definition for ${file}: name must match file name`);
-  return undefined;
+import hasValidCommandNameCharacters from "../validation/name/characters.mjs";
+import isLowercaseCommandName from "../validation/name/case-policy.mjs";
+
+const validateCommandName = (name) => {
+  if (!hasValidCommandNameCharacters(name) || !isLowercaseCommandName(name)) {
+    return "name must use 1-32 valid Discord command characters";
+  }
+  return null;
 };
 
-export default validateDefinitionFilename;
+export default validateCommandName;

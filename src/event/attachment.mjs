@@ -12,14 +12,15 @@ const attachEventHandler = async ({
   commandHandlers,
   handler,
   onHandlerError,
-  attachmentError,
+  markAttachmentError,
+  isAttachmentErrorMarked,
   listeners,
   loadedEvents,
 }) => {
   const attached = runEventAttachment({
     eventName,
     log,
-    attachmentError,
+    isAttachmentErrorMarked,
     attach: () => {
       if (!client) throw new Error("Discord client is undefined");
       const listener = createEventListener({
@@ -32,7 +33,7 @@ const attachEventHandler = async ({
         handler,
         onHandlerError,
       });
-      registerEventListener({ client, eventName, listener, listeners, attachmentError });
+      registerEventListener({ client, eventName, listener, listeners, markAttachmentError });
     },
   });
   if (attached) recordLoadedEvent({ loadedEvents, eventName });

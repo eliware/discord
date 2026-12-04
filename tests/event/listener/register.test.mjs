@@ -1,6 +1,7 @@
 import { jest } from "@jest/globals";
 import registerEventListener from "../../../src/event/listener/register.mjs";
-import createAttachmentErrorHandler from "../../../src/event/errors/attachment.mjs";
+import markAttachmentError from "../../../src/event/errors/mark-attachment-error.mjs";
+import isAttachmentErrorMarked from "../../../src/event/errors/is-attachment-error-marked.mjs";
 
 it("tracks and attaches the event listener", () => {
   const client = { on: jest.fn() };
@@ -12,7 +13,7 @@ it("tracks and attaches the event listener", () => {
     eventName: "ready",
     listener,
     listeners,
-    attachmentError: createAttachmentErrorHandler(),
+    markAttachmentError,
   });
 
   expect(client.on).toHaveBeenCalledWith("ready", listener);
@@ -27,7 +28,6 @@ it("marks listener attachment failures", () => {
     }),
   };
   const listeners = [];
-  const attachmentError = createAttachmentErrorHandler();
 
   expect(() =>
     registerEventListener({
@@ -35,9 +35,9 @@ it("marks listener attachment failures", () => {
       eventName: "ready",
       listener: jest.fn(),
       listeners,
-      attachmentError,
+      markAttachmentError,
     }),
   ).toThrow(error);
-  expect(attachmentError.isMarked(error)).toBe(true);
+  expect(isAttachmentErrorMarked(error)).toBe(true);
   expect(listeners).toHaveLength(1);
 });

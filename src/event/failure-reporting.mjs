@@ -1,5 +1,5 @@
-const reportEventAttachmentFailure = ({ error, eventName, log, attachmentError }) => {
-  if (attachmentError.isMarked(error)) throw error;
+const reportEventAttachmentFailure = ({ error, eventName, log, isAttachmentErrorMarked }) => {
+  if (isAttachmentErrorMarked(error)) throw error;
   log.error(`Failed to load event ${eventName}:`, error);
 };
 

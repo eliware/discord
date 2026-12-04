@@ -1,5 +1,6 @@
 import { jest } from "@jest/globals";
-import createAttachmentErrorHandler from "../../src/event/errors/attachment.mjs";
+import markAttachmentError from "../../src/event/errors/mark-attachment-error.mjs";
+import isAttachmentErrorMarked from "../../src/event/errors/is-attachment-error-marked.mjs";
 import runEventAttachment from "../../src/event/attachment-workflow.mjs";
 
 it("reports recoverable attachment failures", () => {
@@ -10,7 +11,7 @@ it("reports recoverable attachment failures", () => {
     },
     eventName: "ready",
     log,
-    attachmentError: createAttachmentErrorHandler(),
+    isAttachmentErrorMarked,
   });
 
   expect(attached).toBe(false);
@@ -19,8 +20,7 @@ it("reports recoverable attachment failures", () => {
 
 it("rethrows marked attachment failures", () => {
   const error = new Error("attach failed");
-  const attachmentError = createAttachmentErrorHandler();
-  attachmentError.mark(error);
+  markAttachmentError(error);
 
   expect(() =>
     runEventAttachment({
@@ -29,7 +29,7 @@ it("rethrows marked attachment failures", () => {
       },
       eventName: "ready",
       log: { error: jest.fn() },
-      attachmentError,
+      isAttachmentErrorMarked,
     }),
   ).toThrow(error);
 });

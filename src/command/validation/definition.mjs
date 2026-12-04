@@ -1,5 +1,5 @@
 import validateCommandObject from "./object.mjs";
-import validateCommandName from "./name.mjs";
+import validateCommandName from "../collection/name-validation.mjs";
 import validateCommandDescription from "./description.mjs";
 
 const validateDefinitionPolicy = (definition) => {

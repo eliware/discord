@@ -1,6 +1,6 @@
 import validateCommandDefinition from "../validation.mjs";
-import validateDefinitionFilename from "./name-validation.mjs";
-import readCommandDefinition from "./definition-reader.mjs";
+import validateDefinitionFilename from "./definition/name.mjs";
+import readCommandDefinition from "./definition/reader.mjs";
 
 /** Parse and validate command definition files in order. */
 function* loadCommandDefinitions({ files, commandsDir, fsLib, log }) {
