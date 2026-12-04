@@ -6,7 +6,7 @@ jest.unstable_mockModule("discord.js", () => ({
   GatewayIntentBits: { Guilds: 1 },
   Partials: { Message: 1, Channel: 2, Reaction: 3 },
 }));
-const createDiscordClient = (await import("../../src/client/factory.mjs")).default;
+const createDiscordClient = (await import("../../../src/client/setup/client.mjs")).default;
 
 it("constructs a client with resolved options", () => {
   const client = {};

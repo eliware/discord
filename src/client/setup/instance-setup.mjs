@@ -1,4 +1,4 @@
-import createDiscordClient from "../factory.mjs";
+import createDiscordClient from "./client.mjs";
 import createClientLocaleStore from "../locale-store.mjs";
 import setupClientLogger from "./logger.mjs";
 import setupClientLifecycle from "./lifecycle.mjs";

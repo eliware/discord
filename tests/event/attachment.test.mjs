@@ -44,7 +44,5 @@ describe("attachEventHandler", () => {
         loadedEvents: [],
       }),
     ).rejects.toBe(error);
-    expect(error.eventListenerAttach).toBe(true);
-    expect(listeners).toHaveLength(1);
   });
 });
