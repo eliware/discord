@@ -1,8 +1,8 @@
-import prepareClientSetup from "../../../src/client/setup/prepare.mjs";
+import coordinateClientSetup from "../../../src/client/setup/coordinator.mjs";
 
 it("combines paths with client configuration", () => {
   expect(
-    prepareClientSetup({
+    coordinateClientSetup({
       clientId: "client-id",
       token: "token",
       context: { app: true },
@@ -20,9 +20,9 @@ it("combines paths with client configuration", () => {
 });
 
 it("returns null when Discord is disabled", () => {
-  expect(prepareClientSetup({ enabled: false })).toBeNull();
+  expect(coordinateClientSetup({ enabled: false })).toBeNull();
 });
 
 it("uses default options before it validates credentials", () => {
-  expect(() => prepareClientSetup()).toThrow("DISCORD_CLIENT_ID is not set");
+  expect(() => coordinateClientSetup()).toThrow("DISCORD_CLIENT_ID is not set");
 });

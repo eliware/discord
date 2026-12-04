@@ -1,10 +1,10 @@
 import resolveClientSetupConfiguration from "./configuration.mjs";
-import resolveClientSetupPaths from "./paths.mjs";
+import resolveClientPaths from "../paths.mjs";
 
-const prepareClientSetup = (options = {}) => {
-  const paths = resolveClientSetupPaths(options);
+const coordinateClientSetup = (options = {}) => {
+  const paths = resolveClientPaths(options);
   const configuration = resolveClientSetupConfiguration(options);
   return configuration === null ? null : { ...paths, ...configuration };
 };
 
-export default prepareClientSetup;
+export default coordinateClientSetup;

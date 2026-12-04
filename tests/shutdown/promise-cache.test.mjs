@@ -1,11 +1,10 @@
-import { jest } from "@jest/globals";
-import getShutdownPromise from "../../src/shutdown/promise-cache.mjs";
+import cacheShutdownPromise from "../../src/shutdown/promise-cache.mjs";
 
-it("returns one promise for each client", () => {
+it("stores and retrieves a promise for one client", () => {
   const client = {};
-  const createPromise = jest.fn(() => Promise.resolve());
-  const first = getShutdownPromise(client, createPromise);
+  const shutdownPromise = Promise.resolve();
 
-  expect(getShutdownPromise(client, createPromise)).toBe(first);
-  expect(createPromise).toHaveBeenCalledTimes(1);
+  expect(cacheShutdownPromise(client)).toBeUndefined();
+  expect(cacheShutdownPromise(client, shutdownPromise)).toBe(shutdownPromise);
+  expect(cacheShutdownPromise(client)).toBe(shutdownPromise);
 });

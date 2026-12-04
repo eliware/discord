@@ -6,6 +6,7 @@ jest.unstable_mockModule("../../src/event/handler-loader.mjs", () => ({
   default: loadEventHandler,
 }));
 const discoverEventHandlers = (await import("../../src/event/discovery.mjs")).default;
+const importEventModule = (await import("../../src/event/discovery/import.mjs")).default;
 
 describe("discoverEventHandlers", () => {
   const log = { error: jest.fn(), warn: jest.fn() };
@@ -54,17 +55,13 @@ describe("discoverEventHandlers", () => {
     expect(discovered).toEqual([]);
   });
 
-  it("uses the default import function", async () => {
-    loadEventHandler.mockImplementationOnce(async ({ importFn }) => {
-      const imported = await importFn("data:text/javascript,export default 1");
-      expect(imported.default).toBe(1);
-      return undefined;
-    });
+  it("passes the default import dependency to the loader", async () => {
+    loadEventHandler.mockResolvedValueOnce(undefined);
     await discoverEventHandlers({
       eventsDir: "/events",
       fsLib: { readdirSync: () => ["ready.mjs"] },
       log,
     });
-    expect(loadEventHandler.mock.calls.at(-1)[0].importFn).toEqual(expect.any(Function));
+    expect(loadEventHandler.mock.calls.at(-1)[0].importFn).toBe(importEventModule);
   });
 });
