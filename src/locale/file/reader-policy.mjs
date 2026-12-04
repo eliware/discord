@@ -1,12 +1,11 @@
 import reportLocaleFileFailure from "../failure-reporting.mjs";
-import normalizeLocaleFileResult from "./result.mjs";
-
-const resolveLocaleFileResult = ({ file, result, error, log }) => {
-  if (error) {
+const readLocaleFileWithPolicy = ({ file, readFile, localesDir, fsLib, log }) => {
+  try {
+    return { result: readFile({ file, localesDir, fsLib }) };
+  } catch (error) {
     reportLocaleFileFailure({ file, error, log });
     return undefined;
   }
-  return normalizeLocaleFileResult({ file, result });
 };
 
-export default resolveLocaleFileResult;
+export default readLocaleFileWithPolicy;

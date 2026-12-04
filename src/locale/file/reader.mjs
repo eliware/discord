@@ -1,5 +1,6 @@
 import { log as logger } from "@eliware/common/log";
-import resolveLocaleFileResult from "./reader-policy.mjs";
+import normalizeLocaleFileResult from "./result.mjs";
+import readLocaleFileWithPolicy from "./reader-policy.mjs";
 import readLocaleFileContent from "./read.mjs";
 
 const readLocaleFile = ({
@@ -9,12 +10,9 @@ const readLocaleFile = ({
   readFile = readLocaleFileContent,
   fsLib,
 }) => {
-  try {
-    const result = readFile({ file, localesDir, fsLib });
-    return resolveLocaleFileResult({ file, result });
-  } catch (error) {
-    return resolveLocaleFileResult({ file, error, log });
-  }
+  const readResult = readLocaleFileWithPolicy({ file, readFile, localesDir, fsLib, log });
+  if (!readResult) return undefined;
+  return normalizeLocaleFileResult({ file, result: readResult.result });
 };
 
 export default readLocaleFile;
