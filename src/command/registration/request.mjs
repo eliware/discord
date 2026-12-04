@@ -1,4 +1,5 @@
-import createCommandRequestClient from "./request-client.mjs";
+import createCommandRequestClient from "./request/client.mjs";
+import createCommandRequestOperations from "./request/operations.mjs";
 
 const createCommandRequest = ({
   clientId,
@@ -11,12 +12,7 @@ const createCommandRequest = ({
   if (restClass !== undefined) clientOptions.restClass = restClass;
   if (routes !== undefined) clientOptions.routes = routes;
   const { rest, commandRoute, applicationCommandRoute } = requestClientFactory(clientOptions);
-  return {
-    getExistingCommands: () => rest.get(commandRoute),
-    createCommand: (commandDef) => rest.post(commandRoute, { body: commandDef }),
-    updateCommand: (commandId, commandDef) =>
-      rest.patch(applicationCommandRoute(commandId), { body: commandDef }),
-  };
+  return createCommandRequestOperations({ rest, commandRoute, applicationCommandRoute });
 };
 
 export default createCommandRequest;
