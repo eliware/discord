@@ -5,4 +5,5 @@ it("validates application context for client setup", () => {
   expect(() => validateClientSetupContext({ client: {} })).toThrow(
     "context cannot define reserved key: client",
   );
+  expect(() => validateClientSetupContext([])).toThrow("context must be a plain object.");
 });

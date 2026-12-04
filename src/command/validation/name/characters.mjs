@@ -1,10 +1,11 @@
-import hasValidAsciiNameCharacters from "./ascii-characters.mjs";
+import hasValidAsciiNameCharacters from "./ascii/characters.mjs";
+import hasValidAsciiName from "./ascii/policy.mjs";
 import hasValidScriptSequence from "./script-policy.mjs";
 
 const hasValidCommandNameCharacters = (name) => {
   const characters = Array.from(name);
   return (
-    characters.every(hasValidAsciiNameCharacters) ||
+    hasValidAsciiName(characters, hasValidAsciiNameCharacters) ||
     hasValidScriptSequence(characters, hasValidAsciiNameCharacters)
   );
 };

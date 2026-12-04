@@ -1,4 +1,4 @@
-import hasValidAsciiNameCharacters from "../../../../src/command/validation/name/ascii-characters.mjs";
+import hasValidAsciiNameCharacters from "../../../../../src/command/validation/name/ascii/characters.mjs";
 
 it("accepts lowercase letters, digits, and allowed punctuation", () => {
   expect(hasValidAsciiNameCharacters("a")).toBe(true);

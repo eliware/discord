@@ -22,13 +22,3 @@ it("resolves credentials, context, and client options", () => {
 it("skips validation when Discord is disabled", () => {
   expect(resolveClientSetupConfiguration({ enabled: false })).toBeNull();
 });
-
-it("rejects reserved context fields", () => {
-  expect(() =>
-    resolveClientSetupConfiguration({
-      clientId: "app-id",
-      token: "test-token",
-      context: { client: {} },
-    }),
-  ).toThrow("context cannot define reserved key: client");
-});

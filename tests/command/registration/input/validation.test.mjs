@@ -1,34 +1,15 @@
-import { jest } from "@jest/globals";
 import validateRegistrationInput from "../../../../src/command/registration/input/validation.mjs";
-import { withSilentDefaultLog } from "../../../../test-fixtures/test-support.mjs";
-
-const log = { warn: jest.fn() };
 const commandDefs = [{ name: "help" }];
 
-afterEach(() => jest.clearAllMocks());
-
 describe("validateRegistrationInput", () => {
-  it("rejects default input without credentials", async () => {
-    await withSilentDefaultLog(async () => {
-      expect(validateRegistrationInput()).toBeUndefined();
-    });
-  });
-
-  it("returns credentials and command definitions", () => {
-    expect(
-      validateRegistrationInput({ clientId: "cid", token: "token", commandDefs, log }),
-    ).toEqual({
-      clientId: "cid",
-      token: "token",
-      commandDefs,
-    });
-  });
-
-  it("returns no input when credentials or commands are missing", () => {
-    expect(validateRegistrationInput({ clientId: "cid", commandDefs, log })).toBeUndefined();
-    expect(validateRegistrationInput({ token: "token", commandDefs, log })).toBeUndefined();
-    expect(
-      validateRegistrationInput({ clientId: "cid", token: "token", commandDefs: [], log }),
-    ).toBeUndefined();
+  it("returns the reason for missing registration input", () => {
+    expect(validateRegistrationInput({ commandDefs })).toBe("token");
+    expect(validateRegistrationInput({ token: "token", commandDefs })).toBe("clientId");
+    expect(validateRegistrationInput({ clientId: "cid", token: "token", commandDefs: [] })).toBe(
+      "commands",
+    );
+    expect(validateRegistrationInput({ clientId: "cid", token: "token", commandDefs })).toBe(
+      undefined,
+    );
   });
 });

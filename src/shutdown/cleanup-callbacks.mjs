@@ -1,4 +1,4 @@
-import cleanupShutdownClient from "./client-cleanup.mjs";
+import cleanupShutdownClient from "./client/cleanup.mjs";
 import cleanupShutdownLocales from "./locale-cleanup.mjs";
 
 const createShutdownCleanupCallbacks = ({

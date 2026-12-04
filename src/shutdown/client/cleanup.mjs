@@ -1,5 +1,6 @@
-import removeSignalHandlers from "./signal-handler-removal.mjs";
-import removeProcessHandlers from "./process-handler-removal.mjs";
+import removeSignalHandlers from "../signal-handler-removal.mjs";
+import removeProcessHandlers from "../process-handler-removal.mjs";
+import destroyShutdownClient from "./destruction.mjs";
 
 const cleanupShutdownClient = async (
   client,
@@ -12,7 +13,7 @@ const cleanupShutdownClient = async (
       removeProcessHandlers(processHandlerRegistration);
     }
   } finally {
-    if (typeof client.destroy === "function") await client.destroy();
+    await destroyShutdownClient(client);
   }
 };
 
