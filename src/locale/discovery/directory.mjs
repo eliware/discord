@@ -1,13 +1,9 @@
-import readLocaleDirectory from "../directory-reader.mjs";
+import readLocaleDirectoryWithPolicy from "./reader.mjs";
 import localeDirectoryExists from "./existence.mjs";
 
-const discoverLocaleDirectory = ({ localesDir, fsLib, readDirectory = readLocaleDirectory }) => {
-  try {
-    if (!localeDirectoryExists({ localesDir, fsLib })) return [];
-    return readDirectory({ localesDir, fsLib });
-  } catch {
-    return [];
-  }
+const discoverLocaleDirectory = ({ localesDir, fsLib, readDirectory }) => {
+  if (!localeDirectoryExists({ localesDir, fsLib })) return [];
+  return readLocaleDirectoryWithPolicy({ localesDir, fsLib, readDirectory });
 };
 
 export default discoverLocaleDirectory;

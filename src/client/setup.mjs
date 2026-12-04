@@ -1,12 +1,10 @@
-import coordinateClientSetup from "./setup/coordinator.mjs";
-import prepareClientSetupPaths from "./setup/paths.mjs";
+import prepareClientSetup from "./setup/preparation.mjs";
 import setupClientInstance from "./setup/instance-setup.mjs";
 import createDiscordClient from "./setup/client.mjs";
 
 const setupDiscordClient = (options = {}) => {
-  const configuration = coordinateClientSetup(options);
-  if (configuration === null) return null;
-  const prepared = { ...prepareClientSetupPaths(options), ...configuration };
+  const prepared = prepareClientSetup(options);
+  if (prepared === null) return null;
   const client = createDiscordClient({ options: prepared.clientOptions });
   return {
     ...prepared,
