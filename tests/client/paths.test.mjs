@@ -2,20 +2,21 @@ import { path } from "@eliware/common/path";
 import resolveClientPaths from "../../src/client/paths.mjs";
 
 describe("resolveClientPaths", () => {
-  it("uses the working directory when no options are supplied", () => {
-    expect(resolveClientPaths()).toEqual({
-      localesDir: path(process.cwd(), "locales"),
-      commandsDir: path(process.cwd(), "commands"),
-      eventsDir: path(process.cwd(), "events"),
-    });
-  });
-
-  it("uses the working directory for default app folders", () => {
-    expect(resolveClientPaths({ rootDir: "/app" })).toEqual({
-      localesDir: path("/app", "locales"),
-      commandsDir: path("/app", "commands"),
-      eventsDir: path("/app", "events"),
-    });
+  it.each([
+    [
+      undefined,
+      path(process.cwd(), "locales"),
+      path(process.cwd(), "commands"),
+      path(process.cwd(), "events"),
+    ],
+    [
+      { rootDir: "/app" },
+      path("/app", "locales"),
+      path("/app", "commands"),
+      path("/app", "events"),
+    ],
+  ])("uses default app folders for %s", (options, localesDir, commandsDir, eventsDir) => {
+    expect(resolveClientPaths(options)).toEqual({ localesDir, commandsDir, eventsDir });
   });
 
   it("preserves explicit folder paths", () => {
