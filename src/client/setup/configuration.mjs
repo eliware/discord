@@ -1,6 +1,6 @@
 import createClientOptions from "../options/create.mjs";
 import resolveClientCredentials from "../credentials.mjs";
-import validateContext from "../context/validation.mjs";
+import validateContext from "../context/validation/index.mjs";
 
 const resolveClientSetupConfiguration = (options = {}) => {
   const {

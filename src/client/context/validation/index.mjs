@@ -1,4 +1,4 @@
-import isPlainObject from "../../object-validation.mjs";
+import isPlainObject from "../../../object-validation.mjs";
 import validateContextPolicy from "./policy.mjs";
 
 /** Validate application context and reserve framework-owned fields. */

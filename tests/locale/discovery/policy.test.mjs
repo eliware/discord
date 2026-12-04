@@ -13,3 +13,9 @@ it("uses the default locale directory", () => {
     fsLib: undefined,
   });
 });
+
+it("keeps an explicitly supplied locale directory", () => {
+  expect(
+    discoverLocaleFilesByPolicy({ localesDir: "/app/locales", readDirectory: () => [] }),
+  ).toEqual({ files: [], localesDir: "/app/locales" });
+});

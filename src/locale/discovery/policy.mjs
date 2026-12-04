@@ -1,13 +1,13 @@
 import readLocaleDirectory from "../directory-reader.mjs";
 import filterLocaleFiles from "./filter.mjs";
-import resolveLocaleDirectory from "./directory.mjs";
+import { path } from "@eliware/common/path";
 
 const discoverLocaleFilesByPolicy = ({
   localesDir,
   fsLib,
   readDirectory = readLocaleDirectory,
 } = {}) => {
-  const resolvedLocalesDir = resolveLocaleDirectory(localesDir);
+  const resolvedLocalesDir = localesDir ?? path(import.meta, "..", "..", "locales");
   let files = [];
   try {
     if (!fsLib?.existsSync || fsLib.existsSync(resolvedLocalesDir)) {

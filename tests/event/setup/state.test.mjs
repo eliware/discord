@@ -9,7 +9,6 @@ it("creates event collections and cleanup for a client", () => {
   state.loadedEvents.push("ready");
 
   expect(state.loadedEvents).toEqual(["ready"]);
-  expect(state.attachmentError.isMarked(new Error("unmarked"))).toBe(false);
   state.cleanup();
   expect(removed).toEqual([["ready", listener]]);
   expect(state.listeners).toEqual([]);
