@@ -31,14 +31,19 @@ describe("readLocaleFile", () => {
   });
 
   it("returns no result when the reader throws", () => {
+    const log = { error: jest.fn() };
     const result = readLocaleFile({
       file: "en-US.json",
       localesDir: "/locales",
-      log: { error: jest.fn() },
+      log,
       readFile: () => {
         throw new Error("read failed");
       },
     });
     expect(result).toBeUndefined();
+    expect(log.error).toHaveBeenCalledWith(
+      "Failed to load or parse locale file en-US.json:",
+      expect.any(Error),
+    );
   });
 });
