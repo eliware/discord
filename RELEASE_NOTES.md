@@ -5,6 +5,7 @@
 ### Changed
 
 - The package and consumer specifications move to version 17.0.0 and 17.0.
+- The package updates `@eliware/common` to version 17.0.0.
 - The package updates `@eliware/test` to version 17.0.0.
 
 ## 16.0.0 — 2026-12-01

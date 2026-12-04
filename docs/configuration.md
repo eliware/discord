@@ -15,6 +15,13 @@ Pass `clientId` or `token` to replace an environment value. Do not commit creden
 Set `DISCORD_GUILD_ID` or pass `guildId` to select one guild for `purgeCommands`.
 The package uses the guild command route when it has a guild ID.
 When no guild ID is set, the package uses the global application command route.
+The package reads these variables from the process environment. It does not load `.env` files.
+
+| Environment variable | Default                                   | Required                                             | Placeholder value  |
+| -------------------- | ----------------------------------------- | ---------------------------------------------------- | ------------------ |
+| `DISCORD_CLIENT_ID`  | Not set                                   | Yes, when Discord is enabled or `purgeCommands` runs | `<application-id>` |
+| `DISCORD_TOKEN`      | Not set                                   | Yes, when Discord is enabled or `purgeCommands` runs | `<bot-token>`      |
+| `DISCORD_GUILD_ID`   | Not set, so commands use the global route | No                                                   | `<guild-id>`       |
 
 ## Folders
 

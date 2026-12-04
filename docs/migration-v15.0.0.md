@@ -1,6 +1,7 @@
 # Migrate to version 15.0.0
 
 Use this guide to update an app from an earlier `@eliware/discord` release.
+This guide records the migration to version 15.0.0. For the current release, use the [version 17 migration guide](migration-v17.0.0.md).
 
 ## Install the package
 

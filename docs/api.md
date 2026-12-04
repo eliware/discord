@@ -78,6 +78,14 @@ It throws a `TypeError` for non-string input and a `RangeError` for an invalid l
 
 ## Types
 
-The package exports `CreateDiscordOptions`, `DiscordClient`, `EventHandlerContext`,
+The root entrypoint exports `CreateDiscordOptions`, `DiscordClient`, `EventHandlerContext`,
 `CommandDefinition`, `CommandHandler`, and `PurgeCommandsOptions`.
 Import these types from `@eliware/discord` in TypeScript files.
+
+The locale entrypoint exports `SetupLocalesOptions`, `SetupLocalesResult`, and `Locales`.
+Import these types from `@eliware/discord/locales`.
+
+```ts
+import type { CreateDiscordOptions } from "@eliware/discord";
+import type { SetupLocalesOptions } from "@eliware/discord/locales";
+```

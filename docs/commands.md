@@ -17,7 +17,9 @@ Create `commands/ping.json`:
 
 The package requires a `name` that follows Discord's chat input command rules and a `description` from 1 to 100 characters.
 Use 1 to 32 lowercase ASCII letters, numbers, hyphens, underscores, or the apostrophe modifier letter (U+02BC).
-Also use Devanagari or Thai letters. Add their combining marks only after a letter from the same script.
+You can also use Devanagari or Thai letters. Add a combining mark only after a letter from the same script.
+Do not use other Unicode characters.
+
 Add other Discord application command fields when required. Discord checks those fields when it sends the command.
 
 ## Handler
