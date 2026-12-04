@@ -4,7 +4,7 @@ it("uses default options before it validates credentials", () => {
   expect(() => resolveClientSetupConfiguration()).toThrow("DISCORD_CLIENT_ID is not set");
 });
 
-it("resolves paths, credentials, context, and client options", () => {
+it("resolves credentials, context, and client options", () => {
   expect(
     resolveClientSetupConfiguration({
       rootDir: "/app",

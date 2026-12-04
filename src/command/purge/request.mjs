@@ -1,6 +1,6 @@
 import createPurgeClient from "./client.mjs";
 import resolvePurgeRoute from "./route.mjs";
-import reportPurgeSuccess from "./success-reporting.mjs";
+import reportPurgeSuccess from "./reporting.mjs";
 
 const sendPurgeRequest = async ({
   clientId,

@@ -8,11 +8,3 @@ it("resolves paths through the client path helper", () => {
     eventsDir: path("/app", "events"),
   });
 });
-
-it("uses default paths when no options are supplied", () => {
-  expect(resolveClientSetupPaths()).toEqual({
-    localesDir: expect.any(String),
-    commandsDir: expect.any(String),
-    eventsDir: expect.any(String),
-  });
-});

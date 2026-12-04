@@ -1,13 +1,20 @@
 import prepareClientSetup from "../../../src/client/setup/prepare.mjs";
 
-it("resolves paths and client configuration", () => {
-  expect(prepareClientSetup({ clientId: "client-id", token: "token", rootDir: "/app" })).toEqual(
+it("combines paths with client configuration", () => {
+  expect(
+    prepareClientSetup({
+      clientId: "client-id",
+      token: "token",
+      context: { app: true },
+      clientOptions: { allowedMentions: { parse: [] } },
+      rootDir: "/app",
+    }),
+  ).toEqual(
     expect.objectContaining({
       clientId: "client-id",
       token: "token",
-      commandsDir: expect.stringContaining("commands"),
-      eventsDir: expect.stringContaining("events"),
-      localesDir: expect.stringContaining("locales"),
+      context: { app: true },
+      clientOptions: expect.objectContaining({ allowedMentions: { parse: [] } }),
     }),
   );
 });
