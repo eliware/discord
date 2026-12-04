@@ -1,5 +1,6 @@
 import { path } from "@eliware/common/path";
 
-const resolveDefaultLocalesDir = () => path(import.meta, "..", "..", "locales");
+const resolveLocaleDirectory = (localesDir) =>
+  localesDir ?? path(import.meta, "..", "..", "locales");
 
-export default resolveDefaultLocalesDir;
+export default resolveLocaleDirectory;

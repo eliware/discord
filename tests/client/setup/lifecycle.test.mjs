@@ -14,3 +14,28 @@ it("runs event cleanup through the client shutdown method", async () => {
   expect(calls).toEqual(["events", "locales", "destroy"]);
   expect(client.shutdown).toBe(lifecycle.cleanup);
 });
+
+it("registers optional handlers with the client lifecycle", () => {
+  const client = {};
+  const log = {};
+  const registerHandlers = jest.fn();
+  const lifecycle = setupClientLifecycle({
+    client,
+    clearLocalesFn: jest.fn(),
+    log,
+    registerHandlers,
+  });
+  const options = { signals: true };
+
+  lifecycle.registerOptionalHandlers(options);
+
+  expect(registerHandlers).toHaveBeenCalledWith({
+    signals: true,
+    signalOptions: {},
+    processHandlers: false,
+    processHandlerOptions: {},
+    log,
+    cleanup: lifecycle.cleanup,
+    registrations: lifecycle.registrations,
+  });
+});

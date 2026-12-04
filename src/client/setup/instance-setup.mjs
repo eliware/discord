@@ -10,6 +10,7 @@ const setupClientInstance = ({ clientId, clientOptions, log }) => {
   const lifecycle = setupClientLifecycle({
     client,
     clearLocalesFn: localeStore.clearLocales,
+    log: clientLog,
   });
 
   return {

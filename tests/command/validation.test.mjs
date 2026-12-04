@@ -1,7 +1,7 @@
 import validateCommandDefinition from "../../src/command/validation.mjs";
 
 describe("validateCommandDefinition", () => {
-  it("forwards complete definitions to the policy", () => {
-    expect(validateCommandDefinition({ name: "help", description: "Help" })).toBeNull();
+  it("rejects callable input through the public validator", () => {
+    expect(validateCommandDefinition(() => {})).toBe("definition must be an object");
   });
 });

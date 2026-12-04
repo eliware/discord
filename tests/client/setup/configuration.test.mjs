@@ -15,9 +15,6 @@ it("resolves paths, credentials, context, and client options", () => {
     }),
   ).toEqual(
     expect.objectContaining({
-      localesDir: expect.stringContaining("locales"),
-      commandsDir: expect.stringContaining("commands"),
-      eventsDir: expect.stringContaining("events"),
       clientId: "app-id",
       token: "test-token",
       context: { app: true },

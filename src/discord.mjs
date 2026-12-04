@@ -1,6 +1,5 @@
 import setupDiscordClient from "./client/setup.mjs";
 import initializeDiscord from "./initialize.mjs";
-import setupOptionalHandlers from "./client/setup/optional-handlers.mjs";
 import loginDiscordClient from "./client/login.mjs";
 import runClientStartup from "./client/lifecycle/startup.mjs";
 
@@ -11,12 +10,7 @@ const createDiscord = async (options = {}) => {
   return runClientStartup({
     cleanup: setup.cleanup,
     start: async () => {
-      setupOptionalHandlers({
-        options,
-        log: setup.log,
-        cleanup: setup.cleanup,
-        registrations: setup.registrations,
-      });
+      setup.registerOptionalHandlers(options);
       setup.setCleanupEvents(
         await initializeDiscord({
           client: setup.client,
