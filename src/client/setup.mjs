@@ -1,55 +1,12 @@
-import createDiscordClient from "./factory.mjs";
-import createClientOptions from "./options/create.mjs";
-import resolveClientPaths from "./paths.mjs";
-import resolveClientCredentials from "./credentials.mjs";
-import createClientLocaleStore from "./locale-store.mjs";
-import setupClientShutdown from "./lifecycle/shutdown.mjs";
-import validateContext from "./context-validation.mjs";
-import setupClientLogger from "./setup/logger.mjs";
+import resolveClientSetupConfiguration from "./setup/configuration.mjs";
+import setupClientInstance from "./setup/instance.mjs";
 
 const setupDiscordClient = (options = {}) => {
-  const {
-    clientId,
-    token,
-    log,
-    intents,
-    partials,
-    context = {},
-    clientOptions = {},
-    enabled = true,
-  } = options;
-  const paths = resolveClientPaths(options);
-  if (enabled === false) return null;
-  const credentials = resolveClientCredentials({ clientId, token });
-  validateContext(context);
-
-  const localeStore = createClientLocaleStore();
-  const client = createDiscordClient({
-    options: createClientOptions(intents, partials, clientOptions),
-  });
-  const clientLog = setupClientLogger({ log, clientId: credentials.clientId });
-  const registrations = {};
-  let cleanupEvents = () => {};
-  const cleanup = setupClientShutdown({
-    client,
-    getCleanupEvents: () => cleanupEvents,
-    clearLocalesFn: localeStore.clearLocales,
-    registrations,
-  });
-
+  const configuration = resolveClientSetupConfiguration(options);
+  if (configuration === null) return null;
   return {
-    ...paths,
-    client,
-    clientId: credentials.clientId,
-    token: credentials.token,
-    context,
-    log: clientLog,
-    localeStore,
-    registrations,
-    cleanup,
-    setCleanupEvents: (cleanupFn) => {
-      cleanupEvents = cleanupFn;
-    },
+    ...configuration,
+    ...setupClientInstance({ ...configuration, log: options.log }),
   };
 };
 

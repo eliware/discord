@@ -2,6 +2,22 @@ import { jest } from "@jest/globals";
 import attachEventHandler from "../../src/event/attachment.mjs";
 
 describe("attachEventHandler", () => {
+  it("attaches a listener and records the loaded event", async () => {
+    const client = { on: jest.fn() };
+    const listeners = [];
+    const loadedEvents = [];
+    await attachEventHandler({
+      client,
+      eventName: "ready",
+      handler: jest.fn(),
+      log: { error: jest.fn() },
+      listeners,
+      loadedEvents,
+    });
+    expect(client.on).toHaveBeenCalledWith("ready", listeners[0][1]);
+    expect(loadedEvents).toEqual(["ready"]);
+  });
+
   it("logs a missing client without adding an event", async () => {
     const log = { error: jest.fn() };
     const listeners = [];

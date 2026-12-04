@@ -1,5 +1,6 @@
 import createEventListener from "./listener/create.mjs";
 import createAttachmentErrorHandler from "./errors/attachment.mjs";
+import registerEventListener from "./listener/register.mjs";
 
 const attachmentError = createAttachmentErrorHandler();
 
@@ -27,12 +28,7 @@ const attachEventHandler = async ({
       handler,
       onHandlerError,
     });
-    listeners.push([eventName, listener]);
-    try {
-      client.on(eventName, listener);
-    } catch (error) {
-      throw attachmentError.mark(error);
-    }
+    registerEventListener({ client, eventName, listener, listeners, attachmentError });
     loadedEvents.push(eventName);
   } catch (error) {
     if (attachmentError.isMarked(error)) throw error;
