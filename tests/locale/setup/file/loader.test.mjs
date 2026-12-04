@@ -3,12 +3,14 @@ import { jest } from "@jest/globals";
 const discoverFiles = jest.fn(() => ({ files: [], localesDir: undefined }));
 const readFiles = jest.fn(() => []);
 const loadDefinitions = jest.fn(() => []);
-jest.unstable_mockModule("../../../src/locale/discovery.mjs", () => ({ default: discoverFiles }));
-jest.unstable_mockModule("../../../src/locale/load-files.mjs", () => ({ default: readFiles }));
-jest.unstable_mockModule("../../../src/locale/definition/loader.mjs", () => ({
+jest.unstable_mockModule("../../../../src/locale/discovery.mjs", () => ({
+  default: discoverFiles,
+}));
+jest.unstable_mockModule("../../../../src/locale/load-files.mjs", () => ({ default: readFiles }));
+jest.unstable_mockModule("../../../../src/locale/definition/loader.mjs", () => ({
   default: loadDefinitions,
 }));
-const loadLocaleSetupFiles = (await import("../../../src/locale/setup/file-loader.mjs")).default;
+const loadLocaleSetupFiles = (await import("../../../../src/locale/setup/file/loader.mjs")).default;
 
 afterEach(() => {
   discoverFiles.mockReset().mockReturnValue({ files: [], localesDir: undefined });

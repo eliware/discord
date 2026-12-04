@@ -1,4 +1,5 @@
-import loadLocaleSetupFiles from "./file-loader.mjs";
+import loadLocaleSetupFiles from "./file/loader.mjs";
+import createLocaleSetupFileOptions from "./file/options.mjs";
 import createLocaleStoreResult from "./store-result.mjs";
 
 const loadLocaleStore = ({
@@ -13,7 +14,7 @@ const loadLocaleStore = ({
   setupStore,
   clearLocalesFn,
 }) => {
-  const loaded = loadLocaleSetupFiles({
+  const fileOptions = createLocaleSetupFileOptions({
     localesDir,
     fsLib,
     log,
@@ -21,6 +22,7 @@ const loadLocaleStore = ({
     readFiles,
     loadDefinitions,
   });
+  const loaded = loadLocaleSetupFiles(fileOptions);
   return createLocaleStoreResult({
     locales: localeMaps,
     loaded,

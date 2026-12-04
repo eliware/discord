@@ -1,7 +1,7 @@
 import { log as logger } from "@eliware/common/log";
-import discoverLocaleFiles from "../discovery.mjs";
-import loadLocaleFiles from "../load-files.mjs";
-import loadLocaleDefinitions from "../definition/loader.mjs";
+import discoverLocaleFiles from "../../discovery.mjs";
+import loadLocaleFiles from "../../load-files.mjs";
+import loadLocaleDefinitions from "../../definition/loader.mjs";
 
 const loadLocaleSetupFiles = ({
   localesDir,
