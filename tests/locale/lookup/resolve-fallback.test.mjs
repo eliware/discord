@@ -1,13 +1,24 @@
-import { jest } from "@jest/globals";
 import resolveLookupFallback from "../../../src/locale/lookup/resolve-fallback.mjs";
 
 describe("resolveLookupFallback", () => {
-  it("reports a missing locale and missing default locale", () => {
-    const log = { error: jest.fn(), warn: jest.fn() };
-    expect(resolveLookupFallback({ locales: {}, locale: "fr-FR", log })).toBeUndefined();
-    expect(log.warn).toHaveBeenCalledWith('Locale "fr-FR" does not exist. Use the default locale.');
-    expect(log.error).toHaveBeenCalledWith(
-      'Default locale "en-US" does not exist. Return the supplied text.',
-    );
+  it("selects the requested locale when available", () => {
+    expect(resolveLookupFallback({ locales: { "fr-FR": {} }, locale: "fr-FR" })).toEqual({
+      locale: "fr-FR",
+      usedFallback: false,
+    });
+  });
+
+  it("selects the default locale when the requested locale is missing", () => {
+    expect(resolveLookupFallback({ locales: { "en-US": {} }, locale: "fr-FR" })).toEqual({
+      locale: "en-US",
+      usedFallback: true,
+    });
+  });
+
+  it("returns no locale when the requested and default locales are missing", () => {
+    expect(resolveLookupFallback({ locales: {}, locale: "fr-FR" })).toEqual({
+      locale: undefined,
+      usedFallback: true,
+    });
   });
 });

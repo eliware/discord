@@ -24,5 +24,6 @@ it("returns fallback text when the fallback locale is unavailable", () => {
       log,
     }),
   ).toBe("fallback");
+  expect(log.warn).toHaveBeenCalledWith('Locale "fr-FR" does not exist. Use the default locale.');
   expect(log.error).toHaveBeenCalled();
 });
