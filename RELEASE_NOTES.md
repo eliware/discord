@@ -5,8 +5,10 @@
 ### Changed
 
 - The package and consumer specifications move to version 17.0.0 and 17.0.
-- The package updates `@eliware/common` to version 17.0.0.
-- The package updates `@eliware/test` to version 17.0.0.
+- The package updates `@eliware/common` and `@eliware/test` to version 17.0.0.
+- Command name validation applies Discord chat input command rules.
+- Client startup, command handling, event setup, locale handling, and shutdown use focused modules with matching tests.
+- The guides document version 17 migration, environment variables, command names, and locale type exports.
 
 ## 16.0.0 — 2026-12-01
 
