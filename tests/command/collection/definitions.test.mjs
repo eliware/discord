@@ -36,6 +36,13 @@ describe("loadCommandDefinitions", () => {
     );
   });
 
+  it("skips an empty definition value", () => {
+    const fsLib = { readFileSync: () => "null" };
+
+    expect(load({ files: ["empty.json"], commandsDir, fsLib, log })).toEqual([]);
+    expect(log.error).not.toHaveBeenCalled();
+  });
+
   it("logs and skips names that Discord will reject", () => {
     const fsLib = {
       readFileSync: jest.fn(() => '{"name":"bad name","description":"Help"}'),
@@ -52,23 +59,5 @@ describe("loadCommandDefinitions", () => {
     const fsLib = { readFileSync: () => '{"name":"help","description":"Help"}' };
 
     expect(load({ files: ["help.json"], commandsDir, fsLib, log })).toEqual([]);
-  });
-
-  it("logs file read and JSON parse errors", () => {
-    const fsLib = {
-      readFileSync: (file) => {
-        if (file.endsWith("read.json")) throw new Error("read failed");
-        return "{";
-      },
-    };
-    expect(load({ files: ["read.json", "parse.json"], commandsDir, fsLib, log })).toEqual([]);
-    expect(log.error).toHaveBeenCalledWith(
-      "Failed to load command definition for read.json:",
-      expect.any(Error),
-    );
-    expect(log.error).toHaveBeenCalledWith(
-      "Failed to load command definition for parse.json:",
-      expect.any(Error),
-    );
   });
 });

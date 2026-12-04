@@ -1,5 +1,7 @@
 import { jest } from "@jest/globals";
 
+const readFileSync = jest.fn(() => "{}");
+jest.unstable_mockModule("fs", () => ({ readFileSync }));
 const readLocaleFile = (await import("../../../src/locale/file/reader.mjs")).default;
 
 describe("readLocaleFile", () => {
@@ -10,5 +12,13 @@ describe("readLocaleFile", () => {
       content: '{"hello":"Hello"}',
     });
     expect(fsLib.readFileSync).toHaveBeenCalledWith(expect.stringContaining("en-US.json"), "utf8");
+  });
+
+  it("uses the default reader", () => {
+    expect(readLocaleFile({ file: "en-US.json", localesDir: "/locales" })).toEqual({
+      file: "en-US.json",
+      content: "{}",
+    });
+    expect(readFileSync).toHaveBeenCalledWith(expect.stringContaining("en-US.json"), "utf8");
   });
 });
