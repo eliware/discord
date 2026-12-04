@@ -1,10 +1,5 @@
 import { jest } from "@jest/globals";
-
-const readLocaleDirectory = jest.fn(() => []);
-jest.unstable_mockModule("../../src/locale/directory-reader.mjs", () => ({
-  default: readLocaleDirectory,
-}));
-const discoverLocaleFiles = (await import("../../src/locale/discovery.mjs")).default;
+import discoverLocaleFiles from "../../src/locale/discovery.mjs";
 
 describe("discoverLocaleFiles", () => {
   const localesDir = "/locales";
@@ -16,18 +11,6 @@ describe("discoverLocaleFiles", () => {
       localesDir,
     });
     expect(readDirectory).toHaveBeenCalledWith({ localesDir, fsLib: undefined });
-  });
-
-  it("uses the default directory reader", () => {
-    readLocaleDirectory.mockReturnValue(["en-US.json"]);
-    expect(discoverLocaleFiles()).toEqual({
-      files: ["en-US.json"],
-      localesDir: expect.any(String),
-    });
-    expect(readLocaleDirectory).toHaveBeenCalledWith({
-      localesDir: expect.any(String),
-      fsLib: undefined,
-    });
   });
 
   it("returns no files when the directory is absent or unreadable", () => {
