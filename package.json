@@ -1,6 +1,6 @@
 {
   "name": "@eliware/discord",
-  "version": "16.0.0",
+  "version": "17.0.0",
   "type": "module",
   "description": "A modular, extensible Discord app framework for Node.js with slash command, localization, and event-driven support.",
   "keywords": [
@@ -57,7 +57,7 @@
     "discord.js": "^14.28.1"
   },
   "devDependencies": {
-    "@eliware/test": "^16.0.0",
+    "@eliware/test": "^17.0.0",
     "typescript": "^7.0.2"
   },
   "jest": {

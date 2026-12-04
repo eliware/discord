@@ -1,5 +1,12 @@
 # Release Notes
 
+## 17.0.0 — 2026-12-04
+
+### Changed
+
+- The package and consumer specifications move to version 17.0.0 and 17.0.
+- The package updates `@eliware/test` to version 17.0.0.
+
 ## 16.0.0 — 2026-12-01
 
 ### Added
