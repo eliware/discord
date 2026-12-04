@@ -14,6 +14,11 @@ afterEach(() => {
   client.shutdown = undefined;
 });
 
+it("skips client construction when Discord is disabled", () => {
+  expect(setupDiscordClient({ enabled: false })).toBeNull();
+  expect(Client).not.toHaveBeenCalled();
+});
+
 it("validates credentials before it creates the client", () => {
   expect(() => setupDiscordClient()).toThrow("DISCORD_CLIENT_ID is not set");
   expect(Client).not.toHaveBeenCalled();

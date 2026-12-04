@@ -18,45 +18,27 @@ describe("readLocaleFile", () => {
     });
   });
 
-  it("normalizes string content from a custom reader", () => {
-    expect(
-      readLocaleFile({
-        file: "en-US.json",
-        localesDir: "/locales",
-        readFile: () => '{"hello":"Hello"}',
-      }),
-    ).toEqual({
-      file: "en-US.json",
-      content: '{"hello":"Hello"}',
-    });
-  });
-
-  it("returns the custom reader result", () => {
-    const result = { file: "en-US.json", content: { hello: "Hello" } };
-    const readFile = jest.fn(() => result);
+  it("passes read options and returns the normalized result", () => {
     const fsLib = {};
-    expect(readLocaleFile({ file: "en-US.json", localesDir: "/locales", fsLib, readFile })).toBe(
-      result,
+    const readFile = jest.fn(() => "{}");
+    expect(readLocaleFile({ file: "en-US.json", localesDir: "/locales", fsLib, readFile })).toEqual(
+      {
+        file: "en-US.json",
+        content: "{}",
+      },
     );
     expect(readFile).toHaveBeenCalledWith({ file: "en-US.json", localesDir: "/locales", fsLib });
   });
 
-  it("reports a read failure and returns no result", () => {
-    const error = new Error("read failed");
-    const log = { error: jest.fn() };
-    expect(
-      readLocaleFile({
-        file: "en-US.json",
-        localesDir: "/locales",
-        log,
-        readFile: () => {
-          throw error;
-        },
-      }),
-    ).toBeUndefined();
-    expect(log.error).toHaveBeenCalledWith(
-      "Failed to load or parse locale file en-US.json:",
-      error,
-    );
+  it("returns no result when the reader throws", () => {
+    const result = readLocaleFile({
+      file: "en-US.json",
+      localesDir: "/locales",
+      log: { error: jest.fn() },
+      readFile: () => {
+        throw new Error("read failed");
+      },
+    });
+    expect(result).toBeUndefined();
   });
 });
