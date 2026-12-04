@@ -1,9 +1,7 @@
-import createLocaleLookup from "./lookup.mjs";
-import sharedLocaleStore from "./api.mjs";
+import sharedLocaleApi from "./api.mjs";
 import setupLocaleStore from "./setup.mjs";
 
-const { clearLocales, locales } = sharedLocaleStore;
-const msg = createLocaleLookup(locales);
+const { clearLocales, locales, msg } = sharedLocaleApi;
 
 /**
  * Load locale JSON files from a folder.

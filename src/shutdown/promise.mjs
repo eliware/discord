@@ -1,4 +1,4 @@
-const shutdownPromises = new WeakMap();
+import shutdownPromises from "./promise-store.mjs";
 
 const getShutdownPromise = (client, createPromise) => {
   if (shutdownPromises.has(client)) return shutdownPromises.get(client);

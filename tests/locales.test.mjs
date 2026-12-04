@@ -1,7 +1,7 @@
 import { jest } from "@jest/globals";
 import { clearLocales, locales, msg } from "../src/locales.mjs";
 import * as localeApi from "../src/locales.mjs";
-import setupLocales from "../src/locale/setup-api.mjs";
+import { setupLocales } from "../src/locales.mjs";
 
 describe("locales.mjs", () => {
   afterEach(() => clearLocales());
@@ -30,5 +30,9 @@ describe("locales.mjs", () => {
     expect(result.msg("en-US", "hello")).toBe("Hello");
     expect(msg("en-US", "hello")).toBe("Hello");
     expect(locales).toEqual({ "en-US": { hello: "Hello" } });
+  });
+
+  it("uses default options when none are provided", () => {
+    expect(setupLocales()).toEqual({ msg: expect.any(Function), loadedLocales: [] });
   });
 });
