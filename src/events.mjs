@@ -3,6 +3,7 @@ import discoverEventHandlers from "./event/discovery.mjs";
 import createDefaultEventErrorHandler from "./event/default/error-handler.mjs";
 import createDefaultEventMessage from "./event/default/message.mjs";
 import attachEventHandler from "./event/attachment.mjs";
+import recordLoadedEvent from "./event/loaded-event.mjs";
 import createEventSetupState from "./event/setup/state.mjs";
 import markAttachmentError from "./event/errors/mark-attachment-error.mjs";
 import isAttachmentErrorMarked from "./event/errors/is-attachment-error-marked.mjs";
@@ -36,7 +37,7 @@ const setupEvents = async ({
       importFn,
     });
     for (const { eventName, handler } of discoveredHandlers) {
-      await attachEventHandler({
+      const attached = await attachEventHandler({
         client,
         context,
         log,
@@ -48,8 +49,8 @@ const setupEvents = async ({
         markAttachmentError,
         isAttachmentErrorMarked,
         listeners,
-        loadedEvents,
       });
+      if (attached) recordLoadedEvent({ loadedEvents, eventName });
     }
   } catch (error) {
     cleanupAfterSetupFailure({ error, cleanup, log });

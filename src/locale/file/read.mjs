@@ -1,16 +1,18 @@
-import { path } from "@eliware/common/path";
-import { readFileSync } from "fs";
 import { log as logger } from "@eliware/common/log";
 import withLocaleFileFailureReporting from "../failure-reporting.mjs";
+import readLocaleFileContent from "./read-content.mjs";
 
-const readLocaleFile = ({ file, localesDir, fsLib = { readFileSync }, log = logger, readFile }) =>
+const readLocaleFile = ({
+  file,
+  localesDir,
+  fsLib,
+  log = logger,
+  readFile = readLocaleFileContent,
+}) =>
   withLocaleFileFailureReporting({
     file,
     log,
-    read: () =>
-      readFile
-        ? readFile({ file, localesDir, fsLib })
-        : fsLib.readFileSync(path(localesDir, file), "utf8"),
+    read: () => readFile({ file, localesDir, fsLib }),
   });
 
 export default readLocaleFile;

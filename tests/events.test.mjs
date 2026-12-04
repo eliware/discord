@@ -37,6 +37,20 @@ describe("setupEvents", () => {
     expect(result).toEqual({ loadedEvents: [], cleanup: expect.any(Function) });
     expect(() => result.cleanup()).not.toThrow();
   });
+
+  it("does not record an event when no client is available", async () => {
+    const log = logger();
+    const result = await setupEvents({
+      eventsDir: "/events",
+      log,
+      fsLib: { readdirSync: () => ["ready.mjs"] },
+      importFn: async () => ({ default: jest.fn() }),
+    });
+
+    expect(result.loadedEvents).toEqual([]);
+    expect(log.error).toHaveBeenCalledWith("Failed to load event ready:", expect.any(Error));
+  });
+
   it("removes listeners attached before setup fails", async () => {
     const off = jest.fn().mockImplementationOnce(() => {
       throw new Error("remove failed");

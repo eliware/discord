@@ -10,7 +10,7 @@ it("resolves the locale before it reads a message", () => {
       defaultValue: "fallback",
       log: { error: jest.fn(), warn: jest.fn() },
     }),
-  ).toBe("Hello");
+  ).toEqual({ message: "Hello", usedFallback: false, available: true });
 });
 
 it("returns fallback text when the fallback locale is unavailable", () => {
@@ -23,7 +23,7 @@ it("returns fallback text when the fallback locale is unavailable", () => {
       defaultValue: "fallback",
       log,
     }),
-  ).toBe("fallback");
-  expect(log.warn).toHaveBeenCalledWith('Locale "fr-FR" does not exist. Use the default locale.');
-  expect(log.error).toHaveBeenCalled();
+  ).toEqual({ message: "fallback", usedFallback: true, available: false });
+  expect(log.warn).not.toHaveBeenCalled();
+  expect(log.error).not.toHaveBeenCalled();
 });

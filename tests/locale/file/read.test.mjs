@@ -1,21 +1,24 @@
 import { jest } from "@jest/globals";
+import readLocaleFile from "../../../src/locale/file/read.mjs";
 
-const readFileSync = jest.fn(() => "{}");
-jest.unstable_mockModule("fs", () => ({ readFileSync }));
-const readLocaleFile = (await import("../../../src/locale/file/read.mjs")).default;
+it("passes the file request to the content reader", () => {
+  const fsLib = {};
+  const readFile = jest.fn(() => "{}");
 
-it("reads a locale file from its directory", () => {
+  expect(readLocaleFile({ file: "en-US.json", localesDir: "/locales", fsLib, readFile })).toBe(
+    "{}",
+  );
+  expect(readFile).toHaveBeenCalledWith({ file: "en-US.json", localesDir: "/locales", fsLib });
+});
+
+it("uses the default content reader", () => {
   const fsLib = { readFileSync: jest.fn(() => "{}") };
+
   expect(readLocaleFile({ file: "en-US.json", localesDir: "/locales", fsLib })).toBe("{}");
   expect(fsLib.readFileSync).toHaveBeenCalledWith(expect.stringContaining("en-US.json"), "utf8");
 });
 
-it("reads locale files with the default file reader", () => {
-  expect(readLocaleFile({ file: "en-US.json", localesDir: "/locales" })).toBe("{}");
-  expect(readFileSync).toHaveBeenCalledWith(expect.stringContaining("en-US.json"), "utf8");
-});
-
-it("reports file read failures", () => {
+it("reports a failure from the content reader", () => {
   const error = new Error("read failed");
   const log = { error: jest.fn() };
 
@@ -23,12 +26,10 @@ it("reports file read failures", () => {
     readLocaleFile({
       file: "fr-FR.json",
       localesDir: "/locales",
-      fsLib: {
-        readFileSync: () => {
-          throw error;
-        },
-      },
       log,
+      readFile: () => {
+        throw error;
+      },
     }),
   ).toBeUndefined();
   expect(log.error).toHaveBeenCalledWith("Failed to load or parse locale file fr-FR.json:", error);

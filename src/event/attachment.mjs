@@ -1,7 +1,6 @@
 import createEventListener from "./listener/create.mjs";
 import registerEventListener from "./listener/register.mjs";
 import runEventAttachment from "./attachment-workflow.mjs";
-import recordLoadedEvent from "./loaded-event.mjs";
 
 const attachEventHandler = async ({
   client,
@@ -15,7 +14,6 @@ const attachEventHandler = async ({
   markAttachmentError,
   isAttachmentErrorMarked,
   listeners,
-  loadedEvents,
 }) => {
   const attached = runEventAttachment({
     eventName,
@@ -36,7 +34,7 @@ const attachEventHandler = async ({
       registerEventListener({ client, eventName, listener, listeners, markAttachmentError });
     },
   });
-  if (attached) recordLoadedEvent({ loadedEvents, eventName });
+  return attached;
 };
 
 export default attachEventHandler;

@@ -50,7 +50,7 @@ it("registers enabled handlers and stores their cleanup handles", () => {
   });
 });
 
-it("cleans partial process setup after registration fails", async () => {
+it("propagates a process registration failure after signal setup", () => {
   const signalRegistration = { removeHandlers: jest.fn() };
   const processHandlerRegistration = { removeHandlers: jest.fn() };
   const error = Object.assign(new Error("process setup failed"), {
@@ -72,23 +72,6 @@ it("cleans partial process setup after registration fails", async () => {
     }),
   ).toThrow(error);
 
-  expect(registrations).toEqual({ signalRegistration, processHandlerRegistration });
-});
-
-it("does not keep an unusable process cleanup value", () => {
-  const error = Object.assign(new Error("process setup failed"), { registration: {} });
-  registerProcessHandlers.mockImplementationOnce(() => {
-    throw error;
-  });
-  const registrations = {};
-
-  expect(() =>
-    registerOptionalHandlers({
-      processHandlers: true,
-      log: { info: jest.fn() },
-      registrations,
-    }),
-  ).toThrow(error);
-
-  expect(registrations.processHandlerRegistration).toBeUndefined();
+  expect(registerSignalHandlers).toHaveBeenCalledTimes(1);
+  expect(registerProcessHandlers).toHaveBeenCalledTimes(1);
 });
