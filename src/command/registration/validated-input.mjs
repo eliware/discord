@@ -1,7 +1,5 @@
 import validateRegistrationInput from "./input-validation.mjs";
-import createRegistrationInput from "./input.mjs";
 
-const createValidatedRegistrationInput = (options, log) =>
-  validateRegistrationInput(createRegistrationInput(options, log));
+const createValidatedRegistrationInput = (input) => validateRegistrationInput(input);
 
 export default createValidatedRegistrationInput;
