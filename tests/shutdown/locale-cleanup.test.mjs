@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import cleanupShutdownLocales from "../../src/shutdown/locale-cleanup.mjs";
-import publicLocaleApi from "../../src/locale/public-api.mjs";
+import sharedLocaleStore from "../../src/locale/api.mjs";
 
 describe("cleanupShutdownLocales", () => {
   it("runs the supplied locale cleanup", () => {
@@ -10,9 +10,9 @@ describe("cleanupShutdownLocales", () => {
   });
 
   it("does nothing when no client locale cleanup is supplied", () => {
-    publicLocaleApi.locales["test-locale"] = { hello: "Hello" };
+    sharedLocaleStore.locales["test-locale"] = { hello: "Hello" };
     cleanupShutdownLocales();
-    expect(publicLocaleApi.locales["test-locale"]).toEqual({ hello: "Hello" });
-    publicLocaleApi.clearLocales();
+    expect(sharedLocaleStore.locales["test-locale"]).toEqual({ hello: "Hello" });
+    sharedLocaleStore.clearLocales();
   });
 });

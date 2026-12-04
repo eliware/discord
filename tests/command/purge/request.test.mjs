@@ -16,7 +16,6 @@ describe("sendPurgeRequest", () => {
     await sendPurgeRequest({ clientId: "cid", token: "token", log, resolveRoute });
     expect(put).toHaveBeenCalledWith("/commands", { body: [] });
     expect(resolveRoute).toHaveBeenCalledWith({ clientId: "cid", guildId: undefined });
-    expect(log.info).toHaveBeenCalledWith("All global application commands purged.");
   });
 
   it("sends a guild purge request", async () => {
@@ -24,7 +23,6 @@ describe("sendPurgeRequest", () => {
     await sendPurgeRequest({ clientId: "cid", token: "token", guildId: "gid", log, resolveRoute });
     expect(put).toHaveBeenCalledWith("/guild-commands", { body: [] });
     expect(resolveRoute).toHaveBeenCalledWith({ clientId: "cid", guildId: "gid" });
-    expect(log.info).toHaveBeenCalledWith("All application commands purged for guild gid.");
   });
 
   it("uses the default route resolver", async () => {

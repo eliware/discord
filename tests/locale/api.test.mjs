@@ -1,5 +1,7 @@
-import { setupLocales } from "../../src/locales.mjs";
+import sharedLocaleStore from "../../src/locale/api.mjs";
 
-it("exports locale setup as a callable entrypoint", () => {
-  expect(setupLocales).toEqual(expect.any(Function));
+it("clears the shared locale store", () => {
+  sharedLocaleStore.locales["en-US"] = { hello: "Hello" };
+  sharedLocaleStore.clearLocales();
+  expect(sharedLocaleStore.locales).toEqual({});
 });

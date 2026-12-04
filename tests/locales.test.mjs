@@ -1,7 +1,6 @@
 import { jest } from "@jest/globals";
 import { clearLocales, locales, msg } from "../src/locales.mjs";
 import * as localeApi from "../src/locales.mjs";
-import publicLocaleApi from "../src/locale/public-api.mjs";
 import setupLocales from "../src/locale/setup-api.mjs";
 
 describe("locales.mjs", () => {
@@ -16,13 +15,6 @@ describe("locales.mjs", () => {
     ]);
   });
 
-  it("exposes the shared locale store and lookup", () => {
-    expect(Object.keys(publicLocaleApi).sort()).toEqual(["clearLocales", "locales", "msg"]);
-    expect(publicLocaleApi.locales).toEqual(expect.any(Object));
-    expect(publicLocaleApi.clearLocales).toEqual(expect.any(Function));
-    expect(publicLocaleApi.msg).toEqual(expect.any(Function));
-  });
-
   it("forwards app folder and file options to locale setup", () => {
     const localesDir = "/consumer/locales";
     const fsLib = {
@@ -34,7 +26,8 @@ describe("locales.mjs", () => {
 
     expect(fsLib.readdirSync).toHaveBeenCalledWith(localesDir);
     expect(fsLib.readFileSync).toHaveBeenCalledWith(expect.stringContaining("en-US.json"), "utf8");
-    expect(result).toEqual({ msg, loadedLocales: ["en-US"] });
+    expect(result).toEqual({ msg: expect.any(Function), loadedLocales: ["en-US"] });
+    expect(result.msg("en-US", "hello")).toBe("Hello");
     expect(msg("en-US", "hello")).toBe("Hello");
     expect(locales).toEqual({ "en-US": { hello: "Hello" } });
   });

@@ -1,5 +1,6 @@
 import { REST } from "@discordjs/rest";
 import resolvePurgeRoute from "./route.mjs";
+import reportPurgeSuccess from "./success-reporting.mjs";
 
 const sendPurgeRequest = async ({
   clientId,
@@ -11,11 +12,7 @@ const sendPurgeRequest = async ({
   const rest = new REST({ version: "10" }).setToken(token);
   const route = resolveRoute({ clientId, guildId });
   await rest.put(route, { body: [] });
-  log.info(
-    guildId
-      ? `All application commands purged for guild ${guildId}.`
-      : "All global application commands purged.",
-  );
+  reportPurgeSuccess({ guildId, log });
 };
 
 export default sendPurgeRequest;

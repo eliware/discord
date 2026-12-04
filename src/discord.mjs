@@ -1,27 +1,18 @@
 import setupDiscordClient from "./client/setup.mjs";
 import initializeDiscord from "./initialize.mjs";
-import registerOptionalHandlers from "./handler-registration.mjs";
+import setupOptionalHandlers from "./client/setup/optional-handlers.mjs";
 import loginDiscordClient from "./client/login.mjs";
 import runClientStartup from "./client/lifecycle/startup.mjs";
 
 const createDiscord = async (options = {}) => {
-  const {
-    signals = false,
-    signalOptions = {},
-    processHandlers = false,
-    processHandlerOptions = {},
-  } = options;
   const setup = setupDiscordClient(options);
   if (setup === null) return null;
 
   return runClientStartup({
     cleanup: setup.cleanup,
     start: async () => {
-      registerOptionalHandlers({
-        signals,
-        signalOptions,
-        processHandlers,
-        processHandlerOptions,
+      setupOptionalHandlers({
+        options,
         log: setup.log,
         cleanup: setup.cleanup,
         registrations: setup.registrations,
