@@ -1,9 +1,6 @@
-import reportLookupAvailability from "./availability-reporting.mjs";
-
-const resolveLookupAvailability = ({ locales, locale, fallback, log }) => {
-  const available = Object.hasOwn(locales, fallback.locale) && Boolean(locales[fallback.locale]);
-  reportLookupAvailability({ locale, usedFallback: fallback.usedFallback, available, log });
-  return available ? fallback.locale : undefined;
+const resolveLookupAvailability = ({ locales, fallback }) => {
+  if (!Object.hasOwn(locales, fallback.locale) || !locales[fallback.locale]) return undefined;
+  return fallback.locale;
 };
 
 export default resolveLookupAvailability;

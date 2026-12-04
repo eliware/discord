@@ -13,3 +13,8 @@ it("delegates locale discovery options to its policy", () => {
 
   expect(discoverLocaleFilesByPolicy).toHaveBeenCalledWith(options);
 });
+
+it("uses empty options when none are supplied", () => {
+  discoverLocaleFiles();
+  expect(discoverLocaleFilesByPolicy).toHaveBeenCalledWith({});
+});
