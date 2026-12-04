@@ -1,4 +1,4 @@
-import createLocaleLookup from "../locale/lookup.mjs";
+import createLocaleLookup from "../locale/lookup/create.mjs";
 import createLocaleStore from "../locale/store/create.mjs";
 import createClientLocaleSetup from "./locale/setup.mjs";
 
