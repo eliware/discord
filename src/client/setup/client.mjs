@@ -1,5 +1,5 @@
 import { Client } from "discord.js";
 
-const createDiscordClient = ({ options, ClientClass = Client } = {}) => new ClientClass(options);
+const createDiscordClient = ({ options } = {}) => new Client(options);
 
 export default createDiscordClient;

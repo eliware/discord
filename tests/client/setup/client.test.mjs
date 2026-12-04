@@ -10,11 +10,11 @@ const createDiscordClient = (await import("../../../src/client/setup/client.mjs"
 
 it("constructs a client with resolved options", () => {
   const client = {};
-  const ClientClass = jest.fn(() => client);
   const options = { intents: [1], partials: [2], applicationId: "app-id" };
 
-  expect(createDiscordClient({ options, ClientClass })).toBe(client);
-  expect(ClientClass).toHaveBeenCalledWith(options);
+  DefaultClient.mockReturnValueOnce(client);
+  expect(createDiscordClient({ options })).toBe(client);
+  expect(DefaultClient).toHaveBeenCalledWith(options);
 });
 
 it("uses the default client options when no arguments are given", () => {

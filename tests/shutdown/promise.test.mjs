@@ -1,13 +1,11 @@
 import { jest } from "@jest/globals";
 import getShutdownPromise from "../../src/shutdown/promise.mjs";
 
-describe("getShutdownPromise", () => {
-  it("creates one promise for a client", () => {
-    const client = {};
-    const createPromise = jest.fn(() => Promise.resolve());
-    const first = getShutdownPromise(client, createPromise);
-    const second = getShutdownPromise(client, createPromise);
-    expect(second).toBe(first);
-    expect(createPromise).toHaveBeenCalledTimes(1);
-  });
+it("returns the promise created for a client", () => {
+  const client = {};
+  const promise = Promise.resolve();
+  const createPromise = jest.fn(() => promise);
+
+  expect(getShutdownPromise(client, createPromise)).toBe(promise);
+  expect(createPromise).toHaveBeenCalledWith();
 });

@@ -1,4 +1,4 @@
-import { REST } from "@discordjs/rest";
+import createPurgeClient from "./client.mjs";
 import resolvePurgeRoute from "./route.mjs";
 import reportPurgeSuccess from "./success-reporting.mjs";
 
@@ -7,9 +7,10 @@ const sendPurgeRequest = async ({
   token,
   guildId,
   log,
+  createClient = createPurgeClient,
   resolveRoute = resolvePurgeRoute,
 }) => {
-  const rest = new REST({ version: "10" }).setToken(token);
+  const rest = createClient({ token });
   const route = resolveRoute({ clientId, guildId });
   await rest.put(route, { body: [] });
   reportPurgeSuccess({ guildId, log });

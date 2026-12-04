@@ -1,7 +1,7 @@
 import { log as logger } from "@eliware/common/log";
 import loadEventHandler from "./handler-loader.mjs";
 import readEventDirectory from "./directory-reader.mjs";
-import filterEventFiles from "./discovery/filter.mjs";
+import resolveEventFiles from "./discovery/files.mjs";
 
 /** Find event files and load valid handlers. */
 const discoverEventHandlers = async ({
@@ -10,10 +10,9 @@ const discoverEventHandlers = async ({
   fsLib,
   importFn = (filePath) => import(filePath),
 } = {}) => {
-  const files = filterEventFiles(readEventDirectory({ eventsDir, fsLib, log }));
+  const files = resolveEventFiles(readEventDirectory({ eventsDir, fsLib, log }));
   const handlers = [];
-  for (const file of files) {
-    const eventName = file.replace(/\.mjs$/, "");
+  for (const { eventName } of files) {
     const handler = await loadEventHandler({ eventName, eventsDir, importFn, log });
     if (handler) handlers.push({ eventName, handler });
   }

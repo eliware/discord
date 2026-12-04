@@ -13,7 +13,7 @@ it("resolves the locale before it reads a message", () => {
   ).toBe("Hello");
 });
 
-it("returns fallback text when the default locale is missing", () => {
+it("returns fallback text when the fallback locale is unavailable", () => {
   const log = { error: jest.fn(), warn: jest.fn() };
   expect(
     resolveLocaleLookupMessage({
