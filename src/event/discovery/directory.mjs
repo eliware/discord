@@ -1,14 +1,9 @@
 import { log as logger } from "@eliware/common/log";
-import readEventDirectory from "../directory-reader.mjs";
+import { readdirSync } from "fs";
 
-const discoverEventDirectory = ({
-  eventsDir,
-  fsLib,
-  log = logger,
-  readDirectory = readEventDirectory,
-}) => {
+const discoverEventDirectory = ({ eventsDir, fsLib, log = logger }) => {
   try {
-    return readDirectory({ eventsDir, fsLib });
+    return (fsLib ?? { readdirSync }).readdirSync(eventsDir);
   } catch {
     log.warn(`Events directory missing or unreadable: ${eventsDir}`);
     return [];

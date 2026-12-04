@@ -7,4 +7,15 @@ describe("validateCommandName", () => {
       expect(validateCommandName(name)).toBe("name must use 1-32 valid Discord command characters");
     },
   );
+
+  it.each(["Θήτα", "θήτα", "café", "।", "฿", "ा", "क่", "ส्"])(
+    "rejects invalid Unicode policy input %#",
+    (name) => {
+      expect(validateCommandName(name)).toBe("name must use 1-32 valid Discord command characters");
+    },
+  );
+
+  it.each(["नमस्ते", "สวัสดี"])("accepts supported Unicode script input %#", (name) => {
+    expect(validateCommandName(name)).toBeNull();
+  });
 });
