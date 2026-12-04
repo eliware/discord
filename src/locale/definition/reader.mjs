@@ -1,5 +1,5 @@
 import validateLocaleDefinition from "./validation.mjs";
-import reportLocaleFileFailure from "../failure-reporting.mjs";
+import reportLocaleFileFailure from "../report-failure.mjs";
 
 const readLocaleDefinition = ({ file, content, log }) => {
   try {

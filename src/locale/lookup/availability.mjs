@@ -1,6 +1,6 @@
-const resolveLookupAvailability = ({ locales, fallback }) => {
-  if (!Object.hasOwn(locales, fallback.locale) || !locales[fallback.locale]) return undefined;
-  return fallback.locale;
+const resolveLookupAvailability = ({ locales, locale }) => {
+  if (!Object.hasOwn(locales, locale) || !locales[locale]) return undefined;
+  return locale;
 };
 
 export default resolveLookupAvailability;

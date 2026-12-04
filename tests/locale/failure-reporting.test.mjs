@@ -1,7 +1,7 @@
 import { jest } from "@jest/globals";
 import withLocaleFileFailureReporting from "../../src/locale/failure-reporting.mjs";
 
-it("reports a read failure and returns no result", () => {
+it("returns no result and reports when a reader throws", () => {
   const error = new Error("read failed");
   const log = { error: jest.fn() };
 

@@ -14,4 +14,14 @@ describe("readLocaleFile", () => {
     );
     expect(readFile).toHaveBeenCalledWith({ file: "en-US.json", localesDir: "/locales", fsLib });
   });
+
+  it("returns no result when the file reader has no content", () => {
+    expect(
+      readLocaleFile({
+        file: "en-US.json",
+        localesDir: "/locales",
+        readFile: () => undefined,
+      }),
+    ).toBeUndefined();
+  });
 });
