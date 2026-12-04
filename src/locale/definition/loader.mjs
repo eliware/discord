@@ -1,5 +1,5 @@
-import validateLocale from "./validation.mjs";
-import reportLocaleFileFailure from "./failure-reporting.mjs";
+import validateLocaleDefinition from "./validation.mjs";
+import reportLocaleFileFailure from "../failure-reporting.mjs";
 
 /** Parse and validate locale file contents. */
 const loadLocaleDefinitions = ({ files, log }) => {
@@ -7,7 +7,7 @@ const loadLocaleDefinitions = ({ files, log }) => {
   for (const { file, content } of files) {
     try {
       const locale = JSON.parse(content);
-      if (!validateLocale(locale)) {
+      if (!validateLocaleDefinition(locale)) {
         throw new TypeError("locale must be a flat object containing only string values");
       }
       definitions.push([file.replace(/\.json$/, ""), locale]);

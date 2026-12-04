@@ -11,7 +11,7 @@ jest.unstable_mockModule("../../../src/locale/discovery.mjs", () => ({
 jest.unstable_mockModule("../../../src/locale/load-files.mjs", () => ({
   default: readFiles,
 }));
-jest.unstable_mockModule("../../../src/locale/definition-loader.mjs", () => ({
+jest.unstable_mockModule("../../../src/locale/definition/loader.mjs", () => ({
   default: loadDefinitions,
 }));
 const { default: sharedLocaleStore } = await import("../../../src/locale/api.mjs");
