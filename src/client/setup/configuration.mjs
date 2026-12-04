@@ -2,7 +2,7 @@ import resolveClientSetupCredentials from "./configuration/credentials.mjs";
 import validateClientSetupContext from "./configuration/context.mjs";
 import createClientSetupOptions from "./configuration/options.mjs";
 
-const resolveClientSetupConfiguration = (options = {}) => {
+const resolveClientSetupConfiguration = (options) => {
   const {
     clientId,
     token,

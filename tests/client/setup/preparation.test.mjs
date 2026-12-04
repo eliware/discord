@@ -24,3 +24,13 @@ it("uses environment credentials when options are omitted", async () => {
     );
   });
 });
+
+it("rejects reserved context fields during setup preparation", () => {
+  expect(() =>
+    prepareClientSetup({
+      clientId: "app-id",
+      token: "token",
+      context: { client: {} },
+    }),
+  ).toThrow("context cannot define reserved key: client");
+});

@@ -1,13 +1,4 @@
 import resolveClientSetupConfiguration from "../../../src/client/setup/configuration.mjs";
-import { withEnvironment } from "../../../test-fixtures/environment.mjs";
-
-it("uses environment credentials when configuration options are omitted", async () => {
-  await withEnvironment({ DISCORD_CLIENT_ID: "env-id", DISCORD_TOKEN: "env-token" }, async () => {
-    expect(resolveClientSetupConfiguration()).toEqual(
-      expect.objectContaining({ clientId: "env-id", token: "env-token" }),
-    );
-  });
-});
 
 it("resolves credentials, context, and client options", () => {
   expect(

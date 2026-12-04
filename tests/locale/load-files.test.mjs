@@ -19,4 +19,22 @@ describe("loadLocaleFiles", () => {
       { file: "en-US.json", content: "{}" },
     ]);
   });
+
+  it("reports failures from the default reader", () => {
+    const error = new Error("read failed");
+    const fsLib = {
+      readFileSync: jest.fn(() => {
+        throw error;
+      }),
+    };
+    const log = { error: jest.fn() };
+
+    expect(loadLocaleFiles({ files: ["en-US.json"], localesDir: "/locales", fsLib, log })).toEqual(
+      [],
+    );
+    expect(log.error).toHaveBeenCalledWith(
+      "Failed to load or parse locale file en-US.json:",
+      error,
+    );
+  });
 });
