@@ -13,7 +13,7 @@ afterEach(() => {
 });
 
 it("sends a purge request when credentials are present", async () => {
-  const log = { error: jest.fn() };
+  const log = { error: jest.fn(), info: jest.fn() };
   sendPurgeRequest.mockResolvedValue(undefined);
 
   await runPurgeCoordinator({ clientId: "app-id", token: "token", guildId: "guild-id", log });
@@ -22,8 +22,8 @@ it("sends a purge request when credentials are present", async () => {
     clientId: "app-id",
     token: "token",
     guildId: "guild-id",
-    log,
   });
+  expect(log.info).toHaveBeenCalledWith("All application commands purged for guild guild-id.");
 });
 
 it("logs and rejects when credentials are missing", async () => {

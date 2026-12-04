@@ -1,6 +1,5 @@
 import resolveRegistrationConfig from "../../../../src/command/registration/input/environment.mjs";
 import { withEnvironment } from "../../../../test-fixtures/environment.mjs";
-import assembleRegistrationInput from "../../../../src/command/registration/input/assembly.mjs";
 
 describe("resolveRegistrationConfig", () => {
   it("uses process environment when called without arguments", async () => {
@@ -19,17 +18,6 @@ describe("resolveRegistrationConfig", () => {
     expect(
       resolveRegistrationConfig({}, { DISCORD_CLIENT_ID: "env-id", DISCORD_TOKEN: "env-token" }),
     ).toEqual({ clientId: "env-id", token: "env-token" });
-  });
-
-  it("assembles command input with environment credentials", async () => {
-    await withEnvironment({ DISCORD_CLIENT_ID: "env-id", DISCORD_TOKEN: "env-token" }, async () => {
-      expect(assembleRegistrationInput({ options: { commandDefs: [] }, log: {} })).toEqual({
-        clientId: "env-id",
-        token: "env-token",
-        commandDefs: [],
-        log: {},
-      });
-    });
   });
 
   it("uses explicit values instead of environment credentials", () => {

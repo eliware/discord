@@ -10,11 +10,9 @@ const sendPurgeRequest = (await import("../../../src/command/purge/request.mjs")
 afterEach(() => jest.clearAllMocks());
 
 describe("sendPurgeRequest", () => {
-  const log = { info: jest.fn() };
-
   it("sends a global purge request", async () => {
     const resolveRoute = jest.fn(() => "/commands");
-    await sendPurgeRequest({ clientId: "cid", token: "token", log, resolveRoute });
+    await sendPurgeRequest({ clientId: "cid", token: "token", resolveRoute });
     expect(createClient).toHaveBeenCalledWith({ token: "token" });
     expect(put).toHaveBeenCalledWith("/commands", { body: [] });
     expect(resolveRoute).toHaveBeenCalledWith({ clientId: "cid", guildId: undefined });
@@ -22,13 +20,13 @@ describe("sendPurgeRequest", () => {
 
   it("sends a guild purge request", async () => {
     const resolveRoute = jest.fn(() => "/guild-commands");
-    await sendPurgeRequest({ clientId: "cid", token: "token", guildId: "gid", log, resolveRoute });
+    await sendPurgeRequest({ clientId: "cid", token: "token", guildId: "gid", resolveRoute });
     expect(put).toHaveBeenCalledWith("/guild-commands", { body: [] });
     expect(resolveRoute).toHaveBeenCalledWith({ clientId: "cid", guildId: "gid" });
   });
 
   it("uses the default route resolver", async () => {
-    await sendPurgeRequest({ clientId: "cid", token: "token", log });
+    await sendPurgeRequest({ clientId: "cid", token: "token" });
     expect(put).toHaveBeenCalledWith(expect.any(String), { body: [] });
   });
 });

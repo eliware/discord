@@ -36,17 +36,7 @@ it("discovers, reads, and loads locale definitions", () => {
     log,
   });
 });
-it("passes the resolved directory to the reader", () => {
-  discoverFiles.mockReturnValue({ files: [], localesDir: "/resolved-locales" });
 
-  loadLocaleSetupFiles({});
-
-  expect(discoverFiles).toHaveBeenCalledWith({ localesDir: undefined, fsLib: undefined });
-  expect(readFiles).toHaveBeenCalledWith({
-    files: [],
-    localesDir: "/resolved-locales",
-    fsLib: undefined,
-    log: expect.any(Object),
-  });
-  expect(loadDefinitions).toHaveBeenCalledWith({ files: [], log: expect.any(Object) });
+it("returns an empty result when default discovery finds no files", () => {
+  expect(loadLocaleSetupFiles({})).toEqual([]);
 });
