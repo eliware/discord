@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import validateDefinitionFilename from "../../../../src/command/collection/definition/name.mjs";
+import validateDefinitionFilename from "../../../../src/command/collection/definition/filename-policy.mjs";
 
 it("accepts a definition whose name matches its file", () => {
   expect(

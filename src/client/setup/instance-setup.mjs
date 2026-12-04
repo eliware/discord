@@ -1,5 +1,5 @@
 import createClientLocaleStore from "../locale-store.mjs";
-import setupClientLogger from "./logger.mjs";
+import setupClientLogger from "../logging/setup.mjs";
 import setupClientLifecycle from "./lifecycle.mjs";
 
 const setupClientInstance = ({ client, clientId, log }) => {

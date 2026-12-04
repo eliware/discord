@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import readCommandDefinition from "../../../../src/command/collection/definition/reader.mjs";
+import readCommandDefinition from "../../../../src/command/collection/definition/file-reader.mjs";
 
 it("reads and parses a command definition", () => {
   const fsLib = { readFileSync: jest.fn(() => '{"name":"help"}') };

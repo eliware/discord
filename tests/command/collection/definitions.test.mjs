@@ -1,8 +1,12 @@
 import { jest } from "@jest/globals";
 
 const validateDefinitionFilename = jest.fn(({ definition }) => definition.name);
-jest.unstable_mockModule("../../../src/command/collection/definition/name.mjs", () => ({
+const readCommandDefinition = jest.fn();
+jest.unstable_mockModule("../../../src/command/collection/definition/filename-policy.mjs", () => ({
   default: validateDefinitionFilename,
+}));
+jest.unstable_mockModule("../../../src/command/collection/definition/file-reader.mjs", () => ({
+  default: readCommandDefinition,
 }));
 const loadCommandDefinitions = (await import("../../../src/command/collection/definitions.mjs"))
   .default;
@@ -14,20 +18,27 @@ describe("loadCommandDefinitions", () => {
 
   afterEach(() => jest.clearAllMocks());
 
-  it("parses valid command definitions", () => {
-    const fsLib = { readFileSync: jest.fn(() => '{"name":"help","description":"Help"}') };
+  it("yields validated command definitions", () => {
+    const fsLib = {};
+    readCommandDefinition.mockReturnValue({ name: "help", description: "Help" });
     expect(load({ files: ["help.json"], commandsDir, fsLib, log })).toEqual([
       { name: "help", definition: { name: "help", description: "Help" } },
     ]);
+    expect(readCommandDefinition).toHaveBeenCalledWith({
+      file: "help.json",
+      commandsDir,
+      fsLib,
+      log,
+    });
   });
 
   it("logs schema errors", () => {
-    const fsLib = { readFileSync: () => '{"name":"bad","description":""}' };
+    readCommandDefinition.mockReturnValue({ name: "bad", description: "" });
     expect(
       load({
         files: ["invalid.json"],
         commandsDir,
-        fsLib,
+        fsLib: {},
         log,
       }),
     ).toEqual([]);
@@ -37,18 +48,16 @@ describe("loadCommandDefinitions", () => {
   });
 
   it("skips an empty definition value", () => {
-    const fsLib = { readFileSync: () => "null" };
+    readCommandDefinition.mockReturnValue(undefined);
 
-    expect(load({ files: ["empty.json"], commandsDir, fsLib, log })).toEqual([]);
+    expect(load({ files: ["empty.json"], commandsDir, fsLib: {}, log })).toEqual([]);
     expect(log.error).not.toHaveBeenCalled();
   });
 
   it("logs and skips names that Discord will reject", () => {
-    const fsLib = {
-      readFileSync: jest.fn(() => '{"name":"bad name","description":"Help"}'),
-    };
+    readCommandDefinition.mockReturnValue({ name: "bad name", description: "Help" });
 
-    expect(load({ files: ["bad name.json"], commandsDir, fsLib, log })).toEqual([]);
+    expect(load({ files: ["bad name.json"], commandsDir, fsLib: {}, log })).toEqual([]);
     expect(log.error).toHaveBeenCalledWith(
       "Invalid command definition for bad name.json: name must use 1-32 valid Discord command characters",
     );
@@ -56,8 +65,8 @@ describe("loadCommandDefinitions", () => {
 
   it("skips definitions rejected by the filename validator", () => {
     validateDefinitionFilename.mockReturnValueOnce(undefined);
-    const fsLib = { readFileSync: () => '{"name":"help","description":"Help"}' };
+    readCommandDefinition.mockReturnValue({ name: "help", description: "Help" });
 
-    expect(load({ files: ["help.json"], commandsDir, fsLib, log })).toEqual([]);
+    expect(load({ files: ["help.json"], commandsDir, fsLib: {}, log })).toEqual([]);
   });
 });

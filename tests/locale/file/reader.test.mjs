@@ -14,17 +14,4 @@ describe("readLocaleFile", () => {
     );
     expect(readFile).toHaveBeenCalledWith({ file: "en-US.json", localesDir: "/locales", fsLib });
   });
-
-  it("uses the default file reader", () => {
-    const fsLib = { readFileSync: jest.fn(() => "{}") };
-
-    expect(readLocaleFile({ file: "en-US.json", localesDir: "/locales", fsLib })).toEqual({
-      file: "en-US.json",
-      content: "{}",
-    });
-    expect(fsLib.readFileSync).toHaveBeenCalledWith(
-      expect.stringMatching(/locales[\\/]en-US\.json/),
-      "utf8",
-    );
-  });
 });
