@@ -1,4 +1,4 @@
-import isPlainObject from "./object-validation.mjs";
+import isPlainObject from "../object-validation.mjs";
 
 /** Validate a string-keyed boolean option map. */
 const validateBooleanMap = (value, allowedKeys, optionName) => {

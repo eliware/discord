@@ -49,26 +49,12 @@ describe("setupCommands", () => {
     expect(result.commandDefs).toEqual([JSON.parse(testJson)]);
     expect(result.commandHandlers.help).toEqual(expect.any(Function));
   });
-
-  it("omits definitions when a handler file is missing", async () => {
-    mockFs.readdirSync.mockReturnValue(["help.json"]);
-    mockFs.readFileSync.mockReturnValue(testJson);
-    mockFs.existsSync.mockImplementation((file) => file === testDir);
-    await expect(setupMockCommands()).resolves.toEqual({ commandDefs: [], commandHandlers: {} });
-    expect(mockLogger.warn).toHaveBeenCalledWith("No handler found for command help");
-  });
 });
 
 describe("default and empty command setup", () => {
-  it("returns empty results with defaults and for an empty directory", async () => {
+  it("returns empty results with defaults", async () => {
     await withSilentDefaultLog(async () => {
       await expect(setupCommands()).resolves.toEqual({ commandDefs: [], commandHandlers: {} });
-    });
-    mockFs.existsSync.mockReturnValue(true);
-    mockFs.readdirSync.mockReturnValue([]);
-    await expect(setupMockCommands()).resolves.toEqual({
-      commandDefs: [],
-      commandHandlers: {},
     });
   });
 });

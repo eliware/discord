@@ -1,14 +1,13 @@
-import setupClientShutdown from "../lifecycle/shutdown.mjs";
 import createClientLifecycleState from "./lifecycle/state.mjs";
+import setupClientLifecycleShutdown from "./lifecycle/shutdown.mjs";
 import createOptionalHandlerRegistration from "./lifecycle/optional-handlers.mjs";
 
 const setupClientLifecycle = ({ client, clearLocalesFn, log, registerHandlers }) => {
   const state = createClientLifecycleState();
-  const cleanup = setupClientShutdown({
+  const cleanup = setupClientLifecycleShutdown({
     client,
-    getCleanupEvents: state.getCleanupEvents,
+    state,
     clearLocalesFn,
-    registrations: state.registrations,
   });
   const registerOptionalHandlers = createOptionalHandlerRegistration({
     log,

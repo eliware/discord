@@ -1,4 +1,4 @@
-import validateChatInputCommandName from "../../../src/command/validation/chat-input-name.mjs";
+import validateChatInputCommandName from "../../../../src/command/validation/name/validator.mjs";
 
 it.each([undefined, 1, "", "x".repeat(33), "Help", "Éclair", "has space", "bad!", "bad'"])(
   "rejects invalid name %#",

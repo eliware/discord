@@ -1,6 +1,6 @@
-import hasValidCommandNameCharacters from "./name/characters.mjs";
-import isLowercaseCommandName from "./name/case-policy.mjs";
-import isValidCommandNamePolicy from "./name/policy.mjs";
+import hasValidCommandNameCharacters from "./characters.mjs";
+import isLowercaseCommandName from "./case-policy.mjs";
+import isValidCommandNamePolicy from "./policy.mjs";
 
 const validateChatInputCommandName = (name) => {
   if (

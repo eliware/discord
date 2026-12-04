@@ -1,6 +1,6 @@
 import { ApplicationCommandType } from "discord.js";
 import validateCommandObject from "./object.mjs";
-import validateChatInputCommandName from "./chat-input-name.mjs";
+import validateChatInputCommandName from "./name/validator.mjs";
 import validateCommandDescription from "./description.mjs";
 
 const validateDefinitionPolicy = (definition) => {

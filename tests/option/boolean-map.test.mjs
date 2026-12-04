@@ -1,4 +1,4 @@
-import validateBooleanMap from "../src/option-validation.mjs";
+import validateBooleanMap from "../../src/option/boolean-map.mjs";
 
 describe("validateBooleanMap", () => {
   it("validates allowed keys and boolean values", () => {

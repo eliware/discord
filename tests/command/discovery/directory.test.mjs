@@ -20,6 +20,14 @@ it("warns and skips a missing directory", () => {
   expect(fsLib.readdirSync).not.toHaveBeenCalled();
 });
 
+it("returns no entries for an empty directory", () => {
+  const fsLib = { existsSync: jest.fn(() => true), readdirSync: jest.fn(() => []) };
+
+  expect(
+    readCommandDirectory({ commandsDir: "/commands", fsLib, log: { warn: jest.fn() } }),
+  ).toEqual([]);
+});
+
 it("warns and returns no entries when the directory cannot be read", () => {
   const log = { warn: jest.fn() };
   const fsLib = {

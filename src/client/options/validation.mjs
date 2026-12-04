@@ -1,4 +1,4 @@
-import validateBooleanMap from "../../option-validation.mjs";
+import validateBooleanMap from "../../option/boolean-map.mjs";
 import allowedKeys from "./allowed-keys.mjs";
 
 const validateClientOptionMaps = (intents, partials) => {
