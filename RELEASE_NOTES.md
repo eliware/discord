@@ -1,5 +1,12 @@
 # Release Notes
 
+## 18.0.0 — 2026-12-11
+
+### Changed
+
+- The package and repository directives move to version 18.0.0 and 18.0.
+- The package updates `@eliware/test` to version 18.0.0.
+
 ## 17.0.0 — 2026-12-04
 
 ### Changed
