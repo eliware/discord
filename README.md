@@ -2,7 +2,7 @@
 
 ## @eliware/discord [![npm](https://img.shields.io/npm/v/@eliware/discord)](https://www.npmjs.com/package/@eliware/discord) [![License](https://img.shields.io/github/license/eliware/discord)](https://github.com/eliware/discord/blob/main/LICENSE) [![CI](https://github.com/eliware/discord/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/discord/actions/workflows/ci.yaml)
 
-A modular, extensible Discord app framework for Node.js with slash command, localization, and event-driven support.
+Node.js framework built on Discord.js for loading application commands, events, and localized messages.
 
 ## Table of Contents
 

@@ -1,26 +1,17 @@
 {
   "name": "@eliware/discord",
-  "version": "18.0.0",
+  "version": "19.0.0",
   "type": "module",
-  "description": "A modular, extensible Discord app framework for Node.js with slash command, localization, and event-driven support.",
+  "description": "Node.js framework built on Discord.js for loading application commands, events, and localized messages.",
   "keywords": [
     "discord",
-    "discord-app",
-    "discordjs",
     "discord-js",
-    "discord-app-framework",
-    "discord-app-template",
-    "slash-commands",
-    "localization",
-    "i18n",
-    "event-driven",
     "nodejs",
-    "node",
-    "framework",
-    "typescript",
-    "app",
-    "modular",
-    "extensible"
+    "application-framework",
+    "slash-commands",
+    "events",
+    "localization",
+    "lifecycle"
   ],
   "private": false,
   "publishConfig": {
@@ -53,11 +44,11 @@
   },
   "dependencies": {
     "@discordjs/rest": "^2.6.3",
-    "@eliware/common": "^18.0.0",
+    "@eliware/common": "^19.0.0",
     "discord.js": "^14.28.1"
   },
   "devDependencies": {
-    "@eliware/test": "^18.0.0",
+    "@eliware/test": "^19.0.0",
     "typescript": "^7.0.2"
   },
   "jest": {
