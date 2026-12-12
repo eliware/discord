@@ -38,6 +38,8 @@ The package logs an error and skips a locale file when its JSON or values are in
 Import `setupLocales`, `clearLocales`, `locales`, and `msg` from `@eliware/discord/locales` when the app needs standalone locale access.
 Pass `localesDir` to `setupLocales` to load locale files from the app.
 The function returns `msg` and the names of loaded locales.
+Each call clears the standalone store before it loads the selected folder.
+Read the [API guide](api.md) for setup options and the returned locale names.
 
 The standalone entrypoint uses one shared locale store for the process.
 The `locales` export exposes that store, and `clearLocales` clears it.

@@ -16,6 +16,25 @@ import { clearLocales, locales, msg, setupLocales } from "@eliware/discord/local
 The locale entrypoint exports `setupLocales`, `clearLocales`, `locales`, and `msg`.
 Read the [localization guide](localization.md) for its shared store behavior.
 
+## Standalone locale API
+
+Call `setupLocales(options)` to load locale files into the standalone store. The function returns `msg` and `loadedLocales`.
+
+| Option       | Default                      | Purpose                                     |
+| ------------ | ---------------------------- | ------------------------------------------- |
+| `localesDir` | Package `locales` folder     | Read locale JSON files from this folder.    |
+| `log`        | `@eliware/common/log` logger | Log locale file read and validation errors. |
+| `fsLib`      | Node.js `fs` functions       | Replace synchronous file methods in tests.  |
+
+For tests, supply `readdirSync` and `readFileSync` methods in `fsLib`.
+Add `existsSync` to check a folder before the package reads its files.
+
+Each `setupLocales` call replaces all standalone locale entries before it loads the selected files.
+The function returns successfully loaded locale names in `loadedLocales`.
+The returned `msg` function accepts a locale, key, optional default text, and optional logger.
+Use `@eliware/common/log` when you omit the logger.
+Call `clearLocales()` to remove all standalone locale entries.
+
 ## `createDiscord(options)`
 
 Create a Discord.js client, load app files, send command definitions, and log in.

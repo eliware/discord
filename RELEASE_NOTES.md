@@ -4,8 +4,8 @@
 
 ### Changed
 
-- The package and repository directives move to version 18.0.0 and 18.0.
-- The package updates `@eliware/test` to version 18.0.0.
+- The package updates its `@eliware/common` dependency to version 18.0.0.
+- The API guide documents standalone locale setup options and store behavior.
 
 ## 17.0.0 — 2026-12-04
 
