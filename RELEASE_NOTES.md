@@ -4,9 +4,7 @@
 
 ### Changed
 
-- The package and repository directives move to version 19.0.0 and 19.0.
-- The package updates `@eliware/common` and `@eliware/test` to version 19.0.0.
-- The package description and keywords match the approved repository metadata.
+- The package description and keywords identify its Discord.js foundation and command, event, and locale features.
 
 ## 18.0.0 — 2026-12-11
 
