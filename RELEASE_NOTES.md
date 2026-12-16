@@ -1,5 +1,12 @@
 # Release Notes
 
+## 19.2.0 — 2026-12-16
+
+### Changed
+
+- The package updates `@eliware/common` and `@eliware/test` to version 19.2.0.
+- The test dependency uses scoped overrides for `glob` and `minimatch`.
+
 ## 19.0.0 — 2026-12-12
 
 ### Changed
