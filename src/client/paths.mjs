@@ -1,7 +1,9 @@
 import { path } from "@eliware/common/path";
 
+import resolveClientRoot from "./paths/root.mjs";
+
 const resolveClientPaths = ({
-  rootDir = process.cwd(),
+  rootDir = resolveClientRoot(),
   localesDir = path(rootDir, "locales"),
   commandsDir = path(rootDir, "commands"),
   eventsDir = path(rootDir, "events"),
