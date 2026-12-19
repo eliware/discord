@@ -1,4 +1,4 @@
-import { ApplicationCommandType } from "discord.js";
+import validateCommandType from "./type.mjs";
 import validateCommandObject from "./object.mjs";
 import validateChatInputCommandName from "./name/validator.mjs";
 import validateCommandDescription from "./description.mjs";
@@ -6,9 +6,8 @@ import validateCommandDescription from "./description.mjs";
 const validateDefinitionPolicy = (definition) => {
   const objectError = validateCommandObject(definition);
   if (objectError) return objectError;
-  if (definition.type !== undefined && definition.type !== ApplicationCommandType.ChatInput) {
-    return "only chat input commands are supported";
-  }
+  const typeError = validateCommandType(definition.type);
+  if (typeError) return typeError;
   return (
     validateChatInputCommandName(definition.name) ??
     validateCommandDescription(definition.description)
