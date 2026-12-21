@@ -1,4 +1,4 @@
-import localeDirectoryExists from "../../locale/discovery/existence.mjs";
+import directoryExists from "../../directory/existence.mjs";
 import readCommandDirectoryEntries from "./directory-reader.mjs";
 
 const readCommandDirectory = ({
@@ -8,7 +8,7 @@ const readCommandDirectory = ({
   readDirectory = readCommandDirectoryEntries,
 }) => {
   try {
-    if (!localeDirectoryExists({ localesDir: commandsDir, fsLib })) {
+    if (!directoryExists({ directory: commandsDir, fsLib })) {
       log.warn(`Commands directory does not exist: ${commandsDir}`);
       return [];
     }
