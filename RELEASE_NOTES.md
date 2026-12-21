@@ -1,5 +1,11 @@
 # Release Notes
 
+## 24.0.0 — 2026-12-21
+
+### Changed
+
+- The package updates `@eliware/common` and `@eliware/test` to version 24.0.0.
+
 ## 23.0.0 — 2026-12-20
 
 ### Changed
