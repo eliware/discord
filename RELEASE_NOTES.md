@@ -6,6 +6,12 @@
 
 - The package updates `@eliware/common` and `@eliware/test` to version 24.0.0.
 
+### Fixed
+
+- Command handlers support names that match object prototype properties.
+- Command validation rejects script marks without a preceding letter.
+- The standalone locale types include the optional `existsSync` method.
+
 ## 23.0.0 — 2026-12-20
 
 ### Changed
