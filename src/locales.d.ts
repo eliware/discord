@@ -5,6 +5,7 @@ export interface SetupLocalesOptions {
   localesDir?: string;
   log?: Logger;
   fsLib?: {
+    existsSync?: (path: string) => boolean;
     readdirSync: (...args: any[]) => string[];
     readFileSync: (...args: any[]) => string;
   };
