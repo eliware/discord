@@ -5,7 +5,7 @@ const createCommandCollectionResult = (commands) =>
       result.commandHandlers[name] = handler;
       return result;
     },
-    { commandDefs: [], commandHandlers: {} },
+    { commandDefs: [], commandHandlers: Object.create(null) },
   );
 
 export default createCommandCollectionResult;

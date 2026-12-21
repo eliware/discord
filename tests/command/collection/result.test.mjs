@@ -13,3 +13,13 @@ it("builds definition and handler collections", () => {
 it("returns empty collections when no commands load", () => {
   expect(createCommandCollectionResult([])).toEqual({ commandDefs: [], commandHandlers: {} });
 });
+
+it("stores command names that match object prototype properties", () => {
+  const handler = () => {};
+  const result = createCommandCollectionResult([
+    { name: "__proto__", definition: { name: "__proto__" }, handler },
+  ]);
+  expect(Object.hasOwn(result.commandHandlers, "__proto__")).toBe(true);
+  expect(result.commandHandlers.__proto__).toBe(handler);
+  expect(Object.getPrototypeOf(result.commandHandlers)).toBeNull();
+});
