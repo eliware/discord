@@ -90,7 +90,7 @@ await purgeCommands({ clientId, token, guildId });
 ## `splitMsg(message, maxLength)`
 
 Split a string into trimmed chunks with a default limit of 2,000 characters.
-It uses the final newline before the limit, or the final period when no newline exists, and keeps that separator with its preceding chunk.
+It uses the final newline before the limit, or the final period when no newline exists, and trims whitespace from each chunk. A period stays with the preceding chunk.
 It splits at the limit when the selected separator is the first character.
 Blank input returns an empty array.
 It throws a `TypeError` for non-string input and a `RangeError` for an invalid limit.

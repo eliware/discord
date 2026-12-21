@@ -9,7 +9,7 @@ const hasValidScriptSequence = (characters, isAsciiCharacter) => {
     }
     const script = resolveCommandNameScript(character, precedingScript);
     if (!script) return false;
-    precedingScript = script;
+    precedingScript = /\p{L}/u.test(character) ? script : undefined;
   }
   return true;
 };
