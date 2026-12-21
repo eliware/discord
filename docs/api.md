@@ -22,9 +22,11 @@ Call `setupLocales(options)` to load locale files into the standalone store. The
 
 | Option       | Default                      | Purpose                                     |
 | ------------ | ---------------------------- | ------------------------------------------- |
-| `localesDir` | Package `locales` folder     | Read locale JSON files from this folder.    |
+| `localesDir` | Package `src/locales` folder | Read locale JSON files from this folder.    |
 | `log`        | `@eliware/common/log` logger | Log locale file read and validation errors. |
 | `fsLib`      | Node.js `fs` functions       | Replace synchronous file methods in tests.  |
+
+Pass `localesDir` to load locale files from your app. The package does not include locale files.
 
 For tests, supply `readdirSync` and `readFileSync` methods in `fsLib`.
 Add `existsSync` to check a folder before the package reads its files.
