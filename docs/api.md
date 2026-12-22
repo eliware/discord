@@ -84,6 +84,7 @@ When no guild ID is set, the package uses the global application command route.
 
 The function does not run automatically.
 The promise rejects when credentials are missing or the Discord request fails.
+When credentials are missing, the function logs an error before it rejects.
 
 ```js
 await purgeCommands({ clientId, token, guildId });
