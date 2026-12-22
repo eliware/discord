@@ -4,6 +4,7 @@
 
 ### Changed
 
+- When credentials are missing, `purgeCommands` logs the required environment variables and rejects with `Missing credentials`.
 - The package updates `@eliware/common` and `@eliware/test` to version 25.0.0.
 - The example guide uses Bash commands for the supported Linux platform.
 - Knit configuration uses empty deployment lists for pushes and version tags. Knit must support empty lists to send notifications.
