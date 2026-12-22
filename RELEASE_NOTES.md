@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Knit workflows request notifications for pushes and version tags without deployment commands.
 - The package updates `@eliware/common` and `@eliware/test` to version 25.0.0.
 - The example guide uses Bash commands for the supported Linux platform.
 
