@@ -1,6 +1,6 @@
 {
   "name": "@eliware/discord",
-  "version": "24.0.0",
+  "version": "25.0.0",
   "type": "module",
   "description": "Node.js framework built on Discord.js for loading application commands, events, and localized messages.",
   "keywords": [
@@ -44,11 +44,11 @@
   },
   "dependencies": {
     "@discordjs/rest": "^2.6.3",
-    "@eliware/common": "^24.0.0",
+    "@eliware/common": "^25.0.0",
     "discord.js": "^14.28.1"
   },
   "devDependencies": {
-    "@eliware/test": "^24.0.0",
+    "@eliware/test": "^25.0.0",
     "typescript": "^7.1.2"
   },
   "jest": {

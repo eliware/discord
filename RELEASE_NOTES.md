@@ -1,5 +1,12 @@
 # Release Notes
 
+## 25.0.0 — 2026-12-22
+
+### Changed
+
+- The package updates `@eliware/common` and `@eliware/test` to version 25.0.0.
+- The example guide uses Bash commands for the supported Linux platform.
+
 ## 24.0.0 — 2026-12-21
 
 ### Changed
