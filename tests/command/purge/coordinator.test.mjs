@@ -36,3 +36,14 @@ it("uses default options and environment credentials", async () => {
     guildId: null,
   });
 });
+
+it("reports missing credentials without sending a request", async () => {
+  await withEnvironment({ DISCORD_CLIENT_ID: "", DISCORD_TOKEN: "" }, async () => {
+    const log = { error: jest.fn(), info: jest.fn() };
+    await expect(runPurgeCoordinator({ log })).rejects.toThrow("Missing credentials");
+    expect(log.error).toHaveBeenCalledWith(
+      "DISCORD_TOKEN and DISCORD_CLIENT_ID must be set in your environment.",
+    );
+    expect(sendPurgeRequest).not.toHaveBeenCalled();
+  });
+});
