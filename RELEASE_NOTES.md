@@ -5,7 +5,7 @@
 ### Changed
 
 - The package updates `@eliware/common` and `@eliware/test` to 26.0.0 and `discord.js` to 14.29.0.
-- Documentation and historical release notes use lowercase eliware project names.
+- Documentation uses lowercase eliware project names.
 
 ## 25.0.1 — 2026-12-23
 
