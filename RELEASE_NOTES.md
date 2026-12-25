@@ -1,5 +1,12 @@
 # Release Notes
 
+## 26.0.0 — 2026-12-25
+
+### Changed
+
+- The package updates `@eliware/common` and `@eliware/test` to 26.0.0 and `discord.js` to 14.29.0.
+- Documentation and historical release notes use lowercase eliware project names.
+
 ## 25.0.1 — 2026-12-23
 
 ### Fixed
@@ -118,7 +125,7 @@
 
 ### Changed
 
-- The package version and lock file change to 15.0.1. The Eliware runtime packages and `@eliware/test` update to 15.0.1.
+- The package version and lock file change to 15.0.1. The eliware runtime packages and `@eliware/test` update to 15.0.1.
 - Client startup and event initialization use focused helpers for shutdown setup and event listener cleanup.
 - Command validation enforces Discord chat input naming rules. The loader logs and skips invalid command names.
 - Command documentation and the consumer specification state the supported command name rules.
@@ -129,7 +136,7 @@
 
 ### Changed
 
-- The package version changes to 15.0.0. The Eliware runtime packages and `@eliware/test` change to version 15.
+- The package version changes to 15.0.0. The eliware runtime packages and `@eliware/test` change to version 15.
 - The package updates its installed dependencies to their latest compatible versions.
 - The consumer, directives, lifecycle, and module structure specifications identify version 15.0.
 - Client option setup checks each option before it maps the settings to Discord.js values.
@@ -153,7 +160,7 @@
 
 ### Changed
 
-- The package and Eliware runtime dependencies change to version 14. The `@eliware/test` development dependency also changes to version 14.
+- The package and eliware runtime dependencies change to version 14. The `@eliware/test` development dependency also changes to version 14.
 - Command registration separates HTTP requests from command reconciliation.
 - Locale setup uses focused discovery, read, parse, and store helpers. Each client keeps an isolated locale store.
 - Event setup returns a cleanup function if event discovery fails.
@@ -172,7 +179,7 @@
 
 ### Changed
 
-- The package version changes to 13.0.0. The Eliware runtime packages and `@eliware/test` change to version 13.
+- The package version changes to 13.0.0. The eliware runtime packages and `@eliware/test` change to version 13.
 - The package declares the Discord API request client as a direct dependency.
 - The default app root changes to the current working directory.
 - Apps keep command definitions and adapters in `commands/`. Apps keep event adapters in `events/`.

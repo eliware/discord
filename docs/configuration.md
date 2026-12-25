@@ -70,7 +70,7 @@ If you pass `log`, provide a logger with a `child()` method that returns a logge
 Set `signals: true` to add shutdown signal handlers. Set `processHandlers: true` to add process error handlers.
 Both options default to `false`. The package removes these handlers during client shutdown.
 
-Set `signalOptions` or `processHandlerOptions` to pass options to the matching Eliware package.
+Set `signalOptions` or `processHandlerOptions` to pass options to the matching eliware package.
 The Discord package supplies its logger and controls signal exit behavior.
 
 ## App setup
