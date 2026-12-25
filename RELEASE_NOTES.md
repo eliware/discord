@@ -11,7 +11,7 @@
 
 ### Fixed
 
-- The package uses Common 25.0.1 to redact CLI password and token assignments in logs.
+- The package uses `@eliware/common` 25.0.1 to redact CLI password and token assignments in logs.
 
 ## 25.0.0 — 2026-12-22
 
